@@ -25,12 +25,20 @@ const CHECKS = [
   { key: 'KEN', role: 'hos', url: 'https://www.president.go.ke/' },
   { key: 'BRA', role: 'hos', url: 'https://www.gov.br/planalto/pt-br' },
   { key: 'MEX', role: 'hos', url: 'https://www.gob.mx/presidencia' },
+  { key: 'ESP', role: 'hog', url: 'https://www.lamoncloa.gob.es/presidente/Paginas/index.aspx' },
+  { key: 'ARG', role: 'hos', url: 'https://www.casarosada.gob.ar/' },
+  { key: 'IRL', role: 'hos', url: 'https://president.ie/en' },
+  { key: 'NZL', role: 'hog', url: 'https://www.beehive.govt.nz/' },
+  { key: 'KOR', role: 'hos', url: 'https://eng.president.go.kr/' },
 ];
 const NEEDED = 10; // the acceptance check asks for 10 countries
 
 const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-// Surname = last word of the label, e.g. "Frank-Walter Steinmeier" -> "steinmeier".
-export const surname = (name) => fold(name).split(/\s+/).filter((w) => w.length > 1).at(-1) ?? '';
+// Name words of 4+ letters, e.g. "Luiz Inácio Lula da Silva" -> luiz, inacio, lula, silva.
+// Official pages often use only part of a name ("Lula", "President Ruto"), so any one of
+// these words counts as a match. The matched word is printed so a person can judge it.
+export const nameWords = (name) => fold(name).split(/[^\p{L}]+/u).filter((w) => w.length >= 4);
+const STOP = new Set(['charles', 'william', 'john', 'king', 'queen', 'prince', 'president']);
 
 const { countries } = JSON.parse(await readFile('public/data/leaders.json', 'utf8'));
 const date = new Date().toISOString().slice(0, 10);
@@ -43,15 +51,22 @@ for (const c of CHECKS) {
     const res = await fetch(c.url, { headers: { 'User-Agent': BOT_USER_AGENT, Accept: 'text/html' }, signal: AbortSignal.timeout(30_000), redirect: 'follow' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const page = fold(await res.text());
-    result = holders.length && holders.every((h) => page.includes(surname(h.name))) ? 'MATCH' : 'MISMATCH';
+    const found = holders.map((h) => nameWords(h.name).filter((w) => !STOP.has(w)).find((w) => page.includes(w)));
+    if (holders.length && found.every(Boolean)) {
+      result = `MATCH ("${found.join('", "')}")`;
+    } else {
+      // Show what the page says around its first "president"/"prime minister", for a human to read.
+      const i = page.search(/prime minister|president|presidente|taoiseach/);
+      result = `MISMATCH (page near "${i >= 0 ? page.slice(i, i + 80).replace(/<[^>]*>|\s+/g, ' ').replace(/\|/g, '/').trim() : 'no title found'}")`;
+    }
   } catch (err) {
     result = `UNREACHABLE (${err.message})`;
   }
   rows.push({ ...c, names, result });
 }
 
-const matched = rows.filter((r) => r.result === 'MATCH').length;
-const mismatched = rows.filter((r) => r.result === 'MISMATCH');
+const matched = rows.filter((r) => r.result.startsWith('MATCH')).length;
+const mismatched = rows.filter((r) => r.result.startsWith('MISMATCH'));
 const md = [
   `### Leaders spot check, ${date}`,
   '',

@@ -109,7 +109,10 @@ function renderLeaders(entry) {
       a.rel = 'noopener noreferrer';
       const meta = document.createElement('span');
       meta.className = 'muted small';
-      meta.textContent = [office, h.start && sinceText(h.start)].filter(Boolean).join(' · ');
+      // Office titles only next to people: Switzerland's head of state is a council, and
+      // a person's title ("President of the Confederation") would mislabel it.
+      const title = h.human && office ? office[0].toUpperCase() + office.slice(1) : '';
+      meta.textContent = [title, h.start && sinceText(h.start)].filter(Boolean).join(' · ');
       dd.append(a);
       if (meta.textContent) dd.append(document.createElement('br'), meta);
       list.append(dd);
