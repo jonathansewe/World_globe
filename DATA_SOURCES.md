@@ -88,6 +88,13 @@ Not every fact here was checked the same way, so each one is tagged:
   - Expect **several holders** in some countries: Andorra has two co-princes, Switzerland's head of state is a 7-member council, and San Marino has two Captains Regent.
   - **"Elected" can't be guaranteed.** Monarchs and appointed or military leaders are heads of state too, and Wikidata has no reliable "was elected" flag. The UI labels each person by their **office**, never as "elected leader".
 - **Decision:** Snapshot at **build time** (a daily GitHub Action). The Action opens a PR when leaders change, so a human reviews the diff before it ships.
+- **Verified 2026-12-08 ✅ (GitHub Actions run 48186687114, M4):**
+  - WDQS answered from a GitHub runner with a descriptive User-Agent and no key.
+  - **Timeout trap:** the first version of the query failed with HTTP 500 after exactly 60 s, every time, even for 60 countries. The cause was query planning, not size: the `wikibase:rank` pattern sat outside the UNION, so Blazegraph could start from every statement in Wikidata. With the rank inside each branch and `hint:Query hint:optimizer "None"`, all 242 Q-ids ran in 5 batches of 60.
+  - 2,382 head-of-state and head-of-government statements were read. 228 of the 242 map entries have a current holder, including **all 193 UN members**.
+  - **Stale data is common.** 59 statements had to be dropped. Most were holders with a date of death but no end date (Luxembourg alone had 18 former prime ministers listed that way). The rest were superseded by a preferred-rank statement. A plain "no end date" filter would have shown dead people as current leaders.
+  - Office labels come back in Wikidata's case ("president of Germany"), so the UI capitalises the first letter. Switzerland's head of state is the Federal Council, a body, so the UI shows no personal office title for non-human holders.
+  - Browser CORS is still unverified, and the build path doesn't need it.
 
 ## 3. Historical borders: `aourednik/historical-basemaps`
 

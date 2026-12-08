@@ -51,7 +51,9 @@ for (const c of CHECKS) {
     const res = await fetch(c.url, { headers: { 'User-Agent': BOT_USER_AGENT, Accept: 'text/html' }, signal: AbortSignal.timeout(30_000), redirect: 'follow' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const page = fold(await res.text());
-    const found = holders.map((h) => nameWords(h.name).filter((w) => !STOP.has(w)).find((w) => page.includes(w)));
+    // Surname first, then the other name words; whole words only ("mark" must not match "market").
+    const onPage = (w) => new RegExp(`(^|[^\\p{L}])${w}([^\\p{L}]|$)`, 'u').test(page);
+    const found = holders.map((h) => nameWords(h.name).filter((w) => !STOP.has(w)).reverse().find(onPage));
     if (holders.length && found.every(Boolean)) {
       result = `MATCH ("${found.join('", "')}")`;
     } else {
