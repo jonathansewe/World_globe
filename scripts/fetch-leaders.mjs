@@ -170,14 +170,17 @@ async function sparql(query) {
         body: new URLSearchParams({ query }),
         signal: AbortSignal.timeout(90_000),
       });
-      if (res.status === 429 || res.status >= 500) {
+      if (!res.ok) {
+        // WDQS explains most failures in the body (timeout, syntax error, throttling).
+        const body = (await res.text()).replace(/\s+/g, ' ').slice(0, 400);
         const wait = Number(res.headers.get('retry-after')) || 10 * attempt;
-        throw Object.assign(new Error(`HTTP ${res.status}`), { wait });
+        throw Object.assign(new Error(`HTTP ${res.status}: ${body}`), { wait, retry: res.status === 429 || res.status >= 500 });
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
-      return (await res.json()).results.bindings;
+      const json = await res.json();
+      return json.results?.bindings ?? json; // ASK queries answer { boolean }
     } catch (err) {
-      if (attempt >= 4) throw new Error(`${WDQS_ENDPOINT}: ${err.message}`);
+      console.error(`  attempt ${attempt}: ${err.message}`);
+      if (attempt >= 4 || err.retry === false) throw new Error(`${WDQS_ENDPOINT}: ${err.message}`);
       await new Promise((r) => setTimeout(r, (err.wait ?? 5 * attempt) * 1000));
     }
   }
@@ -187,6 +190,10 @@ async function main() {
   const index = JSON.parse(await readFile(INDEX, 'utf8'));
   const qids = [...new Set(Object.values(index.countries).map((c) => c.qid).filter(Boolean))].sort();
   const today = new Date().toISOString().slice(0, 10);
+  // Connectivity check first, so a blocked or broken endpoint is told apart from a slow query.
+  const t0 = Date.now();
+  await sparql('ASK { wd:Q183 wdt:P35 ?x }');
+  console.log(`WDQS reachable (${Date.now() - t0} ms).`);
   // Batches of 60 countries keep each query well inside WDQS's 60-second limit.
   const holders = [];
   const offices = [];
