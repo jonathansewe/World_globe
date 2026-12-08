@@ -1,0 +1,104 @@
+# Refreshes public/data/leaders.json (heads of state and government) from Wikidata.
+#
+# - Daily on main (and on demand): if any leader changed, the new file goes to the
+#   branch data/leaders-refresh and a pull request is opened, so a person reviews the
+#   diff before it ships. This guards against Wikidata vandalism (PLAN.md M4).
+# - On a push to any other branch that changes the fetch scripts or this file: the
+#   data is committed straight to that branch, so a feature PR carries real data.
+#
+# Opening the pull request needs the repository setting
+#   Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+# Without it the job pushes the branch, prints a link to open the PR by hand, and fails.
+name: Refresh leaders (Wikidata)
+
+on:
+  schedule:
+    - cron: '41 4 * * *' # daily 04:41 UTC
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch-leaders.mjs
+      - scripts/spot-check-leaders.mjs
+      - .github/workflows/refresh-leaders.yml
+
+permissions:
+  contents: write # commit the refreshed JSON / push the review branch
+  pull-requests: write # open the review pull request
+
+concurrency:
+  group: refresh-leaders-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dev dependencies (no browsers needed here)
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Unit test the transform
+        run: node --test tests/leaders.test.mjs
+      - name: Fetch leaders from Wikidata
+        run: node scripts/fetch-leaders.mjs | tee fetch-log.txt
+      - name: Validate all data
+        run: node scripts/validate-data.mjs
+      - name: Spot check against official government websites
+        id: spot
+        continue-on-error: true # reported in the summary and the PR; a mismatch needs a human
+        run: node scripts/spot-check-leaders.mjs | tee spot-check.md
+      - name: Commit or open a review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPOT_OUTCOME: ${{ steps.spot.outcome }}
+        run: |
+          if git diff --quiet -- public/data/leaders.json && git ls-files --error-unmatch public/data/leaders.json >/dev/null 2>&1; then
+            echo "No leader changed; nothing to do."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/leaders.json
+
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF_NAME" != "main" ]; then
+            git commit -m "Refresh leaders from Wikidata"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            exit 0
+          fi
+
+          BRANCH=data/leaders-refresh
+          git checkout -B "$BRANCH"
+          git commit -m "Refresh leaders from Wikidata ($(date -u +%F))"
+          git push --force origin "$BRANCH"
+          OPEN=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq 'length')
+          if [ "$OPEN" != "0" ]; then
+            echo "Review pull request already open; its branch was updated."
+            exit 0
+          fi
+          {
+            echo "Automated daily refresh of heads of state and government from Wikidata."
+            echo
+            echo "**Review the diff before merging**: Wikidata is open to edits, so check any changed name against an official source."
+            echo
+            echo "Spot-check step outcome: ${SPOT_OUTCOME}"
+            echo
+            cat spot-check.md
+            echo
+            echo '<details><summary>Fetch log (dropped stale entries)</summary>'
+            echo
+            echo '```'
+            cat fetch-log.txt
+            echo '```'
+            echo '</details>'
+          } > body.md
+          if ! gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Refresh leaders from Wikidata ($(date -u +%F))" \
+               -f head="$BRANCH" -f base=main -F body=@body.md; then
+            echo "::error::Could not open the pull request. Enable 'Allow GitHub Actions to create and approve pull requests' in the repository's Actions settings, or open it by hand: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCH}"
+            exit 1
+          fi

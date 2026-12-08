@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>World Globe</title>
+  <title>Interactive world globe</title>
   <meta name="description" content="An interactive globe of the world's countries.">
   <link rel="stylesheet" href="src/style.css">
 </head>
@@ -17,12 +17,17 @@
     <h2 id="panel-name"></h2>
     <p id="panel-name-fr" class="muted"></p>
     <dl id="panel-stats"></dl>
+    <section id="panel-leaders" hidden aria-labelledby="panel-leaders-title">
+      <h3 id="panel-leaders-title">Leaders</h3>
+      <dl id="panel-leaders-list"></dl>
+      <p class="muted small">Current holders of each office, from Wikidata (CC0), refreshed daily. Some are monarchs or appointed, not chosen by vote.</p>
+    </section>
     <dl id="panel-codes"></dl>
     <p id="panel-credit" class="muted small"></p>
   </aside>
 
   <div id="fallback" hidden>
-    <h1>World Globe</h1>
+    <h1 class="site-name">Interactive world globe</h1>
     <p>This page needs WebGL to draw the globe, and your browser has it turned off or doesn't support it.</p>
     <p>Try the latest Chrome, Firefox or Safari, or turn on hardware acceleration in your browser's settings.</p>
   </div>
@@ -49,7 +54,7 @@
   </div>
 
   <dialog id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About this globe</h2>
+    <h2 id="about-title">About this site</h2>
     <p>This site's source code and its historical border files are free software under the
       <a href="https://github.com/jonathansewe/World_globe/blob/main/LICENSE">GNU General Public License v3.0</a>.
       The full source is at <a href="https://github.com/jonathansewe/World_globe">github.com/jonathansewe/World_globe</a>.</p>
@@ -61,6 +66,7 @@
         Maps are snapshots, and the upstream project calls them a work in progress.</li>
       <li>Population and birth rate: World Bank, World Development Indicators (CC BY 4.0),
         <a href="https://data.worldbank.org/">data.worldbank.org</a>.</li>
+      <li>Heads of state and government: <a href="https://www.wikidata.org/">Wikidata</a> (CC0), refreshed daily; changes are reviewed before they go live.</li>
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
     </ul>

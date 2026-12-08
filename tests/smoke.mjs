@@ -65,6 +65,38 @@ try {
     check('M2: countries.json present', false, 'not created yet by the refresh Action; M2 UI checks skipped');
   }
 
+  // Site name comes from the single config constant.
+  const { SITE_NAME } = await import('../public/src/config.js');
+  check('Site name comes from config.js', (await page.title()).startsWith(SITE_NAME), await page.title());
+
+  // M4: leaders in the panel (only once the refresh Action has created leaders.json).
+  const hasLeaders = await page.evaluate(() => Boolean(window.__worldGlobe.leaders));
+  if (hasLeaders) {
+    const leadersOf = async (key) => {
+      await page.evaluate((k) => window.__worldGlobe.select(k), key);
+      return page.evaluate(() => {
+        const out = {};
+        let cur = null;
+        for (const n of document.querySelectorAll('#panel-leaders-list > *')) {
+          if (n.tagName === 'DT') { cur = n.textContent; out[cur] = []; } else out[cur].push(n.querySelector('a')?.textContent ?? n.textContent);
+        }
+        return { visible: !document.querySelector('#panel-leaders').hidden, out };
+      });
+    };
+    const deu = await leadersOf('DEU');
+    check('M4: Germany shows a head of state and a head of government', deu.visible && deu.out['Head of state']?.length >= 1 && deu.out['Head of government']?.length >= 1, JSON.stringify(deu.out));
+    for (const [k, min] of [['AND', 2], ['SMR', 2], ['CHE', 1]]) {
+      const r = await leadersOf(k);
+      check(`M4: ${k} lists every head of state (at least ${min})`, (r.out['Head of state'] ?? []).filter((t) => t !== 'Not listed in Wikidata').length >= min, JSON.stringify(r.out['Head of state']));
+    }
+    const links = await page.locator('#panel-leaders-list a').evaluateAll((as) => as.map((a) => [a.href, a.rel]));
+    check('M4: leader links go to Wikipedia or Wikidata and open safely', links.length > 0 && links.every(([h, rel]) => /^https:\/\/(en\.wikipedia\.org|www\.wikidata\.org)\//.test(h) && rel.includes('noopener')), links.map((l) => l[0]).join(' '));
+    const panelText = await page.locator('#panel').textContent();
+    check('M4: panel never says "elected"', !/\belected\b/i.test(panelText));
+  } else {
+    check('M4: leaders.json present', false, 'not created yet by the leaders refresh Action; M4 UI checks skipped');
+  }
+
   // M3: historical borders.
   const namesAt = (y) => page.evaluate(async (yr) => {
     await window.__worldGlobe.setYear(yr);
@@ -75,6 +107,8 @@ try {
   check('M3: 600 has Eastern Roman and Sasanian empires', at600.mode === 600 && at600.names.includes('Eastern Roman Empire') && at600.names.includes('Sasanian Empire'));
   const at1914 = await namesAt(1914);
   check('M3: 1914 has Austro-Hungarian Empire', at1914.names.includes('Austro-Hungarian Empire'));
+  await page.evaluate(() => window.__worldGlobe.select('Austro-Hungarian Empire'));
+  check('M3/M4: present-day leaders are hidden on a historical map', await page.locator('#panel-leaders').isHidden());
   const at1945 = await namesAt(1945);
   check('M3: 1945 has Austria and Hungary separately', at1945.names.includes('Austria') && at1945.names.includes('Hungary'));
   const at2010 = await namesAt(2010);

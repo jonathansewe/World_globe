@@ -1,6 +1,8 @@
-// Entry point: the globe, the country panel (M1), World Bank statistics (M2)
-// and the historical borders time slider (M3).
+// Entry point: the globe, the country panel (M1), World Bank statistics (M2),
+// the historical borders time slider (M3) and current leaders (M4).
 // globe.gl is loaded as a classic script before this module and exposes window.Globe.
+
+import { SITE_NAME } from './config.js';
 
 const COLORS = {
   ocean: '#0b2545',
@@ -21,6 +23,15 @@ const $ = (id) => document.getElementById(id);
 const status = (msg) => { $('status').textContent = msg; $('status').hidden = !msg; };
 const fmtInt = new Intl.NumberFormat('en-US');
 const fmtShort = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+const fmtDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+// Wikidata dates are 'YYYY-MM-DD'; "-01-01" usually means only the year is known.
+const sinceText = (d) => (d.endsWith('-01-01') ? `since ${d.slice(0, 4)}` : `since ${fmtDate.format(new Date(`${d}T00:00:00Z`))}`);
+
+function applySiteName() {
+  document.title = `${SITE_NAME} · Interactive world globe`;
+  $('about-title').textContent = `About ${SITE_NAME}`;
+  for (const node of document.querySelectorAll('.site-name')) node.textContent = SITE_NAME;
+}
 
 function hasWebGL() {
   try {
@@ -74,18 +85,52 @@ function quintiles(values) {
 }
 const classOf = (value, breaks) => breaks.filter((b) => value >= b).length;
 
+// Leaders section of the panel (M4). One row per office; several holders are all listed.
+function renderLeaders(entry) {
+  const list = $('panel-leaders-list');
+  list.replaceChildren();
+  for (const [role, label, office] of [['hos', 'Head of state', entry?.hosOffice], ['hog', 'Head of government', entry?.hogOffice]]) {
+    const dt = document.createElement('dt');
+    dt.textContent = label;
+    list.append(dt);
+    const holders = entry?.[role] ?? [];
+    if (!holders.length) {
+      const dd = document.createElement('dd');
+      dd.className = 'muted';
+      dd.textContent = 'Not listed in Wikidata';
+      list.append(dd);
+    }
+    for (const h of holders) {
+      const dd = document.createElement('dd');
+      const a = document.createElement('a');
+      a.href = h.wiki || `https://www.wikidata.org/wiki/${encodeURIComponent(h.qid)}`;
+      a.textContent = h.name;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const meta = document.createElement('span');
+      meta.className = 'muted small';
+      meta.textContent = [office, h.start && sinceText(h.start)].filter(Boolean).join(' · ');
+      dd.append(a);
+      if (meta.textContent) dd.append(document.createElement('br'), meta);
+      list.append(dd);
+    }
+  }
+}
+
 async function start() {
+  applySiteName();
   if (!hasWebGL() || typeof window.Globe !== 'function') {
     status('');
     $('fallback').hidden = false;
     return;
   }
 
-  const [geo, index, wb, history] = await Promise.all([
+  const [geo, index, wb, history, leaders] = await Promise.all([
     getJSON('data/countries-50m.json'),
     getJSON('data/country-index.json'),
     getOptionalJSON('data/countries.json'), // created by the World Bank refresh Action
     getOptionalJSON('data/history-index.json'),
+    getOptionalJSON('data/leaders.json'), // created by the leaders refresh Action
   ]);
   const countries = index.countries;
   const presentFeatures = geo.features;
@@ -141,6 +186,8 @@ async function start() {
     } else {
       fillRows($('panel-stats'), [['Statistics', 'Not loaded yet']]);
     }
+    if (leaders) renderLeaders(leaders.countries[key]);
+    $('panel-leaders').hidden = !leaders;
     fillRows($('panel-codes'), [
       ['ISO 3166 code', info.iso3 || 'None (not an ISO country)'],
       ['FIPS 10-4 code', info.fips || 'None'],
@@ -159,13 +206,14 @@ async function start() {
     $('panel-name').textContent = historyName(p);
     $('panel-name-fr').textContent = `Borders of ${mode}`;
     $('panel-stats').replaceChildren();
+    $('panel-leaders').hidden = true; // present-day data only
     fillRows($('panel-codes'), [
       ['Controlled by', p.SUBJECTO || 'Unknown'],
       ['Part of', p.PARTOF || 'Unknown'],
       ['Border precision', PRECISION[p.BORDERPRECISION] || 'Unknown'],
       ['Map year', String(mode)],
     ]);
-    $('panel-credit').textContent = `${history.credit}. Present-day statistics are hidden on historical maps.`;
+    $('panel-credit').textContent = `${history.credit}. Present-day statistics and leaders are hidden on historical maps.`;
     $('panel').hidden = false;
   }
 
@@ -342,7 +390,7 @@ async function start() {
 
   // Exposed for the smoke test and for debugging in the console.
   window.__worldGlobe = {
-    globe, countries, features: presentFeatures, wb, years,
+    globe, countries, features: presentFeatures, wb, years, leaders,
     select: (key) => {
       const f = (mode === 'present' ? presentFeatures : globe.polygonsData()).find((x) => (x.properties.key ?? x.properties.NAME) === key);
       if (f) handleClick(f);
