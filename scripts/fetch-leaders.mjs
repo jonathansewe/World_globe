@@ -21,13 +21,18 @@ const PREFERRED = 'http://wikiba.se/ontology#PreferredRank';
 // One row per (country, role, holder statement). Both roles in one query via UNION.
 // Deprecated statements are excluded here; end dates, deaths and ranks are judged in
 // pickCurrent() so the rules can be unit-tested.
+// hint:optimizer "None" makes Blazegraph run the patterns in the written order (countries
+// first). Without it, it may start from "?st wikibase:rank ?rank" across all of Wikidata
+// and hit the 60-second limit (HTTP 500), which is what the first Action runs did.
 export const holdersQuery = (qids) => `
 SELECT ?country ?role ?person ?personLabel ?start ?end ?died ?rank ?human WHERE {
+  hint:Query hint:optimizer "None" .
   VALUES ?country { ${qids.map((q) => `wd:${q}`).join(' ')} }
-  { ?country p:P35 ?st . ?st ps:P35 ?person . BIND("hos" AS ?role) }
-  UNION
-  { ?country p:P6 ?st . ?st ps:P6 ?person . BIND("hog" AS ?role) }
-  ?st wikibase:rank ?rank .
+  {
+    ?country p:P35 ?st . ?st ps:P35 ?person ; wikibase:rank ?rank . BIND("hos" AS ?role)
+  } UNION {
+    ?country p:P6 ?st . ?st ps:P6 ?person ; wikibase:rank ?rank . BIND("hog" AS ?role)
+  }
   FILTER(?rank != wikibase:DeprecatedRank)
   OPTIONAL { ?st pq:P580 ?start }
   OPTIONAL { ?st pq:P582 ?end }
@@ -40,6 +45,7 @@ SELECT ?country ?role ?person ?personLabel ?start ?end ?died ?rank ?human WHERE 
 // expensive part, and WDQS answers HTTP 500 when a query runs past its time limit.
 export const articlesQuery = (personQids) => `
 SELECT ?person ?article WHERE {
+  hint:Query hint:optimizer "None" .
   VALUES ?person { ${personQids.map((q) => `wd:${q}`).join(' ')} }
   ?article schema:about ?person ; schema:isPartOf <https://en.wikipedia.org/> .
 }`;
@@ -47,6 +53,7 @@ SELECT ?person ?article WHERE {
 // The office titles, e.g. "Federal President of Germany" (P1906) and "Chancellor of Germany" (P1313).
 export const officesQuery = (qids) => `
 SELECT ?country ?role ?officeLabel WHERE {
+  hint:Query hint:optimizer "None" .
   VALUES ?country { ${qids.map((q) => `wd:${q}`).join(' ')} }
   { ?country wdt:P1906 ?office . BIND("hos" AS ?role) }
   UNION
@@ -172,7 +179,8 @@ async function sparql(query) {
       });
       if (!res.ok) {
         // WDQS explains most failures in the body (timeout, syntax error, throttling).
-        const body = (await res.text()).replace(/\s+/g, ' ').slice(0, 400);
+        const text = (await res.text()).replace(/\s+/g, ' ');
+        const body = text.length > 700 ? `${text.slice(0, 200)} … ${text.slice(-500)}` : text;
         const wait = Number(res.headers.get('retry-after')) || 10 * attempt;
         throw Object.assign(new Error(`HTTP ${res.status}: ${body}`), { wait, retry: res.status === 429 || res.status >= 500 });
       }
