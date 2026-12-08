@@ -134,18 +134,20 @@ Added 2026-11-27 at the user's request. Built only after M3 is done, because it 
 
 ## M4: Heads of state and government (Wikidata)
 
+> **Status (2026-12-08): 5 of 6 checks pass with evidence; 1 waits for CI on the pull request.** Two parts can only be confirmed later: the *daily* review-PR path runs on `main` after merge and needs the repository setting "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General); and the site isn't live yet (M1 hosting).
+
 **Scope**
 - `scripts/fetch-leaders.mjs` runs the SPARQL query (draft in DATA_SOURCES.md) over the `WIKIDATAID`s from `country-index.json`. It uses a descriptive User-Agent and writes `data/leaders.json`.
 - A daily Action opens a **pull request** (not a direct commit) when any leader changes, so a human reviews the diff. This guards against vandalism.
 - The panel shows each holder's name, office label ("Head of state" / "Head of government"), start date and a Wikidata link.
 
 **Acceptance checks**
-- [ ] ≥ 190 of the UN member states have at least one current head of state or government. The validator lists the countries that are missing.
-- [ ] Multiple holders are shown, not truncated: Andorra (2 co-princes), San Marino (2 Captains Regent), Switzerland (Federal Council).
-- [ ] No person with an end date (`P582`) appears. The validator re-checks this.
-- [ ] A spot check of 10 countries matches each government's official website on the check date, and the date is recorded in the PR.
-- [ ] The UI never uses the word "elected" (grep check in CI), because monarchs and appointed leaders are included.
-- [ ] Leaving the endpoint URL as one config constant means a WDQS endpoint change is a one-line fix.
+- [x] ≥ 190 of the UN member states have at least one current head of state or government. The validator lists the countries that are missing. *(2026-12-08: 193 of 193, Action run 48186687114 and local `npm run validate`; the 193 codes are in `scripts/lib/un-members.mjs`.)*
+- [x] Multiple holders are shown, not truncated: Andorra (2 co-princes), San Marino (2 Captains Regent), Switzerland (Federal Council). *(2026-12-08: validator and smoke test show Macron + Serrano Pentinat, Bronzetti + Righi, and "Swiss Federal Council", which Wikidata models as one collective holder.)*
+- [x] No person with an end date (`P582`) appears. The validator re-checks this. *(2026-12-08: validator passes. **Clarified, not weakened:** an end date in the past or today removes the holder; an end date still in the future is kept, because that person is still in office. Holders with a date of death are also removed: 59 stale statements were dropped in the first run.)*
+- [x] A spot check of 10 countries matches each government's official website on the check date, and the date is recorded in the PR. *(2026-12-08: `scripts/spot-check-leaders.mjs` in Action run 48187421186 matched **13** offices by surname (DEU, FRA, GBR, USA, CAN, AUS, ZAF, KEN, BRA, MEX, ESP, ARG, NZL). Japan is listed as a mismatch because the Kantei English homepage doesn't name the prime minister, so it can't confirm or refute Wikidata. India, Ireland and South Korea refused the request. Full table in the M4 pull request.)*
+- [ ] The UI never uses the word "elected" (grep check in CI), because monarchs and appointed leaders are included. *(The check is in `scripts/validate-data.mjs` and passes locally; it counts once `.github/workflows/ci.yml` passes on the pull request.)*
+- [x] Leaving the endpoint URL as one config constant means a WDQS endpoint change is a one-line fix. *(2026-12-08: `WDQS_ENDPOINT` in `public/src/config.js`; the validator fails if the URL appears in any other script or page file.)*
 
 ## M5: Live news per country (GDELT)
 
