@@ -22,7 +22,7 @@ const PREFERRED = 'http://wikiba.se/ontology#PreferredRank';
 // Deprecated statements are excluded here; end dates, deaths and ranks are judged in
 // pickCurrent() so the rules can be unit-tested.
 export const holdersQuery = (qids) => `
-SELECT ?country ?role ?person ?personLabel ?start ?end ?died ?rank ?human ?article WHERE {
+SELECT ?country ?role ?person ?personLabel ?start ?end ?died ?rank ?human WHERE {
   VALUES ?country { ${qids.map((q) => `wd:${q}`).join(' ')} }
   { ?country p:P35 ?st . ?st ps:P35 ?person . BIND("hos" AS ?role) }
   UNION
@@ -33,8 +33,15 @@ SELECT ?country ?role ?person ?personLabel ?start ?end ?died ?rank ?human ?artic
   OPTIONAL { ?st pq:P582 ?end }
   OPTIONAL { ?person wdt:P570 ?died }
   OPTIONAL { ?person wdt:P31 wd:Q5 . BIND(true AS ?human) }
-  OPTIONAL { ?article schema:about ?person ; schema:isPartOf <https://en.wikipedia.org/> }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
+}`;
+
+// English Wikipedia articles of the holders. Kept out of holdersQuery: that join is the
+// expensive part, and WDQS answers HTTP 500 when a query runs past its time limit.
+export const articlesQuery = (personQids) => `
+SELECT ?person ?article WHERE {
+  VALUES ?person { ${personQids.map((q) => `wd:${q}`).join(' ')} }
+  ?article schema:about ?person ; schema:isPartOf <https://en.wikipedia.org/> .
 }`;
 
 // The office titles, e.g. "Federal President of Germany" (P1906) and "Chancellor of Germany" (P1313).
@@ -180,8 +187,25 @@ async function main() {
   const index = JSON.parse(await readFile(INDEX, 'utf8'));
   const qids = [...new Set(Object.values(index.countries).map((c) => c.qid).filter(Boolean))].sort();
   const today = new Date().toISOString().slice(0, 10);
-  const holders = await sparql(holdersQuery(qids));
-  const offices = await sparql(officesQuery(qids));
+  // Batches of 60 countries keep each query well inside WDQS's 60-second limit.
+  const holders = [];
+  const offices = [];
+  for (let i = 0; i < qids.length; i += 60) {
+    const batch = qids.slice(i, i + 60);
+    holders.push(...(await sparql(holdersQuery(batch))));
+    offices.push(...(await sparql(officesQuery(batch))));
+    console.log(`Batch ${i / 60 + 1}: ${batch.length} countries, ${holders.length} statements so far`);
+  }
+  // Attach Wikipedia articles (as an extra binding on each holder row) for the link in the panel.
+  const persons = [...new Set(holders.map((b) => v(b, 'person')).filter((u) => u?.startsWith(WD)).map((u) => u.replace(WD, '')))].sort();
+  const article = new Map();
+  for (let i = 0; i < persons.length; i += 200) {
+    for (const b of await sparql(articlesQuery(persons.slice(i, i + 200)))) article.set(v(b, 'person'), v(b, 'article'));
+  }
+  for (const b of holders) {
+    const a = article.get(v(b, 'person'));
+    if (a) b.article = { type: 'uri', value: a };
+  }
   const picked = pickCurrent(holders, today);
   const out = buildLeaders(index, picked, offices);
   const n = Object.keys(out.countries).length;

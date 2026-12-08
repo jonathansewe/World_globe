@@ -29,6 +29,11 @@ concurrency:
   group: refresh-leaders-${{ github.ref }}
   cancel-in-progress: false
 
+# Explicit bash adds -o pipefail, so `node … | tee` fails when node fails.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -58,6 +63,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SPOT_OUTCOME: ${{ steps.spot.outcome }}
         run: |
+          test -s public/data/leaders.json || { echo "::error::leaders.json was not created"; exit 1; }
           if git diff --quiet -- public/data/leaders.json && git ls-files --error-unmatch public/data/leaders.json >/dev/null 2>&1; then
             echo "No leader changed; nothing to do."
             exit 0
