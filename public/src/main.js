@@ -1,5 +1,5 @@
 // Entry point: the globe, the country panel (M1), World Bank statistics (M2),
-// the historical borders time slider (M3) and current leaders (M4).
+// the historical borders time slider (M3), current leaders (M4) and news headlines (M5).
 // globe.gl is loaded as a classic script before this module and exposes window.Globe.
 
 import { SITE_NAME } from './config.js';
@@ -25,6 +25,15 @@ const fmtInt = new Intl.NumberFormat('en-US');
 const fmtShort = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 const fmtDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // Wikidata dates are 'YYYY-MM-DD'; "-01-01" usually means only the year is known.
+const fmtRel = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+// "3 hours ago", "yesterday"; whole units only.
+function timeAgo(iso, now = Date.now()) {
+  const s = Math.round((new Date(iso).getTime() - now) / 1000);
+  for (const [unit, size] of [['day', 86400], ['hour', 3600], ['minute', 60]]) {
+    if (Math.abs(s) >= size) return fmtRel.format(Math.round(s / size), unit);
+  }
+  return 'just now';
+}
 const sinceText = (d) => (d.endsWith('-01-01') ? `since ${d.slice(0, 4)}` : `since ${fmtDate.format(new Date(`${d}T00:00:00Z`))}`);
 
 function applySiteName() {
@@ -120,6 +129,68 @@ function renderLeaders(entry) {
   }
 }
 
+// News section of the panel (M5). Headlines are collected at build time from GDELT
+// (scripts/fetch-news.mjs), one file per country, fetched only when a panel opens and
+// kept in memory, so reopening a country sends no request.
+const newsCache = new Map(); // key -> Promise of the file (or null when there is none)
+let newsIndex; // Promise of data/news/index.json
+let newsTicket = 0;
+
+function newsState(text, cls = '') {
+  const st = $('panel-news-state');
+  st.textContent = text;
+  st.className = `small ${cls}`;
+  st.hidden = !text;
+}
+
+async function renderNews(key, name) {
+  const ticket = ++newsTicket;
+  const list = $('panel-news-list');
+  list.replaceChildren();
+  $('panel-news-meta').textContent = '';
+  $('panel-news').hidden = false;
+  newsState('Loading headlines…');
+  newsIndex ??= getJSON('data/news/index.json').catch(() => null);
+  const index = await newsIndex;
+  if (ticket !== newsTicket) return;
+  if (!index) return newsState('Headlines are unavailable right now. Try again later.', 'warn');
+  if (index.noCode?.[key]) return newsState(`No headlines: ${index.noCode[key]}, so its outlets can't be told apart from its neighbours'.`);
+  if (!newsCache.has(key)) {
+    newsCache.set(key, fetch(`data/news/${encodeURIComponent(key)}.json`).then((r) => {
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }));
+  }
+  let file;
+  try {
+    file = await newsCache.get(key);
+  } catch {
+    newsCache.delete(key); // try again next time
+    if (ticket === newsTicket) newsState('Headlines are unavailable right now. Try again later.', 'warn');
+    return;
+  }
+  if (ticket !== newsTicket) return;
+  if (!file || !file.articles?.length) {
+    return newsState(`No recent articles from outlets based in ${name} in the last 24 hours.`);
+  }
+  $('panel-news-meta').textContent = `From outlets based in ${name} · collected ${timeAgo(file.fetched)}`;
+  for (const a of file.articles) {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = a.url;
+    link.textContent = a.title; // textContent, never innerHTML: titles are untrusted
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const meta = document.createElement('span');
+    meta.className = 'muted small';
+    meta.textContent = [a.domain, timeAgo(a.seen), a.lang].filter(Boolean).join(' · ');
+    li.append(link, document.createElement('br'), meta);
+    list.append(li);
+  }
+  newsState('');
+}
+
 async function start() {
   applySiteName();
   if (!hasWebGL() || typeof window.Globe !== 'function') {
@@ -190,6 +261,7 @@ async function start() {
       fillRows($('panel-stats'), [['Statistics', 'Not loaded yet']]);
     }
     if (leaders) renderLeaders(leaders.countries[key]);
+    renderNews(key, info.name);
     $('panel-leaders').hidden = !leaders;
     fillRows($('panel-codes'), [
       ['ISO 3166 code', info.iso3 || 'None (not an ISO country)'],
@@ -210,13 +282,15 @@ async function start() {
     $('panel-name-fr').textContent = `Borders of ${mode}`;
     $('panel-stats').replaceChildren();
     $('panel-leaders').hidden = true; // present-day data only
+    $('panel-news').hidden = true;
+    newsTicket++; // drop any headline request still in flight
     fillRows($('panel-codes'), [
       ['Controlled by', p.SUBJECTO || 'Unknown'],
       ['Part of', p.PARTOF || 'Unknown'],
       ['Border precision', PRECISION[p.BORDERPRECISION] || 'Unknown'],
       ['Map year', String(mode)],
     ]);
-    $('panel-credit').textContent = `${history.credit}. Present-day statistics and leaders are hidden on historical maps.`;
+    $('panel-credit').textContent = `${history.credit}. Present-day statistics, leaders and news are hidden on historical maps.`;
     $('panel').hidden = false;
   }
 
