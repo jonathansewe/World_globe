@@ -230,6 +230,8 @@ try {
     await tg.focus();
     await wp.keyboard.press('Space');
     const offCount = await wp.evaluate(() => window.__worldGlobe.activeWars().length);
+    // Markers leave the DOM on the next rendered frame.
+    await wp.waitForFunction(() => document.querySelectorAll('.war-marker').length === 0, null, { timeout: 5000 }).catch(() => {});
     const offMarkers = await wp.locator('.war-marker').count();
     await wp.keyboard.press('Space');
     const onCount = await wp.evaluate(() => window.__worldGlobe.activeWars().length);

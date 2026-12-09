@@ -21,8 +21,8 @@ id,name,start,end,approx,lat,lon,belligerents,wikipedia
 byzantine_sasanian_602,Byzantine–Sasanian War of 602–628,602,628,,37.0,40.0,Byzantine Empire; Sasanian Empire,Byzantine–Sasanian War of 602–628
 muslim_conquest_persia,Muslim conquest of Persia,633,654,,33.0,44.4,Rashidun Caliphate; Sasanian Empire,Muslim conquest of Persia
 muslim_conquest_maghreb,Muslim conquest of the Maghreb,647,709,,35.7,10.1,Rashidun and Umayyad caliphates; Byzantine Empire and Berber states,Muslim conquest of the Maghreb
-umayyad_conquest_hispania,Umayyad conquest of Hispania,711,718,,37.9,-4.8,Umayyad Caliphate; Visigothic Kingdom,Umayyad conquest of Hispania
-abbasid_revolution,Abbasid Revolution,747,750,,37.6,62.2,Abbasids; Umayyad Caliphate,Abbasid Revolution
+umayyad_conquest_hispania,Muslim conquest of the Iberian Peninsula,711,718,,37.9,-4.8,Umayyad Caliphate; Visigothic Kingdom,Muslim conquest of the Iberian Peninsula
+abbasid_revolution,Abbasid revolution,747,750,,37.6,62.2,Abbasids; Umayyad Caliphate,Abbasid revolution
 an_lushan_rebellion,An Lushan Rebellion,755,763,,34.3,108.9,Tang dynasty; Yan (An Lushan and Shi Siming),An Lushan rebellion
 saxon_wars,Saxon Wars,772,804,,52.0,9.0,Francia; Saxons,Saxon Wars
 great_heathen_army,Great Heathen Army invasion of England,865,878,,53.0,-1.0,Norse armies; Anglo-Saxon kingdoms,Great Heathen Army
@@ -40,10 +40,10 @@ wars_of_the_roses,Wars of the Roses,1455,1487,,53.0,-1.5,House of Lancaster; Hou
 granada_war,Granada War,1482,1492,,37.18,-3.6,Crown of Castile and Crown of Aragon; Emirate of Granada,Granada War
 italian_wars,Italian Wars,1494,1559,,44.0,10.0,France; Spain and the Holy Roman Empire; Italian states,Italian Wars
 conquest_aztec,Spanish conquest of the Aztec Empire,1519,1521,,19.43,-99.13,Spanish Empire and Tlaxcala; Aztec Empire,Spanish conquest of the Aztec Empire
-ethiopian_adal_war,Ethiopian–Adal war,1529,1543,,9.0,40.5,Ethiopian Empire and Portugal; Adal Sultanate and Ottoman Empire,Ethiopian–Adal war
+ethiopian_adal_war,Ethiopian–Adal War,1529,1543,,9.0,40.5,Ethiopian Empire and Portugal; Adal Sultanate and Ottoman Empire,Ethiopian–Adal War
 conquest_inca,Spanish conquest of the Inca Empire,1532,1572,,-13.5,-72.0,Spanish Empire; Inca Empire,Spanish conquest of the Inca Empire
 eighty_years_war,Eighty Years' War,1568,1648,,51.8,4.9,Dutch Republic; Spanish Empire,Eighty Years' War
-imjin_war,Japanese invasions of Korea,1592,1598,,37.5,127.0,Joseon and Ming dynasty; Japan (Toyotomi regime),Japanese invasions of Korea (1592–1598)
+imjin_war,Imjin War,1592,1598,,37.5,127.0,Joseon and Ming dynasty; Japan (Toyotomi regime),Imjin War
 thirty_years_war,Thirty Years' War,1618,1648,,50.5,11.0,Holy Roman Empire and Spain; Sweden and France and Protestant states,Thirty Years' War
 ming_qing_transition,Transition from Ming to Qing,1618,1683,,39.9,116.4,Qing dynasty; Ming dynasty and Southern Ming,Transition from Ming to Qing
 english_civil_war,English Civil War,1642,1651,,52.5,-1.5,Parliamentarians; Royalists,English Civil War

@@ -77,7 +77,7 @@
   },
   {
    "id": "umayyad_conquest_hispania",
-   "name": "Umayyad conquest of Hispania",
+   "name": "Muslim conquest of the Iberian Peninsula",
    "start": 711,
    "end": 718,
    "ongoing": false,
@@ -91,17 +91,17 @@
    "sources": [
     {
      "label": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Umayyad_conquest_of_Hispania"
+     "url": "https://en.wikipedia.org/wiki/Muslim_conquest_of_the_Iberian_Peninsula"
     },
     {
      "label": "Wikidata",
-     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Umayyad_conquest_of_Hispania"
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Muslim_conquest_of_the_Iberian_Peninsula"
     }
    ]
   },
   {
    "id": "abbasid_revolution",
-   "name": "Abbasid Revolution",
+   "name": "Abbasid revolution",
    "start": 747,
    "end": 750,
    "ongoing": false,
@@ -115,11 +115,11 @@
    "sources": [
     {
      "label": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Abbasid_Revolution"
+     "url": "https://en.wikipedia.org/wiki/Abbasid_revolution"
     },
     {
      "label": "Wikidata",
-     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Abbasid_Revolution"
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Abbasid_revolution"
     }
    ]
   },
@@ -537,7 +537,7 @@
   },
   {
    "id": "ethiopian_adal_war",
-   "name": "Ethiopian–Adal war",
+   "name": "Ethiopian–Adal War",
    "start": 1529,
    "end": 1543,
    "ongoing": false,
@@ -551,11 +551,11 @@
    "sources": [
     {
      "label": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Ethiopian%E2%80%93Adal_war"
+     "url": "https://en.wikipedia.org/wiki/Ethiopian%E2%80%93Adal_War"
     },
     {
      "label": "Wikidata",
-     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Ethiopian%E2%80%93Adal_war"
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Ethiopian%E2%80%93Adal_War"
     }
    ]
   },
@@ -609,7 +609,7 @@
   },
   {
    "id": "imjin_war",
-   "name": "Japanese invasions of Korea",
+   "name": "Imjin War",
    "start": 1592,
    "end": 1598,
    "ongoing": false,
@@ -623,11 +623,11 @@
    "sources": [
     {
      "label": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Japanese_invasions_of_Korea_(1592%E2%80%931598)"
+     "url": "https://en.wikipedia.org/wiki/Imjin_War"
     },
     {
      "label": "Wikidata",
-     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Japanese_invasions_of_Korea_(1592%E2%80%931598)"
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Imjin_War"
     }
    ]
   },
