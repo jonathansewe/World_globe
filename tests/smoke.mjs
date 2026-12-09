@@ -1,8 +1,9 @@
-// Browser smoke test for M1. Starts a local server on public/, opens the page in
+// Browser smoke test (M1 onwards). Starts a local server on public/, opens the page in
 // headless Chromium and checks the globe, the panel, the phone layout and the WebGL fallback.
 // Usage: node tests/smoke.mjs
 
 import { spawn } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const PORT = 8123;
@@ -32,7 +33,13 @@ try {
   // Desktop
   const page = await newPage({ viewport: { width: 1280, height: 800 } });
   const errors = [];
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // Until the news Action has run on main, data/news/ doesn't exist and its 404s are expected.
+  const newsMissing = !existsSync('public/data/news/index.json');
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    if (newsMissing && /\/data\/news\//.test(m.location()?.url ?? '')) return;
+    errors.push(`${m.text()} ${m.location()?.url ?? ''}`);
+  });
   page.on('pageerror', (e) => errors.push(e.message));
   const t0 = Date.now();
   await page.goto(URL);
@@ -95,6 +102,97 @@ try {
     check('M4: panel never says "elected"', !/\belected\b/i.test(panelText));
   } else {
     check('M4: leaders.json present', false, 'not created yet by the leaders refresh Action; M4 UI checks skipped');
+  }
+
+  // M5: news headlines. Real files exist only after the news refresh Action has run on
+  // main; until then the test serves fixtures so the UI states can still be checked.
+  {
+    const np = await newPage({ viewport: { width: 1280, height: 800 } });
+    const newsErrors = [];
+    np.on('pageerror', (e) => newsErrors.push(e.message));
+    const requests = [];
+    np.on('request', (r) => requests.push(r.url()));
+    const realNews = existsSync('public/data/news/index.json');
+    const index = JSON.parse(readFileSync('public/data/country-index.json', 'utf8'));
+    const all = Object.entries(index.countries ?? index);
+    if (!realNews) {
+      const counts = {};
+      const noCode = {};
+      for (const [k, c] of all) {
+        if (c.fips) counts[k] = 1; else noCode[k] = `GDELT has no separate country code for ${c.name}`;
+      }
+      const now = new Date().toISOString();
+      await np.route('**/data/news/*.json', (route) => {
+        const key = route.request().url().split('/').pop().replace('.json', '');
+        if (key === 'index') {
+          return route.fulfill({ json: { source: 'The GDELT Project', url: 'https://www.gdeltproject.org/', fetched: now, counts, noCode, failed: {} } });
+        }
+        // Every third country has no articles, to exercise that state too.
+        const articles = key.charCodeAt(1) % 3 === 0 ? [] : [{ title: `Fixture headline for ${key}`, url: `https://example.org/${key}`, domain: 'example.org', lang: 'English', seen: now }];
+        return route.fulfill({ json: { key, codes: [], fetched: now, articles } });
+      });
+    }
+    const XSS = '<img src=x onerror="window.__xss=1">Title';
+    await np.route('**/data/news/DEU.json', (route) => route.fulfill({ json: { key: 'DEU', codes: ['GM'], fetched: new Date().toISOString(), articles: [{ title: XSS, url: 'https://example.org/x', domain: 'example.org', lang: 'German', seen: new Date().toISOString() }] } }));
+    await np.route('**/data/news/FRA.json', (route) => route.fulfill({ status: 503, body: 'Service Unavailable' }));
+    await np.goto(URL);
+    await np.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+
+    const newsOf = async (key) => {
+      await np.evaluate((k) => window.__worldGlobe.select(k), key);
+      await np.waitForFunction(() => {
+        const st = document.querySelector('#panel-news-state');
+        return document.querySelectorAll('#panel-news-list li').length > 0 || (!st.hidden && !/Loading/.test(st.textContent));
+      }, null, { timeout: 10000 });
+      return np.evaluate(() => ({
+        items: document.querySelectorAll('#panel-news-list li').length,
+        state: document.querySelector('#panel-news-state').hidden ? '' : document.querySelector('#panel-news-state').textContent,
+      }));
+    };
+    const overrides = ['NOR', 'ISR', 'PSE', 'SSD', 'CYN', 'SOL'];
+    const pool = all.map(([k]) => k).filter((k) => !overrides.includes(k) && !['DEU', 'FRA'].includes(k));
+    const picked = [];
+    while (picked.length < 20) {
+      const k = pool[Math.floor(Math.random() * pool.length)];
+      if (!picked.includes(k)) picked.push(k);
+    }
+    const bad = [];
+    const summary = [];
+    for (const k of [...picked, ...overrides]) {
+      const r = await newsOf(k);
+      const ok = r.items > 0 || /No recent articles|No headlines:/.test(r.state);
+      if (!ok) bad.push(`${k}: ${r.state || 'nothing shown'}`);
+      summary.push(`${k}:${r.items || (/No headlines/.test(r.state) ? 'no-code' : 'none')}`);
+    }
+    const noCodeOk = (await newsOf('CYN')).state.startsWith('No headlines') && (await newsOf('SOL')).state.startsWith('No headlines');
+    check(`M5: 20 random + 6 override countries show articles or an explicit state${realNews ? '' : ' (fixture data: real files come from the news Action on main)'}`, bad.length === 0 && noCodeOk, bad.length ? bad.join(' | ') : summary.join(' '));
+
+    const deu = await newsOf('DEU');
+    const xss = await np.evaluate(() => ({ text: document.querySelector('#panel-news-list a')?.textContent, imgs: document.querySelectorAll('#panel-news-list img').length, fired: window.__xss === 1 }));
+    check('M5: article titles render as text, not HTML (XSS)', deu.items === 1 && xss.text === XSS && xss.imgs === 0 && !xss.fired, JSON.stringify(xss));
+    const linkRel = await np.locator('#panel-news-list a').first().getAttribute('rel');
+    check('M5: headline links open in a new tab with noopener noreferrer', /noopener/.test(linkRel) && /noreferrer/.test(linkRel), linkRel);
+    const credit = await np.locator('#panel-news a[href="https://www.gdeltproject.org/"]').count();
+    const creditText = await np.locator('#panel-news').textContent();
+    check('M5: "News data: The GDELT Project" credit and link under the list', credit === 1 && creditText.includes('News data: The GDELT Project'));
+
+    const fra = await newsOf('FRA');
+    const fraCodes = await np.locator('#panel-codes dd').first().textContent();
+    check('M5: a failed news file load (mocked 503) shows "unavailable" and the panel keeps working', /unavailable/i.test(fra.state) && fraCodes === 'FRA' && await np.locator('#panel-news-title').isVisible(), `${fra.state} | ISO cell: ${fraCodes}`);
+
+    const before = requests.filter((u) => u.endsWith('/data/news/DEU.json')).length;
+    await newsOf('ITA');
+    await newsOf('DEU');
+    const after = requests.filter((u) => u.endsWith('/data/news/DEU.json')).length;
+    check('M5: reopening a country sends 0 new requests', before === 1 && after === 1, `DEU.json requests: ${before} then ${after}`);
+    const gdelt = requests.filter((u) => /gdeltproject\.org/.test(u));
+    check('M5: the browser sends no request to GDELT', gdelt.length === 0, gdelt.slice(0, 3).join(' '));
+
+    await np.evaluate(() => window.__worldGlobe.setYear(1914));
+    await np.evaluate(() => window.__worldGlobe.select(window.__worldGlobe.current().features[0].properties.NAME ?? ''));
+    check('M5: headlines are hidden on a historical map', await np.locator('#panel-news').isHidden());
+    check('M5: no page errors on the news page', newsErrors.length === 0, newsErrors.join(' | '));
+    await np.close();
   }
 
   // M3: historical borders.

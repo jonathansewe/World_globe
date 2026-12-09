@@ -104,6 +104,26 @@ const wdqsFiles = [];
 for (const f of codeFiles) if ((await readFile(f, 'utf8')).includes('query.wikidata.org')) wdqsFiles.push(f);
 check(wdqsFiles.length === 1 && wdqsFiles[0] === 'public/src/config.js', `The WDQS URL must appear only in public/src/config.js, found in: ${wdqsFiles.join(', ')}`);
 
+// M5: news headlines. The folder only exists once the news refresh Action has run.
+let newsIndex = null;
+try { newsIndex = JSON.parse(await readFile('public/data/news/index.json', 'utf8')); } catch { console.log('news/index.json not present yet (created by the news refresh Action).'); }
+if (newsIndex) {
+  check(/GDELT/.test(newsIndex.source) && newsIndex.url === 'https://www.gdeltproject.org/', 'news/index.json must name GDELT and link to gdeltproject.org');
+  const ageH = (Date.now() - Date.parse(newsIndex.fetched)) / 3.6e6;
+  console.log(`News: fetched ${newsIndex.fetched} (${ageH.toFixed(1)} h ago), ${Object.keys(newsIndex.counts).length} countries, ${Object.keys(newsIndex.noCode).length} without a GDELT code, ${Object.keys(newsIndex.failed).length} failed.`);
+  if (ageH > 48) console.warn(`WARNING: headlines are ${ageH.toFixed(0)} hours old; check the news refresh Action.`);
+  for (const key of Object.keys(newsIndex.counts)) {
+    check(countries[key], `news for unknown country key ${key}`);
+    let f;
+    try { f = JSON.parse(await readFile(`public/data/news/${key}.json`, 'utf8')); } catch { check(false, `news/${key}.json missing`); continue; }
+    check(f.articles.length <= 20, `news/${key}.json has ${f.articles.length} articles (max 20)`);
+    for (const a of f.articles) {
+      check(a.title && /^https?:\/\//.test(a.url) && !Number.isNaN(Date.parse(a.seen)), `news/${key}.json: bad article ${JSON.stringify(a).slice(0, 120)}`);
+    }
+    check(new Set(f.articles.map((a) => a.url)).size === f.articles.length, `news/${key}.json has duplicate URLs`);
+  }
+}
+
 // M3: historical border snapshots.
 const hist = JSON.parse(await readFile('public/data/history-index.json', 'utf8'));
 check(hist.years.length === 32 && hist.years[0] === 600 && hist.years.at(-1) === 2010, 'history-index.json must list the 32 snapshots 600..2010');
@@ -124,6 +144,25 @@ const sourceMd = await readFile(`public/${hist.folder}/SOURCE.md`, 'utf8');
 check(sourceMd.includes(hist.commit), 'SOURCE.md must name the pinned upstream commit');
 check(hist.folder.includes(hist.commit.slice(0, 7)), 'History folder name must contain the pinned commit (immutable cache)');
 console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024).toFixed(0)} KB gzipped (limit 400).`);
+
+// Cloudflare _headers: "*" matches "/" too, and overlapping rules join Cache-Control values
+// with a comma. Every deployed data file must match exactly one Cache-Control rule.
+{
+  const rules = [];
+  let cur = null;
+  for (const line of (await readFile('public/_headers', 'utf8')).split('\n')) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    if (!/^\s/.test(line)) { cur = { path: line.trim(), cache: false }; rules.push(cur); } else if (/^\s+Cache-Control:/i.test(line) && cur) cur.cache = true;
+  }
+  const toRe = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
+  const cacheRules = rules.filter((r) => r.cache).map((r) => ({ ...r, re: toRe(r.path) }));
+  const samples = ['/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json',
+    `/${hist.folder.replace(/^\/?/, '')}/world_600.json`, '/data/news/index.json', '/data/news/DEU.json', '/vendor/globe.gl-2.46.2.min.js'];
+  for (const s of samples) {
+    const hits = cacheRules.filter((r) => r.re.test(s)).map((r) => r.path);
+    check(hits.length === 1, `_headers: ${s} matches ${hits.length} Cache-Control rules (${hits.join(', ')}); must be exactly 1`);
+  }
+}
 
 const size = (p) => readFile(p).then((b) => gzipSync(b).length);
 const total = (await Promise.all([

@@ -1,0 +1,63 @@
+# Refreshes public/data/news/*.json (recent headlines per country) from GDELT.
+#
+# Build-time transport (PLAN.md M5): the browser never calls GDELT. Every 6 hours this
+# job asks GDELT for each country's last-24-hour articles, waiting at least 5.5 s
+# between requests, and commits the files. Each commit redeploys the site.
+# Runs only on main: on the schedule, or by hand (Actions → Run workflow). It never
+# runs on pushes, so work branches don't trigger it or its failure emails.
+name: Refresh news (GDELT)
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours at :17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-news-${{ github.ref }}
+  cancel-in-progress: false
+
+# Explicit bash adds -o pipefail, so `node … | tee` fails when node fails.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50 # ~245 requests at one per 5.5 s is about 23 minutes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dev dependencies (no browsers needed here)
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Unit test the transform
+        run: node --test tests/news.test.mjs
+      - name: Fetch headlines from GDELT
+        run: node scripts/fetch-news.mjs
+      - name: Validate all data
+        run: node scripts/validate-data.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- public/data/news && [ -z "$(git ls-files --others --exclude-standard public/data/news)" ]; then
+            echo "No change in headlines; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/news
+          git commit -m "Refresh news headlines from GDELT"
+          # Another commit may have landed during the ~25-minute run: rebase onto it.
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1

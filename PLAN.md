@@ -149,22 +149,26 @@ Added 2026-11-27 at the user's request. Built only after M3 is done, because it 
 - [x] The UI never uses the word "elected" (grep check in CI), because monarchs and appointed leaders are included. *(2026-12-09: the check is in `scripts/validate-data.mjs`; its CI step passed on PR #2, run 48187715058 on eddb15f.)*
 - [x] Leaving the endpoint URL as one config constant means a WDQS endpoint change is a one-line fix. *(2026-12-08: `WDQS_ENDPOINT` in `public/src/config.js`; the validator fails if the URL appears in any other script or page file.)*
 
-## M5: Live news per country (GDELT)
+## M5: News per country (GDELT)
+
+> **Transport decided 2026-12-08: build-time headlines.** The M1 CORS test hasn't run on a real browser yet, so the browser never calls GDELT. A scheduled GitHub Action collects headlines every 6 hours and commits them as JSON, with no keys. "Latest" therefore means at most about 6 hours old. **A live browser fetch can be added after the M1 CORS test** shows that `api.gdeltproject.org` allows it; the panel code would then fetch from GDELT first and fall back to these files.
+
+> **Status (2026-12-09): 3 of 6 checks pass; 3 wait for the first real run of the news Action on `main` after merge.** The refresh workflows run only on `main` (schedule or by hand), so this branch has no real headlines. The UI was tested on fixture files.
 
 **Scope**
-- Opening a country's panel fetches up to 20 recent articles from outlets **based in** that country (`sourcecountry:<FIPS>`, `timespan=24h`, `sort=datedesc`). The transport is whichever M1 decided on.
-- The FIPS override table covers Norway, Israel, Palestine, South Sudan, N. Cyprus and Somaliland.
-- A global throttle allows at most 1 request per 5 s. Results are cached in `sessionStorage` for 15 min, and nothing is fetched on hover.
+- `scripts/fetch-news.mjs` collects up to 20 recent articles per country from outlets **based in** that country (`sourcecountry:<FIPS>`, `timespan=24h`, `sort=datedesc`). It sends one request at a time, at least 5.5 s apart, and writes `data/news/<KEY>.json` plus `data/news/index.json`. `.github/workflows/refresh-news.yml` runs it every 6 hours.
+- FIPS overrides from M1: Norway `NO`, Israel `IS`, Palestine `WE` + `GZ`, South Sudan `OD`. N. Cyprus and Somaliland have no FIPS code of their own, so their panel says GDELT can't separate their outlets.
+- The browser loads a country's file only when its panel opens and keeps it in memory: no request on hover, none when the panel is reopened.
 - Each item shows title, outlet domain, time ago and language, and opens in a new tab with `rel="noopener noreferrer"`. Items are de-duplicated by URL and title.
-- Clear states for loading, no articles, rate-limited and unavailable.
+- Clear states for loading, no recent articles, no GDELT code, and unavailable.
 
 **Acceptance checks**
-- [ ] The accepted `sourcecountry` format is confirmed and recorded in DATA_SOURCES.md.
-- [ ] 20 random countries plus the 6 override countries each return articles or the explicit "no recent articles" state. The Playwright test passes.
-- [ ] Opening 10 countries quickly sends ≤ 1 request per 5 s (checked in the network log), and a reopen within 15 min sends **0** requests.
-- [ ] A forced 429 (mocked in the test) shows the rate-limit message and the panel keeps working.
-- [ ] The "News data: The GDELT Project" credit and link appear under the list.
-- [ ] Article titles are inserted as text, not HTML (XSS check: a test with a title like `<img onerror>` renders literally).
+- [ ] The accepted `sourcecountry` format is confirmed and recorded in DATA_SOURCES.md. *(Pending: `index.json` records `sourcecountryCheck` on the first run on `main`.)*
+- [ ] 20 random countries plus the 6 override countries each show articles or an explicit state ("no recent articles", or "no GDELT code" for N. Cyprus and Somaliland). The Playwright test passes. *(Pending real data: the test passes on fixture files, and it switches to the real files automatically once they exist.)*
+- [ ] *(Changed 2026-12-08 for the build-time transport. Was: "Opening 10 countries quickly sends ≤ 1 request per 5 s, and a reopen within 15 min sends 0 requests.")* The browser sends **no** request to GDELT; the build script's requests are at least 5 s apart (checked in the Action log timestamps); and reopening a country sends **0** requests (checked in the network log). *(Pending: the smoke test confirms no browser request to GDELT and 0 requests on reopen; the Action log timestamps arrive with the first run on `main`.)*
+- [x] *(Changed 2026-12-08 for the same reason. Was: "A forced 429 (mocked in the test) shows the rate-limit message and the panel keeps working.")* A GDELT 429 or text rate-limit reply is retried with backoff and never saved as an empty list (unit test), and a failed news file load (mocked 503 in the browser) shows the "unavailable" message while the rest of the panel keeps working (smoke test). *(2026-12-09: unit tests 13–15 in `tests/news.test.mjs`; smoke test with a mocked 503 for France shows "Headlines are unavailable right now" and the panel still shows FRA.)*
+- [x] The "News data: The GDELT Project" credit and link appear under the list. *(2026-12-09: smoke test.)*
+- [x] Article titles are inserted as text, not HTML (XSS check: a test with a title like `<img onerror>` renders literally). *(2026-12-09: smoke test serves the title `<img src=x onerror=…>Title`; it renders literally, no `<img>` element, the handler doesn't fire.)*
 
 ## M6: Official TV links and launch hardening
 

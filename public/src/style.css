@@ -102,6 +102,13 @@ footer {
 #panel-leaders-list dd { margin: 2px 0 0; }
 #panel-leaders p { margin: 4px 0 12px; }
 
+#panel-news h3 { margin: 0 0 4px; font-size: 15px; }
+#panel-news-meta { margin: 0 0 6px; }
+#panel-news-list { margin: 0; padding-left: 1.2em; }
+#panel-news-list li { margin: 0 0 8px; overflow-wrap: anywhere; }
+#panel-news p { margin: 4px 0 12px; }
+.warn { color: #ffcf8a; }
+
 /* Time slider and colour control, bottom centre. */
 #controls {
   position: fixed;
