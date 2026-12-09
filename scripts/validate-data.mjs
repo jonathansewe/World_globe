@@ -1,9 +1,10 @@
 // Checks the generated data. Exits with code 1 on any failure.
 // Usage: node scripts/validate-data.mjs
 
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { isInverted } from './lib/rewind.mjs';
+import { UN_MEMBERS } from './lib/un-members.mjs';
 
 const geo = JSON.parse(await readFile('public/data/countries-50m.json', 'utf8'));
 const { countries } = JSON.parse(await readFile('public/data/country-index.json', 'utf8'));
@@ -58,6 +59,50 @@ if (wb) {
   const noData = Object.entries(countries).filter(([, c]) => !c.iso3 || !wb.countries[c.iso3]?.pop).map(([k, c]) => `${k} ${c.name}`);
   console.log(`No World Bank population (${noData.length}): ${noData.join('; ')}`);
 }
+
+// M4: heads of state and government. The file only exists once the refresh Action has run.
+let leaders = null;
+try { leaders = JSON.parse(await readFile('public/data/leaders.json', 'utf8')); } catch { console.log('leaders.json not present yet (created by the leaders refresh Action).'); }
+if (leaders) {
+  const L = leaders.countries;
+  const today = new Date().toISOString().slice(0, 10);
+  const holdersOf = (k) => [...(L[k]?.hos ?? []), ...(L[k]?.hog ?? [])];
+  const missingUn = UN_MEMBERS.filter((k) => holdersOf(k).length === 0);
+  console.log(`UN members with no current leader (${missingUn.length}): ${missingUn.map((k) => `${k} ${countries[k]?.name}`).join('; ') || 'none'}`);
+  check(UN_MEMBERS.length - missingUn.length >= 190, `Only ${UN_MEMBERS.length - missingUn.length} of 193 UN members have a current leader (need 190)`);
+  for (const [k, min, label] of [['AND', 2, 'co-princes'], ['SMR', 2, 'Captains Regent'], ['CHE', 1, 'Federal Council']]) {
+    const hos = L[k]?.hos ?? [];
+    console.log(`${k} heads of state (${label}): ${hos.map((h) => h.name).join(', ') || 'none'}`);
+    check(hos.length >= min, `${k} should have at least ${min} heads of state (${label}), has ${hos.length}`);
+  }
+  for (const [k, c] of Object.entries(L)) {
+    check(countries[k], `leaders.json key ${k} is not in the country index`);
+    for (const h of [...c.hos, ...c.hog]) {
+      check(/^Q\d+$/.test(h.qid) && h.name, `${k}: holder without Q-id or name`);
+      check(!h.end || h.end > today, `${k}: ${h.name} has end date ${h.end}, so is no longer in office`);
+    }
+  }
+  check(leaders.license === 'CC0-1.0', 'leaders.json must carry the CC0 license');
+}
+
+// M4: the UI never says "elected" (monarchs and appointed leaders are included), checked
+// in the page code and in every text the leaders panel can display.
+const uiFiles = ['public/index.html', ...(await readdir('public/src')).map((f) => `public/src/${f}`)];
+const electedHits = [];
+for (const f of uiFiles) if (/\belected\b/i.test(await readFile(f, 'utf8'))) electedHits.push(f);
+if (leaders) for (const [k, c] of Object.entries(leaders.countries)) {
+  for (const t of [c.hosOffice, c.hogOffice, ...c.hos.map((h) => h.name), ...c.hog.map((h) => h.name)]) {
+    if (t && /\belected\b/i.test(t)) electedHits.push(`leaders.json ${k}: "${t}"`);
+  }
+}
+check(electedHits.length === 0, `The word "elected" appears in UI text: ${electedHits.join(', ')}`);
+
+// M4: the Wikidata endpoint lives in exactly one place, so an endpoint move is a one-line fix.
+// (This validator is skipped: it has to contain the URL to search for it.)
+const codeFiles = [...uiFiles, ...(await readdir('scripts')).filter((f) => f.endsWith('.mjs') && f !== 'validate-data.mjs').map((f) => `scripts/${f}`)];
+const wdqsFiles = [];
+for (const f of codeFiles) if ((await readFile(f, 'utf8')).includes('query.wikidata.org')) wdqsFiles.push(f);
+check(wdqsFiles.length === 1 && wdqsFiles[0] === 'public/src/config.js', `The WDQS URL must appear only in public/src/config.js, found in: ${wdqsFiles.join(', ')}`);
 
 // M3: historical border snapshots.
 const hist = JSON.parse(await readFile('public/data/history-index.json', 'utf8'));

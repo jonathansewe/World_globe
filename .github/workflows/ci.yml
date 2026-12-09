@@ -1,0 +1,43 @@
+# Checks every pull request and every push to main: data validation (including the
+# "never say elected" grep from PLAN.md M4), unit tests and the browser smoke test.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Explicit bash adds -o pipefail, so `node … | tee` fails when node fails.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate data and UI text
+        run: node scripts/validate-data.mjs
+      - name: Unit tests
+        run: node --test tests/*.test.mjs
+      - name: Install Chromium for the smoke test
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: mkdir -p test-results && node tests/smoke.mjs
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: test-results/
+          if-no-files-found: ignore

@@ -96,6 +96,12 @@ footer {
 #panel-stats dd { margin: 0; font-weight: 600; }
 #panel-stats:empty { display: none; }
 
+#panel-leaders h3 { margin: 0 0 6px; font-size: 15px; }
+#panel-leaders-list { margin: 0 0 6px; }
+#panel-leaders-list dt { color: #9fb0c3; margin-top: 6px; }
+#panel-leaders-list dd { margin: 2px 0 0; }
+#panel-leaders p { margin: 4px 0 12px; }
+
 /* Time slider and colour control, bottom centre. */
 #controls {
   position: fixed;

@@ -1,0 +1,5030 @@
+{
+ "source": "Wikidata",
+ "license": "CC0-1.0",
+ "url": "https://www.wikidata.org/",
+ "note": "Current holders of the offices of head of state (P35) and head of government (P6). Holders include monarchs and appointed leaders.",
+ "countries": {
+  "ABW": {
+   "qid": "Q21203",
+   "hogOffice": "Prime Minister of Aruba",
+   "hos": [
+    {
+     "qid": "Q154952",
+     "name": "William Alexander of the Netherlands",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Willem-Alexander_of_the_Netherlands"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q23038705",
+     "name": "Evelyn Wever-Croes",
+     "start": "2017-11-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Evelyn_Wever-Croes"
+    }
+   ]
+  },
+  "AFG": {
+   "qid": "Q889",
+   "hosOffice": "Supreme Leader of Afghanistan",
+   "hogOffice": "Prime Minister of Afghanistan",
+   "hos": [
+    {
+     "qid": "Q24237654",
+     "name": "Hibatullah Akhundzada",
+     "start": "2021-08-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hibatullah_Akhundzada"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q108444479",
+     "name": "Mohammad Hasan Akhund",
+     "start": "2023-07-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hasan_Akhund"
+    }
+   ]
+  },
+  "AGO": {
+   "qid": "Q916",
+   "hosOffice": "President of Angola",
+   "hogOffice": "President of Angola",
+   "hos": [
+    {
+     "qid": "Q28650390",
+     "name": "João Lourenço",
+     "start": "2017-08-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Louren%C3%A7o"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q28650390",
+     "name": "João Lourenço",
+     "start": "2017-09-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Louren%C3%A7o"
+    }
+   ]
+  },
+  "AIA": {
+   "qid": "Q25228",
+   "hogOffice": "Premier of Anguilla",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q98079363",
+     "name": "Ellis Webster",
+     "start": "2020-06-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ellis_Webster"
+    }
+   ]
+  },
+  "ALA": {
+   "qid": "Q5689",
+   "hogOffice": "lantråd",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q2269243",
+     "name": "Katrin Sjögren",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Katrin_Sj%C3%B6gren"
+    }
+   ]
+  },
+  "ALB": {
+   "qid": "Q222",
+   "hosOffice": "President of Albania",
+   "hogOffice": "Prime Minister of Albania",
+   "hos": [
+    {
+     "qid": "Q107422711",
+     "name": "Bajram Begaj",
+     "start": "2022-07-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bajram_Begaj"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q316901",
+     "name": "Edi Rama",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Edi_Rama"
+    }
+   ]
+  },
+  "AND": {
+   "qid": "Q228",
+   "hosOffice": "Episcopal Co-Prince",
+   "hogOffice": "Prime Minister of Andorra",
+   "hos": [
+    {
+     "qid": "Q3052772",
+     "name": "Emmanuel Macron",
+     "start": "2017-05-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Emmanuel_Macron"
+    },
+    {
+     "qid": "Q93244592",
+     "name": "Josep-Lluís Serrano Pentinat",
+     "start": "2025-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Josep-Llu%C3%ADs_Serrano_Pentinat"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q21001195",
+     "name": "Xavier Espot Zamora",
+     "start": "2019-05-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Xavier_Espot_Zamora"
+    }
+   ]
+  },
+  "ARE": {
+   "qid": "Q878",
+   "hosOffice": "President of the United Arab Emirates",
+   "hogOffice": "Prime Minister of the United Arab Emirates",
+   "hos": [
+    {
+     "qid": "Q1951896",
+     "name": "Mohammed Bin Zayed Al Nahyan",
+     "start": "2022-05-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohamed_bin_Zayed_Al_Nahyan"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57655",
+     "name": "Mohammed bin Rashid Al Maktoum",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohammed_bin_Rashid_Al_Maktoum"
+    }
+   ]
+  },
+  "ARG": {
+   "qid": "Q414",
+   "hosOffice": "President of Argentina",
+   "hogOffice": "President of Argentina",
+   "hos": [
+    {
+     "qid": "Q52395487",
+     "name": "Javier Milei",
+     "start": "2023-12-10",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Javier_Milei"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q52395487",
+     "name": "Javier Milei",
+     "start": "2023-12-10",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Javier_Milei"
+    }
+   ]
+  },
+  "ARM": {
+   "qid": "Q399",
+   "hosOffice": "President of Armenia",
+   "hogOffice": "Prime Minister of Armenia",
+   "hos": [
+    {
+     "qid": "Q3553274",
+     "name": "Vahagn Khachatryan",
+     "start": "2022-03-13",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Vahagn_Khachaturyan"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q7035479",
+     "name": "Nikol Pashinyan",
+     "start": "2018-05-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nikol_Pashinyan"
+    }
+   ]
+  },
+  "ASM": {
+   "qid": "Q16641",
+   "hogOffice": "Governor of American Samoa",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q131299388",
+     "name": "Pula Nikolao Pula",
+     "start": "2025-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pula_Nikolao_Pula"
+    }
+   ]
+  },
+  "ATG": {
+   "qid": "Q781",
+   "hosOffice": "Governor-General of Antigua and Barbuda",
+   "hogOffice": "Prime Minister of Antigua and Barbuda",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q17177542",
+     "name": "Gaston Browne",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Gaston_Browne"
+    }
+   ]
+  },
+  "AUS": {
+   "qid": "Q408",
+   "hosOffice": "monarch of Australia",
+   "hogOffice": "Prime Minister of Australia",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q335697",
+     "name": "Anthony Albanese",
+     "start": "2022-05-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Anthony_Albanese"
+    }
+   ]
+  },
+  "AUT": {
+   "qid": "Q40",
+   "hosOffice": "President of Austria",
+   "hogOffice": "Federal Chancellor of Austria",
+   "hos": [
+    {
+     "qid": "Q78869",
+     "name": "Alexander Van der Bellen",
+     "start": "2017-01-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Alexander_Van_der_Bellen"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q64576653",
+     "name": "Christian Stocker",
+     "start": "2025-03-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Christian_Stocker"
+    }
+   ]
+  },
+  "AZE": {
+   "qid": "Q227",
+   "hosOffice": "President of Azerbaijan",
+   "hogOffice": "Prime Minister of Azerbaijan",
+   "hos": [
+    {
+     "qid": "Q57371",
+     "name": "Ilham Aliyev",
+     "start": "2003-10-31",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ilham_Aliyev"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q12850075",
+     "name": "Ali Asadov",
+     "start": "2018-10-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ali_Asadov"
+    }
+   ]
+  },
+  "BDI": {
+   "qid": "Q967",
+   "hosOffice": "President of Burundi",
+   "hogOffice": "Prime Minister of Burundi",
+   "hos": [
+    {
+     "qid": "Q27329764",
+     "name": "Évariste Ndayishimiye",
+     "start": "2020-06-18",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/%C3%89variste_Ndayishimiye"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q107136851",
+     "name": "Gervais Ndirakobuca",
+     "start": "2023-09-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Gervais_Ndirakobuca"
+    }
+   ]
+  },
+  "BEL": {
+   "qid": "Q31",
+   "hosOffice": "King of the Belgians",
+   "hogOffice": "Prime Minister of Belgium",
+   "hos": [
+    {
+     "qid": "Q155004",
+     "name": "Philippe of Belgium",
+     "start": "2013-07-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Philippe_of_Belgium"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q336599",
+     "name": "Bart De Wever",
+     "start": "2025-02-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bart_De_Wever"
+    }
+   ]
+  },
+  "BEN": {
+   "qid": "Q962",
+   "hosOffice": "President of the Republic of Benin",
+   "hogOffice": "President of the Republic of Benin",
+   "hos": [
+    {
+     "qid": "Q24951128",
+     "name": "Romuald Wadagni",
+     "start": "2026-05-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Romuald_Wadagni"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16669148",
+     "name": "Patrice Talon",
+     "start": "2016-04-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Patrice_Talon"
+    }
+   ]
+  },
+  "BFA": {
+   "qid": "Q965",
+   "hosOffice": "military leader",
+   "hogOffice": "Prime Minister of Burkina Faso",
+   "hos": [
+    {
+     "qid": "Q114341246",
+     "name": "Ibrahim Traoré",
+     "start": "2022-10-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ibrahim_Traor%C3%A9"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q114835874",
+     "name": "Apollinaire Joachim Kyélem de Tambèla",
+     "start": "2022-01-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Apollinaire_J._Ky%C3%A9lem_de_Tamb%C3%A8la"
+    }
+   ]
+  },
+  "BGD": {
+   "qid": "Q902",
+   "hosOffice": "President of Bangladesh",
+   "hogOffice": "Prime Minister of Bangladesh",
+   "hos": [
+    {
+     "qid": "Q6874839",
+     "name": "Mirza Fakhrul Islam Alamgir",
+     "start": "2026-08-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mirza_Fakhrul_Islam_Alamgir"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q7686199",
+     "name": "Tarique Rahman",
+     "start": "2026-02-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tarique_Rahman"
+    }
+   ]
+  },
+  "BGR": {
+   "qid": "Q219",
+   "hosOffice": "President of Bulgaria",
+   "hogOffice": "Prime Minister of Bulgaria",
+   "hos": [
+    {
+     "qid": "Q433338",
+     "name": "Iliana Iotova",
+     "start": "2026-01-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Iliana_Iotova"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q26257557",
+     "name": "Rumen Radev",
+     "start": "2026-05-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Rumen_Radev"
+    }
+   ]
+  },
+  "BHR": {
+   "qid": "Q398",
+   "hosOffice": "monarch of Bahrain",
+   "hogOffice": "Prime Minister of Bahrain",
+   "hos": [
+    {
+     "qid": "Q57352",
+     "name": "Hamad II of Bahrain",
+     "start": "1999-03-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hamad_bin_Isa_Al_Khalifa"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q58140",
+     "name": "Salman bin Hamad, Crown Prince of Bahrain",
+     "start": "2020-11-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Salman_bin_Hamad_Al_Khalifa"
+    }
+   ]
+  },
+  "BHS": {
+   "qid": "Q778",
+   "hosOffice": "monarch of the Bahamas",
+   "hogOffice": "Prime Minister of the Bahamas",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q7183082",
+     "name": "Philip \"Brave\" Davis",
+     "start": "2021-09-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Philip_Davis_(Bahamian_politician)"
+    }
+   ]
+  },
+  "BIH": {
+   "qid": "Q225",
+   "hosOffice": "Presidency of Bosnia and Herzegovina",
+   "hogOffice": "Chairman of the Council of Ministers of Bosnia and Herzegovina",
+   "hos": [
+    {
+     "qid": "Q13081568",
+     "name": "Denis Bećirović",
+     "start": "2022-11-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Denis_Be%C4%87irovi%C4%87"
+    },
+    {
+     "qid": "Q5528031",
+     "name": "Željka Cvijanović",
+     "start": "2022-11-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/%C5%BDeljka_Cvijanovi%C4%87"
+    },
+    {
+     "qid": "Q297825",
+     "name": "Željko Komšić",
+     "start": "2022-11-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/%C5%BDeljko_Kom%C5%A1i%C4%87"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q387491",
+     "name": "Borjana Krišto",
+     "start": "2022-12-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Borjana_Kri%C5%A1to"
+    }
+   ]
+  },
+  "BLR": {
+   "qid": "Q184",
+   "hosOffice": "President of Belarus",
+   "hogOffice": "Prime Minister of Belarus",
+   "hos": [
+    {
+     "qid": "Q2866",
+     "name": "Alexander Lukashenka",
+     "start": "1994-07-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Alexander_Lukashenko"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q56235580",
+     "name": "Alexander Turchyn",
+     "start": "2025-03-10",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Alexander_Turchin"
+    }
+   ]
+  },
+  "BLZ": {
+   "qid": "Q242",
+   "hosOffice": "monarch of Belize",
+   "hogOffice": "Prime Minister of Belize",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6266369",
+     "name": "Johnny Briceño",
+     "start": "2020-11-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Johnny_Brice%C3%B1o"
+    }
+   ]
+  },
+  "BMU": {
+   "qid": "Q23635",
+   "hogOffice": "Premier of Bermuda",
+   "hos": [
+    {
+     "qid": "Q15429094",
+     "name": "John Rankin",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/John_Rankin_(diplomat)"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q33120852",
+     "name": "E. David Burt",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/David_Burt_(politician)"
+    }
+   ]
+  },
+  "BOL": {
+   "qid": "Q750",
+   "hosOffice": "president of Bolivia",
+   "hogOffice": "president of Bolivia",
+   "hos": [
+    {
+     "qid": "Q110520817",
+     "name": "Rodrigo Paz",
+     "start": "2025-11-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Rodrigo_Paz"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q110520817",
+     "name": "Rodrigo Paz",
+     "start": "2025-11-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Rodrigo_Paz"
+    }
+   ]
+  },
+  "BRA": {
+   "qid": "Q155",
+   "hosOffice": "President of Brazil",
+   "hogOffice": "President of Brazil",
+   "hos": [
+    {
+     "qid": "Q37181",
+     "name": "Luiz Inácio Lula da Silva",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q37181",
+     "name": "Luiz Inácio Lula da Silva",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva"
+    }
+   ]
+  },
+  "BRB": {
+   "qid": "Q244",
+   "hosOffice": "President of Barbados",
+   "hogOffice": "Prime Minister of Barbados",
+   "hos": [
+    {
+     "qid": "Q9333540",
+     "name": "Sandra Mason",
+     "start": "2021-11-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sandra_Mason"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6827147",
+     "name": "Mia Mottley",
+     "start": "2018-05-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mia_Mottley"
+    }
+   ]
+  },
+  "BRN": {
+   "qid": "Q921",
+   "hosOffice": "Sultan of Brunei Darussalam",
+   "hogOffice": "Sultan of Brunei Darussalam",
+   "hos": [
+    {
+     "qid": "Q57327",
+     "name": "Hassanal Bolkiah I of Brunei",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hassanal_Bolkiah"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57327",
+     "name": "Hassanal Bolkiah I of Brunei",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hassanal_Bolkiah"
+    }
+   ]
+  },
+  "BTN": {
+   "qid": "Q917",
+   "hosOffice": "King of Bhutan",
+   "hogOffice": "Prime Minister of Bhutan",
+   "hos": [
+    {
+     "qid": "Q57376",
+     "name": "Jigme Khesar Namgyel Wangchuck",
+     "start": "2008-11-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jigme_Khesar_Namgyel_Wangchuck"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q7849613",
+     "name": "Tshering Tobgay",
+     "start": "2024-01-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tshering_Tobgay"
+    }
+   ]
+  },
+  "BWA": {
+   "qid": "Q963",
+   "hosOffice": "President of Botswana",
+   "hogOffice": "President of Botswana",
+   "hos": [
+    {
+     "qid": "Q18618881",
+     "name": "Duma Boko",
+     "start": "2024-11-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Duma_Boko"
+    }
+   ],
+   "hog": []
+  },
+  "CAF": {
+   "qid": "Q929",
+   "hosOffice": "President of the Central African Republic",
+   "hogOffice": "Prime Minister of the Central African Republic",
+   "hos": [
+    {
+     "qid": "Q57758",
+     "name": "Faustin-Archange Touadéra",
+     "start": "2016-03-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Faustin-Archange_Touad%C3%A9ra"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q88310768",
+     "name": "Félix Moloua",
+     "start": "2022-02-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/F%C3%A9lix_Moloua"
+    }
+   ]
+  },
+  "CAN": {
+   "qid": "Q16",
+   "hosOffice": "monarch of Canada",
+   "hogOffice": "Prime Minister of Canada",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q192533",
+     "name": "Mark Carney",
+     "start": "2025-03-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mark_Carney"
+    }
+   ]
+  },
+  "CHE": {
+   "qid": "Q39",
+   "hosOffice": "Member of the Swiss Federal Council",
+   "hogOffice": "President of the Swiss Confederation",
+   "hos": [
+    {
+     "qid": "Q30917",
+     "name": "Swiss Federal Council",
+     "human": false,
+     "wiki": "https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q30917",
+     "name": "Swiss Federal Council",
+     "human": false,
+     "wiki": "https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)"
+    }
+   ]
+  },
+  "CHL": {
+   "qid": "Q298",
+   "hosOffice": "President of Chile",
+   "hogOffice": "President of Chile",
+   "hos": [
+    {
+     "qid": "Q5937916",
+     "name": "José Antonio Kast",
+     "start": "2026-03-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_Antonio_Kast"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5937916",
+     "name": "José Antonio Kast",
+     "start": "2026-03-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_Antonio_Kast"
+    }
+   ]
+  },
+  "CHN": {
+   "qid": "Q148",
+   "hosOffice": "President of the People's Republic of China",
+   "hogOffice": "Premier of the People's Republic of China",
+   "hos": [
+    {
+     "qid": "Q15031",
+     "name": "Xi Jinping",
+     "start": "2013-03-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Xi_Jinping"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q4414390",
+     "name": "Li Qiang",
+     "start": "2023-03-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Li_Qiang"
+    }
+   ]
+  },
+  "CIV": {
+   "qid": "Q1008",
+   "hosOffice": "President of the Ivory Coast",
+   "hogOffice": "Prime Minister of Ivory Coast",
+   "hos": [
+    {
+     "qid": "Q57413",
+     "name": "Alassane Ouattara",
+     "start": "2010-12-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Alassane_Ouattara"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q3434569",
+     "name": "Robert Beugré Mambé",
+     "start": "2023-10-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Robert_Beugr%C3%A9_Mamb%C3%A9"
+    }
+   ]
+  },
+  "CMR": {
+   "qid": "Q1009",
+   "hosOffice": "President of Cameroon",
+   "hogOffice": "Prime Minister of Cameroon",
+   "hos": [
+    {
+     "qid": "Q57272",
+     "name": "Paul Biya",
+     "start": "1982-11-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Paul_Biya"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q60441515",
+     "name": "Joseph Ngute",
+     "start": "2019-01-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Joseph_Ngute"
+    }
+   ]
+  },
+  "COD": {
+   "qid": "Q974",
+   "hosOffice": "President of the Democratic Republic of the Congo",
+   "hogOffice": "Prime Minister of the Democratic Republic of the Congo",
+   "hos": [
+    {
+     "qid": "Q29032770",
+     "name": "Félix Tshisekedi",
+     "start": "2019-01-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/F%C3%A9lix_Tshisekedi"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q63967715",
+     "name": "Ilunga Ilunkamba Sylvestre",
+     "start": "2019-09-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sylvestre_Ilunga"
+    }
+   ]
+  },
+  "COG": {
+   "qid": "Q971",
+   "hosOffice": "President of the Republic of the Congo",
+   "hogOffice": "Prime Minister of the Republic of the Congo",
+   "hos": [
+    {
+     "qid": "Q57418",
+     "name": "Denis Sassou-Nguesso",
+     "start": "1997-10-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Denis_Sassou_Nguesso"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q4752077",
+     "name": "Anatole Collinet Makosso",
+     "start": "2021-05-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Anatole_Collinet_Makosso"
+    }
+   ]
+  },
+  "COK": {
+   "qid": "Q26988",
+   "hosOffice": "monarch of New Zealand",
+   "hogOffice": "Prime Minister of the Cook Islands",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6766871",
+     "name": "Mark Brown",
+     "start": "2020-10-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mark_Brown_(Cook_Islands_politician)"
+    }
+   ]
+  },
+  "COL": {
+   "qid": "Q739",
+   "hosOffice": "President of Colombia",
+   "hogOffice": "President of Colombia",
+   "hos": [
+    {
+     "qid": "Q137204778",
+     "name": "Abelardo de la Espriella",
+     "start": "2026-08-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abelardo_de_la_Espriella"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q137204778",
+     "name": "Abelardo de la Espriella",
+     "start": "2026-08-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abelardo_de_la_Espriella"
+    }
+   ]
+  },
+  "COM": {
+   "qid": "Q970",
+   "hosOffice": "President of Comoros",
+   "hogOffice": "President of Comoros",
+   "hos": [
+    {
+     "qid": "Q515602",
+     "name": "Azali Assoumani",
+     "start": "2016-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Azali_Assoumani"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q515602",
+     "name": "Azali Assoumani",
+     "start": "2016-05-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Azali_Assoumani"
+    }
+   ]
+  },
+  "CPV": {
+   "qid": "Q1011",
+   "hosOffice": "President of Cape Verde",
+   "hogOffice": "Prime Minister of Cabo Verde",
+   "hos": [
+    {
+     "qid": "Q57649",
+     "name": "José Maria Neves",
+     "start": "2021-11-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_Maria_Neves"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q139594211",
+     "name": "Francisco Carvalho",
+     "start": "2026-06-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Francisco_Carvalho"
+    }
+   ]
+  },
+  "CRI": {
+   "qid": "Q800",
+   "hosOffice": "President of Costa Rica",
+   "hogOffice": "President of Costa Rica",
+   "hos": [
+    {
+     "qid": "Q114705150",
+     "name": "Laura Fernández Delgado",
+     "start": "2026-05-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Laura_Fern%C3%A1ndez"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q114705150",
+     "name": "Laura Fernández Delgado",
+     "start": "2026-05-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Laura_Fern%C3%A1ndez"
+    }
+   ]
+  },
+  "CUB": {
+   "qid": "Q241",
+   "hosOffice": "President of Cuba",
+   "hogOffice": "Prime Minister of Cuba",
+   "hos": [
+    {
+     "qid": "Q1932603",
+     "name": "Miguel Díaz-Canel",
+     "start": "2018-04-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q79358625",
+     "name": "Manuel Marrero Cruz",
+     "start": "2019-12-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Manuel_Marrero_Cruz"
+    }
+   ]
+  },
+  "CUW": {
+   "qid": "Q25279",
+   "hosOffice": "King of the Netherlands",
+   "hogOffice": "Prime Minister of Curaçao",
+   "hos": [
+    {
+     "qid": "Q154952",
+     "name": "William Alexander of the Netherlands",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Willem-Alexander_of_the_Netherlands"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q29030093",
+     "name": "Gilmar Pisas",
+     "start": "2021-03-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Gilmar_Pisas"
+    }
+   ]
+  },
+  "CYM": {
+   "qid": "Q5785",
+   "hosOffice": "Monarch of the United Kingdom",
+   "hogOffice": "Premier of the Cayman Islands",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q109772130",
+     "name": "Andre M. Ebanks",
+     "start": "2025-05-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andr%C3%A9_Ebanks"
+    }
+   ]
+  },
+  "CYN": {
+   "qid": "Q23681",
+   "hosOffice": "President of Northern Cyprus",
+   "hogOffice": "Prime Minister of Northern Cyprus",
+   "hos": [
+    {
+     "qid": "Q47188815",
+     "name": "Tufan Erhürman",
+     "start": "2025-10-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tufan_Erh%C3%BCrman"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q12812869",
+     "name": "Ünal Üstel",
+     "start": "2022-05-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/%C3%9Cnal_%C3%9Cstel"
+    }
+   ]
+  },
+  "CYP": {
+   "qid": "Q229",
+   "hosOffice": "Padre y esposo Coughlan",
+   "hogOffice": "Padre y esposo Coughlan",
+   "hos": [
+    {
+     "qid": "Q48905549",
+     "name": "Nicos Christodoulides",
+     "start": "2023-02-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nikos_Christodoulides"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q48905549",
+     "name": "Nicos Christodoulides",
+     "start": "2023-02-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nikos_Christodoulides"
+    }
+   ]
+  },
+  "CZE": {
+   "qid": "Q213",
+   "hosOffice": "President of the Czech Republic",
+   "hogOffice": "Prime Minister of the Czech Republic",
+   "hos": [
+    {
+     "qid": "Q2080040",
+     "name": "Petr Pavel",
+     "start": "2023-03-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Petr_Pavel"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q10819807",
+     "name": "Andrej Babiš",
+     "start": "2025-12-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andrej_Babi%C5%A1"
+    }
+   ]
+  },
+  "DEU": {
+   "qid": "Q183",
+   "hosOffice": "president of Germany",
+   "hogOffice": "Federal Chancellor of Germany",
+   "hos": [
+    {
+     "qid": "Q76658",
+     "name": "Frank-Walter Steinmeier",
+     "start": "2017-03-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Frank-Walter_Steinmeier"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q566257",
+     "name": "Friedrich Merz",
+     "start": "2025-05-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Friedrich_Merz"
+    }
+   ]
+  },
+  "DJI": {
+   "qid": "Q977",
+   "hosOffice": "President of Djibouti",
+   "hogOffice": "Prime Minister of Djibouti",
+   "hos": [
+    {
+     "qid": "Q57390",
+     "name": "Ismail Omar Guelleh",
+     "start": "1999-05-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Isma%C3%AFl_Omar_Guelleh"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q10522744",
+     "name": "Abdoulkader Kamil Mohamed",
+     "start": "2013-04-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdoulkader_Kamil_Mohamed"
+    }
+   ]
+  },
+  "DMA": {
+   "qid": "Q784",
+   "hosOffice": "president of Dominica",
+   "hogOffice": "Prime Minister of Dominica",
+   "hos": [
+    {
+     "qid": "Q122208779",
+     "name": "Sylvanie Burton",
+     "start": "2023-10-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sylvanie_Burton"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57823",
+     "name": "Roosevelt Skerrit",
+     "start": "2004-01-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Roosevelt_Skerrit"
+    }
+   ]
+  },
+  "DNK": {
+   "qid": "Q35",
+   "hosOffice": "Monarch of Denmark",
+   "hogOffice": "Prime Minister of Denmark",
+   "hos": [
+    {
+     "qid": "Q1004037",
+     "name": "Frederik X of Denmark",
+     "start": "2024-01-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Frederik_X"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5015",
+     "name": "Mette Frederiksen",
+     "start": "2019-06-27",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mette_Frederiksen"
+    }
+   ]
+  },
+  "DOM": {
+   "qid": "Q786",
+   "hosOffice": "President of the Dominican Republic",
+   "hogOffice": "President of the Dominican Republic",
+   "hos": [
+    {
+     "qid": "Q16594097",
+     "name": "Luis Abinader",
+     "start": "2020-08-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Luis_Abinader"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16594097",
+     "name": "Luis Abinader",
+     "start": "2020-08-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Luis_Abinader"
+    }
+   ]
+  },
+  "DZA": {
+   "qid": "Q262",
+   "hosOffice": "President of Algeria",
+   "hogOffice": "Prime Minister of Algeria",
+   "hos": [
+    {
+     "qid": "Q2821166",
+     "name": "Abdelmadjid Tebboune",
+     "start": "2019-12-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdelmadjid_Tebboune"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q133540883",
+     "name": "Sifi Ghrieb",
+     "start": "2025-08-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sifi_Ghrieb"
+    }
+   ]
+  },
+  "ECU": {
+   "qid": "Q736",
+   "hosOffice": "President of Ecuador",
+   "hogOffice": "President of Ecuador",
+   "hos": [
+    {
+     "qid": "Q112075625",
+     "name": "Daniel Noboa",
+     "start": "2023-11-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Daniel_Noboa"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q112075625",
+     "name": "Daniel Noboa",
+     "start": "2023-11-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Daniel_Noboa"
+    }
+   ]
+  },
+  "EGY": {
+   "qid": "Q79",
+   "hosOffice": "President of Egypt",
+   "hogOffice": "Prime Minister of Egypt",
+   "hos": [
+    {
+     "qid": "Q307871",
+     "name": "Abdel Fattah el-Sisi",
+     "start": "2014-06-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdel_Fattah_el-Sisi"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q54901515",
+     "name": "Mostafa Madbouly",
+     "start": "2018-06-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mostafa_Madbouly"
+    }
+   ]
+  },
+  "ERI": {
+   "qid": "Q986",
+   "hosOffice": "President of Eritrea",
+   "hogOffice": "President of Eritrea",
+   "hos": [
+    {
+     "qid": "Q57348",
+     "name": "Isaias Afwerki",
+     "start": "1993-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Isaias_Afwerki"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57348",
+     "name": "Isaias Afwerki",
+     "start": "1993-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Isaias_Afwerki"
+    }
+   ]
+  },
+  "ESP": {
+   "qid": "Q29",
+   "hosOffice": "Monarch of Spain",
+   "hogOffice": "Prime Minister of Spain",
+   "hos": [
+    {
+     "qid": "Q191045",
+     "name": "Felipe VI of Spain",
+     "start": "2014-06-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Felipe_VI"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6070218",
+     "name": "Pedro Sánchez",
+     "start": "2018-06-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pedro_S%C3%A1nchez"
+    }
+   ]
+  },
+  "EST": {
+   "qid": "Q191",
+   "hosOffice": "President of Estonia",
+   "hogOffice": "Prime Minister of Estonia",
+   "hos": [
+    {
+     "qid": "Q16407395",
+     "name": "Ülle Madise",
+     "start": "2026-10-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/%C3%9Clle_Madise"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q1789192",
+     "name": "Kristen Michal",
+     "start": "2024-07-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Kristen_Michal"
+    }
+   ]
+  },
+  "ETH": {
+   "qid": "Q115",
+   "hosOffice": "President of Ethiopia",
+   "hogOffice": "Prime Minister of Ethiopia",
+   "hos": [
+    {
+     "qid": "Q124831090",
+     "name": "Taye Atske Selassie",
+     "start": "2024-10-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Taye_Atske_Selassie"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q50365049",
+     "name": "Abiy Ahmed",
+     "start": "2018-04-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abiy_Ahmed"
+    }
+   ]
+  },
+  "FIN": {
+   "qid": "Q33",
+   "hosOffice": "President of Finland",
+   "hogOffice": "Prime Minister of Finland",
+   "hos": [
+    {
+     "qid": "Q503143",
+     "name": "Alexander Stubb",
+     "start": "2024-03-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Alexander_Stubb"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6029546",
+     "name": "Petteri Orpo",
+     "start": "2023-06-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Petteri_Orpo"
+    }
+   ]
+  },
+  "FJI": {
+   "qid": "Q712",
+   "hosOffice": "President of Fiji",
+   "hogOffice": "Prime Minister of Fiji",
+   "hos": [
+    {
+     "qid": "Q109012733",
+     "name": "Wiliame Katonivere",
+     "start": "2021-11-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Wiliame_Katonivere"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q981549",
+     "name": "Sitiveni Rabuka",
+     "start": "2022-12-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sitiveni_Rabuka"
+    }
+   ]
+  },
+  "FLK": {
+   "qid": "Q9648",
+   "hosOffice": "Governor of the Falkland Islands",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": []
+  },
+  "FRA": {
+   "qid": "Q142",
+   "hosOffice": "President of the French Republic",
+   "hogOffice": "Prime Minister of France",
+   "hos": [
+    {
+     "qid": "Q3052772",
+     "name": "Emmanuel Macron",
+     "start": "2017-05-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Emmanuel_Macron"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q20089181",
+     "name": "Sébastien Lecornu",
+     "start": "2025-09-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/S%C3%A9bastien_Lecornu"
+    }
+   ]
+  },
+  "FRO": {
+   "qid": "Q4628",
+   "hogOffice": "Prime Minister of the Faroe Islands",
+   "hos": [
+    {
+     "qid": "Q1004037",
+     "name": "Frederik X of Denmark",
+     "start": "2024-01-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Frederik_X"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q556712",
+     "name": "Aksel V. Johannesen",
+     "start": "2015-09-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Aksel_V._Johannesen"
+    }
+   ]
+  },
+  "FSM": {
+   "qid": "Q702",
+   "hosOffice": "President of the Federated States of Micronesia",
+   "hogOffice": "President of the Federated States of Micronesia",
+   "hos": [
+    {
+     "qid": "Q7984081",
+     "name": "Wesley Simina",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Wesley_Simina"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q7984081",
+     "name": "Wesley Simina",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Wesley_Simina"
+    }
+   ]
+  },
+  "GAB": {
+   "qid": "Q1000",
+   "hosOffice": "President of Gabon",
+   "hogOffice": "Prime Minister of Gabon",
+   "hos": [
+    {
+     "qid": "Q122067521",
+     "name": "Brice Clotaire Oligui Nguema",
+     "start": "2023-08-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Brice_Oligui_Nguema"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57856",
+     "name": "Raymond Ndong Sima",
+     "start": "2023-09-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Raymond_Ndong_Sima"
+    }
+   ]
+  },
+  "GBR": {
+   "qid": "Q145",
+   "hosOffice": "Monarch of the United Kingdom",
+   "hogOffice": "Prime Minister of the United Kingdom",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q269909",
+     "name": "Andy Burnham",
+     "start": "2026-07-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andy_Burnham"
+    }
+   ]
+  },
+  "GEO": {
+   "qid": "Q230",
+   "hosOffice": "President of Georgia",
+   "hogOffice": "Prime Minister of Georgia",
+   "hos": [
+    {
+     "qid": "Q711893",
+     "name": "Mikheil Kavelashvili",
+     "start": "2024-12-29",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mikheil_Kavelashvili"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q27885302",
+     "name": "Irakli Kobakhidze",
+     "start": "2024-02-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Irakli_Kobakhidze"
+    }
+   ]
+  },
+  "GGY": {
+   "qid": "Q25230",
+   "hosOffice": "Monarch of the United Kingdom",
+   "hogOffice": "Chief Minister of Guernsey",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q135400747",
+     "name": "Lindsay de Sausmarez",
+     "start": "2025-07-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Lindsay_de_Sausmarez"
+    }
+   ]
+  },
+  "GHA": {
+   "qid": "Q117",
+   "hosOffice": "President of Ghana",
+   "hogOffice": "President of Ghana",
+   "hos": [
+    {
+     "qid": "Q50678",
+     "name": "John Mahama",
+     "start": "2025-01-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/John_Mahama"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q718601",
+     "name": "Nana Akufo-Addo",
+     "start": "2017-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nana_Akufo-Addo"
+    }
+   ]
+  },
+  "GIN": {
+   "qid": "Q1006",
+   "hosOffice": "President of Guinea",
+   "hogOffice": "Prime Minister of Guinea",
+   "hos": [
+    {
+     "qid": "Q108418519",
+     "name": "Mamadi Doumbouya",
+     "start": "2021-10-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mamady_Doumbouya"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q22209348",
+     "name": "Bah Oury",
+     "start": "2024-02-27",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bah_Oury"
+    }
+   ]
+  },
+  "GMB": {
+   "qid": "Q1005",
+   "hosOffice": "President of the Gambia",
+   "hogOffice": "President of the Gambia",
+   "hos": [
+    {
+     "qid": "Q27917049",
+     "name": "Adama Barrow",
+     "start": "2017-01-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Adama_Barrow"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q27917049",
+     "name": "Adama Barrow",
+     "start": "2017-01-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Adama_Barrow"
+    }
+   ]
+  },
+  "GNB": {
+   "qid": "Q1007",
+   "hosOffice": "President of Guinea-Bissau",
+   "hogOffice": "Prime Minister of Guinea-Bissau",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q627337",
+     "name": "Rui Duarte de Barros",
+     "start": "2023-12-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Rui_Duarte_de_Barros"
+    }
+   ]
+  },
+  "GNQ": {
+   "qid": "Q983",
+   "hosOffice": "President of Equatorial Guinea",
+   "hogOffice": "Prime Minister of Equatorial Guinea",
+   "hos": [
+    {
+     "qid": "Q57385",
+     "name": "Teodoro Obiang",
+     "start": "1979-08-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Teodoro_Obiang_Nguema_Mbasogo"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q129263796",
+     "name": "Manuel Osa Nsue Nsua",
+     "start": "2024-08-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Manuel_Osa_Nsue_Nsua"
+    }
+   ]
+  },
+  "GRC": {
+   "qid": "Q41",
+   "hosOffice": "President of Greece",
+   "hogOffice": "Prime Minister of Greece",
+   "hos": [
+    {
+     "qid": "Q20995518",
+     "name": "Konstantinos Tasoulas",
+     "start": "2025-03-13",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Konstantinos_Tasoulas"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q552751",
+     "name": "Kyriakos Mitsotakis",
+     "start": "2019-06-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Kyriakos_Mitsotakis"
+    }
+   ]
+  },
+  "GRD": {
+   "qid": "Q769",
+   "hosOffice": "monarch of Grenada",
+   "hogOffice": "Prime Minister of Grenada",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q112679881",
+     "name": "Dickon Mitchell",
+     "start": "2022-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Dickon_Mitchell"
+    }
+   ]
+  },
+  "GRL": {
+   "qid": "Q223",
+   "hogOffice": "Prime Minister of Greenland",
+   "hos": [
+    {
+     "qid": "Q1004037",
+     "name": "Frederik X of Denmark",
+     "start": "2024-01-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Frederik_X"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16262782",
+     "name": "Jens-Frederik Nielsen",
+     "start": "2025-03-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jens-Frederik_Nielsen"
+    }
+   ]
+  },
+  "GTM": {
+   "qid": "Q774",
+   "hosOffice": "president of Guatemala",
+   "hogOffice": "president of Guatemala",
+   "hos": [
+    {
+     "qid": "Q107254030",
+     "name": "Bernardo Arévalo de León",
+     "start": "2024-01-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bernardo_Ar%C3%A9valo"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q107254030",
+     "name": "Bernardo Arévalo de León",
+     "start": "2024-01-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bernardo_Ar%C3%A9valo"
+    }
+   ]
+  },
+  "GUM": {
+   "qid": "Q16635",
+   "hogOffice": "Governor of Guam",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q21066675",
+     "name": "Lou Leon Guerrero",
+     "start": "2019-01-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Lou_Leon_Guerrero"
+    }
+   ]
+  },
+  "GUY": {
+   "qid": "Q734",
+   "hosOffice": "President of Guyana",
+   "hogOffice": "Prime Minister of Guyana",
+   "hos": [
+    {
+     "qid": "Q64840184",
+     "name": "Irfaan Ali",
+     "start": "2020-08-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Irfaan_Ali"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q98053664",
+     "name": "Hugo Chávez",
+     "start": "2020-08-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mark_Phillips_(Guyanese_politician)"
+    }
+   ]
+  },
+  "HKG": {
+   "qid": "Q8646",
+   "hogOffice": "Chief Executive of Hong Kong",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q9051824",
+     "name": "John Lee",
+     "start": "2022-07-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/John_Lee_Ka-chiu"
+    }
+   ]
+  },
+  "HND": {
+   "qid": "Q783",
+   "hosOffice": "President of Honduras",
+   "hogOffice": "President of Honduras",
+   "hos": [
+    {
+     "qid": "Q16146159",
+     "name": "Nasry Asfura",
+     "start": "2026-01-27",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nasry_Asfura"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16146159",
+     "name": "Nasry Asfura",
+     "start": "2026-01-27",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nasry_Asfura"
+    }
+   ]
+  },
+  "HRV": {
+   "qid": "Q224",
+   "hosOffice": "President of Croatia",
+   "hogOffice": "Prime Minister of Croatia",
+   "hos": [
+    {
+     "qid": "Q57687",
+     "name": "Zoran Milanović",
+     "start": "2020-02-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Zoran_Milanovi%C4%87"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q11685764",
+     "name": "Andrej Plenković",
+     "start": "2016-10-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andrej_Plenkovi%C4%87"
+    }
+   ]
+  },
+  "HTI": {
+   "qid": "Q790",
+   "hosOffice": "President of Haiti",
+   "hogOffice": "Prime Minister of Haiti",
+   "hos": [
+    {
+     "qid": "Q124846311",
+     "name": "Transitional Presidential Council",
+     "start": "2024-04-25",
+     "human": false,
+     "wiki": "https://en.wikipedia.org/wiki/Transitional_Presidential_Council"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q131140314",
+     "name": "Alix Didier Fils-Aimé",
+     "start": "2024-11-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Alix_Didier_Fils-Aim%C3%A9"
+    }
+   ]
+  },
+  "HUN": {
+   "qid": "Q28",
+   "hosOffice": "President of Hungary",
+   "hogOffice": "Prime Minister of Hungary",
+   "hos": [
+    {
+     "qid": "Q788903",
+     "name": "András Baka",
+     "start": "2026-08-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andr%C3%A1s_Baka"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q124488292",
+     "name": "Péter Magyar",
+     "start": "2026-05-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/P%C3%A9ter_Magyar"
+    }
+   ]
+  },
+  "IDN": {
+   "qid": "Q252",
+   "hosOffice": "President of Indonesia",
+   "hogOffice": "President of Indonesia",
+   "hos": [
+    {
+     "qid": "Q2107268",
+     "name": "Prabowo Subianto",
+     "start": "2024-10-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Prabowo_Subianto"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q2107268",
+     "name": "Prabowo Subianto",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Prabowo_Subianto"
+    }
+   ]
+  },
+  "IMN": {
+   "qid": "Q9676",
+   "hosOffice": "Lord of Mann",
+   "hogOffice": "Chief Minister of the Isle of Man",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q25752002",
+     "name": "Alfred Cannan",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Alfred_Cannan"
+    }
+   ]
+  },
+  "IND": {
+   "qid": "Q668",
+   "hosOffice": "President of India",
+   "hogOffice": "Prime Minister of India",
+   "hos": [
+    {
+     "qid": "Q19901232",
+     "name": "Droupadi Murmu",
+     "start": "2022-07-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Droupadi_Murmu"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q1058",
+     "name": "Narendra Modi",
+     "start": "2014-05-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    }
+   ]
+  },
+  "IRL": {
+   "qid": "Q27",
+   "hosOffice": "president of Ireland",
+   "hogOffice": "Taoiseach",
+   "hos": [
+    {
+     "qid": "Q5052598",
+     "name": "Catherine Connolly",
+     "start": "2025-11-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Catherine_Connolly"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q920403",
+     "name": "Micheál Martin",
+     "start": "2025-01-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Miche%C3%A1l_Martin"
+    }
+   ]
+  },
+  "IRN": {
+   "qid": "Q794",
+   "hosOffice": "President of Iran",
+   "hogOffice": "President of Iran",
+   "hos": [
+    {
+     "qid": "Q2919350",
+     "name": "Mojtaba Khamenei",
+     "start": "2026-03-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mojtaba_Khamenei"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5933752",
+     "name": "Masoud Pezeshkian",
+     "start": "2024-07-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Masoud_Pezeshkian"
+    }
+   ]
+  },
+  "IRQ": {
+   "qid": "Q796",
+   "hosOffice": "President of Iraq",
+   "hogOffice": "Prime Minister of Iraq",
+   "hos": [
+    {
+     "qid": "Q115579547",
+     "name": "Nizar Amidi",
+     "start": "2022-10-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nizar_Amidi"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q3700793",
+     "name": "Muhammad Shia' al-Sudani",
+     "start": "2022-10-27",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohammed_Shia%27_al-Sudani"
+    }
+   ]
+  },
+  "ISL": {
+   "qid": "Q189",
+   "hosOffice": "President of Iceland",
+   "hogOffice": "Prime Minister of Iceland",
+   "hos": [
+    {
+     "qid": "Q24494577",
+     "name": "Halla Tómasdóttir",
+     "start": "2024-08-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Halla_T%C3%B3masd%C3%B3ttir"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q108856371",
+     "name": "Kristrún Mjöll Frostadóttir",
+     "start": "2024-12-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Kristr%C3%BAn_Frostad%C3%B3ttir"
+    }
+   ]
+  },
+  "ISR": {
+   "qid": "Q801",
+   "hosOffice": "President of Israel",
+   "hogOffice": "Prime Minister of Israel",
+   "hos": [
+    {
+     "qid": "Q983258",
+     "name": "Isaac Herzog",
+     "start": "2021-07-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Isaac_Herzog"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q43723",
+     "name": "Benjamin Netanyahu",
+     "start": "2022-12-29",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Benjamin_Netanyahu"
+    }
+   ]
+  },
+  "ITA": {
+   "qid": "Q38",
+   "hosOffice": "President of Italy",
+   "hogOffice": "Prime Minister of Italy",
+   "hos": [
+    {
+     "qid": "Q3956186",
+     "name": "Sergio Mattarella",
+     "start": "2015-02-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sergio_Mattarella"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q451791",
+     "name": "Giorgia Meloni",
+     "start": "2022-10-22",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Giorgia_Meloni"
+    }
+   ]
+  },
+  "JAM": {
+   "qid": "Q766",
+   "hosOffice": "Governor-General of Jamaica",
+   "hogOffice": "Prime Minister of Jamaica",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q505200",
+     "name": "Andrew Holness",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andrew_Holness"
+    }
+   ]
+  },
+  "JEY": {
+   "qid": "Q785",
+   "hosOffice": "Monarch of the United Kingdom",
+   "hogOffice": "Chief Minister of Jersey",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16196549",
+     "name": "John Le Fondré",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/John_Le_Fondr%C3%A9"
+    }
+   ]
+  },
+  "JOR": {
+   "qid": "Q810",
+   "hosOffice": "King of Jordan",
+   "hogOffice": "Prime Minister of Jordan",
+   "hos": [
+    {
+     "qid": "Q57464",
+     "name": "Abdullah II of Jordan",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdullah_II"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q97011032",
+     "name": "Jafar Hassan",
+     "start": "2024-09-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jafar_Hassan"
+    }
+   ]
+  },
+  "JPN": {
+   "qid": "Q17",
+   "hosOffice": "Emperor of Japan",
+   "hogOffice": "Prime Minister of Japan",
+   "hos": [
+    {
+     "qid": "Q217096",
+     "name": "Naruhito",
+     "start": "2019-05-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Naruhito"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q1705028",
+     "name": "Sanae Takaichi",
+     "start": "2025-10-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sanae_Takaichi"
+    }
+   ]
+  },
+  "KAZ": {
+   "qid": "Q232",
+   "hosOffice": "President of Kazakhstan",
+   "hogOffice": "Prime Minister of Kazakhstan",
+   "hos": [
+    {
+     "qid": "Q200881",
+     "name": "Kassym-Jomart Tokayev",
+     "start": "2019-03-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Kassym-Jomart_Tokayev"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q124436646",
+     "name": "Olzhas Bektenov",
+     "start": "2024-02-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Oljas_Bektenov"
+    }
+   ]
+  },
+  "KEN": {
+   "qid": "Q114",
+   "hosOffice": "President of Kenya",
+   "hogOffice": "President of Kenya",
+   "hos": [
+    {
+     "qid": "Q195725",
+     "name": "William Ruto",
+     "start": "2022-09-13",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/William_Ruto"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q195725",
+     "name": "William Ruto",
+     "start": "2022-09-13",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/William_Ruto"
+    }
+   ]
+  },
+  "KGZ": {
+   "qid": "Q813",
+   "hosOffice": "President of Kyrgyzstan",
+   "hogOffice": "Prime Minister of Kyrgyzstan",
+   "hos": [
+    {
+     "qid": "Q25597826",
+     "name": "Sadyr Japarov",
+     "start": "2021-01-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sadyr_Japarov"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q112703041",
+     "name": "Adylbek Kasymaliev",
+     "start": "2024-12-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Adylbek_Kasymaliev"
+    }
+   ]
+  },
+  "KHM": {
+   "qid": "Q424",
+   "hosOffice": "King of Cambodia",
+   "hogOffice": "Prime Minister of Cambodia",
+   "hos": [
+    {
+     "qid": "Q57319",
+     "name": "Norodom Sihamoni",
+     "start": "2004-10-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Norodom_Sihamoni"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q13024351",
+     "name": "Hun Manet",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hun_Manet"
+    }
+   ]
+  },
+  "KIR": {
+   "qid": "Q710",
+   "hosOffice": "President of Kiribati",
+   "hogOffice": "President of Kiribati",
+   "hos": [
+    {
+     "qid": "Q23034482",
+     "name": "Taneti Maamau",
+     "start": "2016-03-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Taneti_Maamau"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q23034482",
+     "name": "Taneti Maamau",
+     "start": "2016-03-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Taneti_Maamau"
+    }
+   ]
+  },
+  "KNA": {
+   "qid": "Q763",
+   "hosOffice": "monarch of Saint Kitts and Nevis",
+   "hogOffice": "Prime Minister of St Kitts and Nevis",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q113443525",
+     "name": "Terrance Drew",
+     "start": "2022-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Terrance_Drew"
+    }
+   ]
+  },
+  "KOR": {
+   "qid": "Q884",
+   "hosOffice": "President of South Korea",
+   "hogOffice": "President of South Korea",
+   "hos": [
+    {
+     "qid": "Q12612463",
+     "name": "Lee Jae Myung",
+     "start": "2025-06-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Lee_Jae_Myung"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q55082182",
+     "name": "Han Seong-sook",
+     "start": "2026-07-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Han_Seong-sook"
+    }
+   ]
+  },
+  "KWT": {
+   "qid": "Q817",
+   "hosOffice": "emir of Kuwait",
+   "hogOffice": "Prime Minister of Kuwait",
+   "hos": [
+    {
+     "qid": "Q12243161",
+     "name": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+     "start": "2023-12-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mishal_Al-Ahmad_Al-Jaber_Al-Sabah"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q12219691",
+     "name": "Sabah Al-Khalid Al-Sabah",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sabah_Al-Khalid_Al-Sabah"
+    }
+   ]
+  },
+  "LAO": {
+   "qid": "Q819",
+   "hosOffice": "President of Laos",
+   "hogOffice": "Prime Minister of Laos",
+   "hos": [
+    {
+     "qid": "Q58323",
+     "name": "Thongloun Sisoulith",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Thongloun_Sisoulith"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q104914585",
+     "name": "Sonexay Siphandone",
+     "start": "2022-12-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sonexay_Siphandone"
+    }
+   ]
+  },
+  "LBN": {
+   "qid": "Q822",
+   "hosOffice": "President of Lebanon",
+   "hogOffice": "Prime Minister of Lebanon",
+   "hos": [
+    {
+     "qid": "Q29033962",
+     "name": "Joseph Aoun",
+     "start": "2025-01-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Joseph_Aoun"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q638463",
+     "name": "Nawaf Salam",
+     "start": "2025-02-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nawaf_Salam"
+    }
+   ]
+  },
+  "LBR": {
+   "qid": "Q1014",
+   "hosOffice": "President of Liberia",
+   "hogOffice": "President of Liberia",
+   "hos": [
+    {
+     "qid": "Q2630483",
+     "name": "Joseph Boakai",
+     "start": "2024-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Joseph_Boakai"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q2630483",
+     "name": "Joseph Boakai",
+     "start": "2024-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Joseph_Boakai"
+    }
+   ]
+  },
+  "LBY": {
+   "qid": "Q1016",
+   "hosOffice": "Chairman of the Presidential Council",
+   "hogOffice": "Prime Minister of Libya",
+   "hos": [
+    {
+     "qid": "Q105319610",
+     "name": "Mohamed al-Menfi",
+     "start": "2021-03-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohamed_al-Menfi"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q105319569",
+     "name": "Abd al-Hamid Al-Dabiba",
+     "start": "2021-02-05",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdul_Hamid_Dbeibeh"
+    }
+   ]
+  },
+  "LCA": {
+   "qid": "Q760",
+   "hosOffice": "monarch of Saint Lucia",
+   "hogOffice": "Prime Minister of Saint Lucia",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q7184214",
+     "name": "Philip J. Pierre",
+     "start": "2021-07-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Philip_J._Pierre"
+    }
+   ]
+  },
+  "LIE": {
+   "qid": "Q347",
+   "hosOffice": "Prince of Lichtenstein",
+   "hogOffice": "Prime Minister of Liechtenstein",
+   "hos": [
+    {
+     "qid": "Q57454",
+     "name": "Hans-Adam II, Prince of Liechtenstein",
+     "start": "1989-11-13",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hans-Adam_II_of_Liechtenstein"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q129676165",
+     "name": "Brigitte Haas",
+     "start": "2025-04-10",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Brigitte_Haas"
+    }
+   ]
+  },
+  "LKA": {
+   "qid": "Q854",
+   "hosOffice": "President of Sri Lanka",
+   "hogOffice": "President of Sri Lanka",
+   "hos": [
+    {
+     "qid": "Q4777855",
+     "name": "Anura Kurankan Dissanayake",
+     "start": "2024-09-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Anura_Kumara_Dissanayake"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q98298397",
+     "name": "Harini Amarasuriya",
+     "start": "2024-09-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Harini_Amarasuriya"
+    }
+   ]
+  },
+  "LSO": {
+   "qid": "Q1013",
+   "hosOffice": "King of Lesotho",
+   "hogOffice": "Prime Minister of Lesotho",
+   "hos": [
+    {
+     "qid": "Q57537",
+     "name": "Letsie III of Lesotho",
+     "start": "1996-02-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Letsie_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q114588964",
+     "name": "Sam Matekane",
+     "start": "2022-10-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sam_Matekane"
+    }
+   ]
+  },
+  "LTU": {
+   "qid": "Q37",
+   "hosOffice": "President of the Republic of Lithuania",
+   "hogOffice": "Prime Minister of Lithuania",
+   "hos": [
+    {
+     "qid": "Q9268379",
+     "name": "Gitanas Nausėda",
+     "start": "2019-07-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Gitanas_Naus%C4%97da"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q1936326",
+     "name": "Mindaugas Sinkevičius",
+     "start": "2026-07-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mindaugas_Sinkevi%C4%8Dius"
+    }
+   ]
+  },
+  "LUX": {
+   "qid": "Q32",
+   "hosOffice": "Grand Duke of Luxembourg",
+   "hogOffice": "Prime Minister of Luxembourg",
+   "hos": [
+    {
+     "qid": "Q161319",
+     "name": "Guillaume V, Grand Duke of Luxembourg",
+     "start": "2025-10-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Guillaume_V_of_Luxembourg"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q592101",
+     "name": "Luc Frieden",
+     "start": "2023-11-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Luc_Frieden"
+    }
+   ]
+  },
+  "LVA": {
+   "qid": "Q211",
+   "hosOffice": "President of Latvia",
+   "hogOffice": "Prime Minister of Latvia",
+   "hos": [
+    {
+     "qid": "Q3047551",
+     "name": "Edgars Rinkēvičs",
+     "start": "2023-07-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Edgars_Rink%C4%93vi%C4%8Ds"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q115604300",
+     "name": "Andris Kulbergs",
+     "start": "2026-05-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andris_Kulbergs"
+    }
+   ]
+  },
+  "MAC": {
+   "qid": "Q14773",
+   "hogOffice": "Chief Executive of Macau",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q7407632",
+     "name": "Sam Hou Fai",
+     "start": "2024-12-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sam_Hou_Fai"
+    }
+   ]
+  },
+  "MAR": {
+   "qid": "Q1028",
+   "hosOffice": "King of Morocco",
+   "hogOffice": "Prime Minister of Morocco",
+   "hos": [
+    {
+     "qid": "Q57553",
+     "name": "Mohammed VI of Morocco",
+     "start": "1999-07-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohammed_VI_of_Morocco"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q3067221",
+     "name": "Fatima Ezzahra El Mansouri",
+     "start": "2026-09-29",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Fatima_Ezzahra_El_Mansouri"
+    }
+   ]
+  },
+  "MCO": {
+   "qid": "Q235",
+   "hosOffice": "Prince of Monaco",
+   "hogOffice": "Minister of State of Monaco",
+   "hos": [
+    {
+     "qid": "Q3910",
+     "name": "Albert II, Prince of Monaco",
+     "start": "2005-04-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Albert_II_of_Monaco"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q29934395",
+     "name": "Christophe Mirmand",
+     "start": "2025-07-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Christophe_Mirmand"
+    }
+   ]
+  },
+  "MDA": {
+   "qid": "Q217",
+   "hosOffice": "President of Moldova",
+   "hogOffice": "Prime Minister of Moldova",
+   "hos": [
+    {
+     "qid": "Q15071069",
+     "name": "Maia Sandu",
+     "start": "2020-12-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Maia_Sandu"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q140480413",
+     "name": "Vasile Tofan",
+     "start": "2026-07-22",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Vasile_Tofan"
+    }
+   ]
+  },
+  "MDG": {
+   "qid": "Q1019",
+   "hosOffice": "President of Madagascar",
+   "hogOffice": "Prime Minister of Madagascar",
+   "hos": [
+    {
+     "qid": "Q136500275",
+     "name": "Michael Randrianirina",
+     "start": "2025-10-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Michael_Randrianirina"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q138678989",
+     "name": "Mamitiana Rajaonarison",
+     "start": "2026-03-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mamitiana_Rajaonarison"
+    }
+   ]
+  },
+  "MDV": {
+   "qid": "Q826",
+   "hosOffice": "President of the Maldives",
+   "hogOffice": "President of the Maldives",
+   "hos": [
+    {
+     "qid": "Q116293030",
+     "name": "Mohamed Muizzu",
+     "start": "2023-11-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohamed_Muizzu"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q116293030",
+     "name": "Mohamed Muizzu",
+     "start": "2023-11-17",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohamed_Muizzu"
+    }
+   ]
+  },
+  "MEX": {
+   "qid": "Q96",
+   "hosOffice": "President of Mexico",
+   "hogOffice": "President of Mexico",
+   "hos": [
+    {
+     "qid": "Q5771800",
+     "name": "Claudia Sheinbaum",
+     "start": "2024-10-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Claudia_Sheinbaum"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5771800",
+     "name": "Claudia Sheinbaum",
+     "start": "2024-09-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Claudia_Sheinbaum"
+    }
+   ]
+  },
+  "MHL": {
+   "qid": "Q709",
+   "hosOffice": "President of the Marshall Islands",
+   "hogOffice": "President of the Marshall Islands",
+   "hos": [
+    {
+     "qid": "Q20090884",
+     "name": "Hilda Heine",
+     "start": "2024-01-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hilda_Heine"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q20090884",
+     "name": "Hilda Heine",
+     "start": "2024-01-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hilda_Heine"
+    }
+   ]
+  },
+  "MKD": {
+   "qid": "Q221",
+   "hosOffice": "President of North Macedonia",
+   "hogOffice": "Prime Minister of North Macedonia",
+   "hos": [
+    {
+     "qid": "Q12277168",
+     "name": "Gordana Siljanovska-Davkova",
+     "start": "2024-05-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Gordana_Siljanovska-Davkova"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q46675558",
+     "name": "Hristijan Mickoski",
+     "start": "2024-06-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hristijan_Mickoski"
+    }
+   ]
+  },
+  "MLI": {
+   "qid": "Q912",
+   "hosOffice": "President of Mali",
+   "hogOffice": "Prime Minister of Mali",
+   "hos": [
+    {
+     "qid": "Q98497406",
+     "name": "Assimi Goïta",
+     "start": "2021-05-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Assimi_Goita"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q113577661",
+     "name": "Abdoulaye Maïga",
+     "start": "2022-08-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdoulaye_Maiga_(officer)"
+    }
+   ]
+  },
+  "MLT": {
+   "qid": "Q233",
+   "hosOffice": "President of Malta",
+   "hogOffice": "Prime Minister of Malta",
+   "hos": [
+    {
+     "qid": "Q1647394",
+     "name": "Myriam Spiteri Debono",
+     "start": "2024-04-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Myriam_Spiteri_Debono"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q37860840",
+     "name": "Robert Abela",
+     "start": "2020-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Robert_Abela"
+    }
+   ]
+  },
+  "MMR": {
+   "qid": "Q836",
+   "hosOffice": "President of Myanmar",
+   "hogOffice": "State Administration Council",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q3462649",
+     "name": "Min Aung Hlaing",
+     "start": "2021-02-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Min_Aung_Hlaing"
+    }
+   ]
+  },
+  "MNE": {
+   "qid": "Q236",
+   "hosOffice": "President of Montenegro",
+   "hogOffice": "Prime Minister of Montenegro",
+   "hos": [
+    {
+     "qid": "Q104417661",
+     "name": "Jakov Milatović",
+     "start": "2023-05-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jakov_Milatovi%C4%87"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q101225458",
+     "name": "Milojko Spajić",
+     "start": "2023-10-31",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Milojko_Spaji%C4%87"
+    }
+   ]
+  },
+  "MNG": {
+   "qid": "Q711",
+   "hosOffice": "President of Mongolia",
+   "hogOffice": "Prime Minister of Mongolia",
+   "hos": [
+    {
+     "qid": "Q27058418",
+     "name": "Khurelsukh Ukhnaa",
+     "start": "2021-06-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ukhnaagiin_Kh%C3%BCrels%C3%BCkh"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q110962738",
+     "name": "Uchral Nyam-Osor",
+     "start": "2026-03-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nyam-Osoryn_Uchral"
+    }
+   ]
+  },
+  "MNP": {
+   "qid": "Q16644",
+   "hogOffice": "Governor of the Northern Mariana Islands",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q108413751",
+     "name": "David M. Apatang",
+     "start": "2025-07-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/David_M._Apatang"
+    }
+   ]
+  },
+  "MOZ": {
+   "qid": "Q1029",
+   "hosOffice": "President of Mozambique",
+   "hogOffice": "Prime Minister of Mozambique",
+   "hos": [
+    {
+     "qid": "Q97058466",
+     "name": "Daniel Chapo",
+     "start": "2025-01-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Daniel_Chapo"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6761049",
+     "name": "Maria Benvinda Levy",
+     "start": "2025-01-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Maria_Benvinda_Levy"
+    }
+   ]
+  },
+  "MRT": {
+   "qid": "Q1025",
+   "hosOffice": "President of Mauritania",
+   "hogOffice": "Prime Minister of Mauritania",
+   "hos": [
+    {
+     "qid": "Q12241106",
+     "name": "Mohamed Ould Ghazouani",
+     "start": "2019-08-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohamed_Ould_Ghazouani"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q66793577",
+     "name": "Moctar Ould Djay",
+     "start": "2024-08-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mokhtar_Ould_Djay"
+    }
+   ]
+  },
+  "MSR": {
+   "qid": "Q13353",
+   "hosOffice": "Governor of Montserrat",
+   "hogOffice": "Premier of Montserrat",
+   "hos": [
+    {
+     "qid": "Q98425237",
+     "name": "Harriet Cross",
+     "start": "2025-04-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Harriet_Cross_(diplomat)"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q1862326",
+     "name": "Reuben Meade",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Reuben_Meade"
+    }
+   ]
+  },
+  "MUS": {
+   "qid": "Q1027",
+   "hosOffice": "President of Mauritius",
+   "hogOffice": "Prime Minister of Mauritius",
+   "hos": [
+    {
+     "qid": "Q131403499",
+     "name": "Dharam Gokhool",
+     "start": "2024-12-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Dharam_Gokhool"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q3401447",
+     "name": "Pravind Jugnauth",
+     "start": "2017-01-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pravind_Jugnauth"
+    }
+   ]
+  },
+  "MWI": {
+   "qid": "Q1020",
+   "hosOffice": "President of Malawi",
+   "hogOffice": "President of Malawi",
+   "hos": [
+    {
+     "qid": "Q7176020",
+     "name": "Peter Mutharika",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Peter_Mutharika"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16202782",
+     "name": "Lazarus Chakwera",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Lazarus_Chakwera"
+    }
+   ]
+  },
+  "MYS": {
+   "qid": "Q833",
+   "hosOffice": "Yang di-Pertuan Agong",
+   "hogOffice": "Prime Minister of Malaysia",
+   "hos": [
+    {
+     "qid": "Q2657043",
+     "name": "Ibrahim Iskandar of Johor",
+     "start": "2024-01-31",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ibrahim_Iskandar_of_Johor"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q299574",
+     "name": "Anwar Ibrahim",
+     "start": "2022-11-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Anwar_Ibrahim"
+    }
+   ]
+  },
+  "NAM": {
+   "qid": "Q1030",
+   "hosOffice": "President of the Republic of Namibia",
+   "hogOffice": "Prime Minister of the Republic of Namibia",
+   "hos": [
+    {
+     "qid": "Q527020",
+     "name": "Netumbo Nandi-Ndaitwah",
+     "start": "2025-03-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Netumbo_Nandi-Ndaitwah"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5360975",
+     "name": "Elijah Ngurare",
+     "start": "2025-03-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Elijah_Ngurare"
+    }
+   ]
+  },
+  "NCL": {
+   "qid": "Q33788",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q65743450",
+     "name": "Milakulo Tukumuli",
+     "start": "2026-07-31",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Milakulo_Tukumuli"
+    }
+   ]
+  },
+  "NER": {
+   "qid": "Q1032",
+   "hosOffice": "President of Niger",
+   "hogOffice": "Prime Minister of Niger",
+   "hos": [
+    {
+     "qid": "Q120965176",
+     "name": "Abdourahamane Tiani",
+     "start": "2023-07-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdourahamane_Tiani"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q2646711",
+     "name": "Ali Lamine Zeine",
+     "start": "2023-08-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ali_Lamine_Zeine"
+    }
+   ]
+  },
+  "NGA": {
+   "qid": "Q1033",
+   "hosOffice": "President of Nigeria",
+   "hogOffice": "President of Nigeria",
+   "hos": [
+    {
+     "qid": "Q3510872",
+     "name": "Bola Tinubu",
+     "start": "2023-05-29",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bola_Tinubu"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q3510872",
+     "name": "Bola Tinubu",
+     "start": "2023-05-29",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bola_Tinubu"
+    }
+   ]
+  },
+  "NIC": {
+   "qid": "Q811",
+   "hosOffice": "Presidency of Nicaragua",
+   "hogOffice": "Presidency of Nicaragua",
+   "hos": [
+    {
+     "qid": "Q57402",
+     "name": "Daniel Ortega",
+     "start": "2007-01-10",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Daniel_Ortega"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57402",
+     "name": "Daniel Ortega",
+     "start": "2007-01-10",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Daniel_Ortega"
+    }
+   ]
+  },
+  "NIU": {
+   "qid": "Q34020",
+   "hosOffice": "monarch of New Zealand",
+   "hogOffice": "Premier of Niue",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q19876617",
+     "name": "Dalton Tagelagi",
+     "start": "2020-06-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Dalton_Tagelagi"
+    }
+   ]
+  },
+  "NLD": {
+   "qid": "Q55",
+   "hosOffice": "King of the Netherlands",
+   "hogOffice": "Prime Minister of the Netherlands",
+   "hos": [
+    {
+     "qid": "Q154952",
+     "name": "William Alexander of the Netherlands",
+     "start": "2013-04-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Willem-Alexander_of_the_Netherlands"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q28860866",
+     "name": "Rob Jetten",
+     "start": "2026-02-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Rob_Jetten"
+    }
+   ]
+  },
+  "NOR": {
+   "qid": "Q20",
+   "hosOffice": "Monarch of Norway",
+   "hogOffice": "Prime Minister of Norway",
+   "hos": [
+    {
+     "qid": "Q165241",
+     "name": "Haakon VIII of Norway",
+     "start": "2026-08-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Haakon_VIII"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q467948",
+     "name": "Jonas Gahr Støre",
+     "start": "2021-10-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jonas_Gahr_St%C3%B8re"
+    }
+   ]
+  },
+  "NPL": {
+   "qid": "Q837",
+   "hosOffice": "President of Nepal",
+   "hogOffice": "Prime Minister of Nepal",
+   "hos": [
+    {
+     "qid": "Q3183124",
+     "name": "Ram Chandra Poudel",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ram_Chandra_Paudel"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q315500",
+     "name": "Pushpa Kamal Dahal",
+     "start": "2022-12-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pushpa_Kamal_Dahal"
+    }
+   ]
+  },
+  "NRU": {
+   "qid": "Q697",
+   "hosOffice": "President of Nauru",
+   "hogOffice": "President of Nauru",
+   "hos": [
+    {
+     "qid": "Q58096",
+     "name": "David Adeang",
+     "start": "2023-09-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/David_Adeang"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q58096",
+     "name": "David Adeang",
+     "start": "2023-10-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/David_Adeang"
+    }
+   ]
+  },
+  "NZL": {
+   "qid": "Q664",
+   "hosOffice": "monarch of New Zealand",
+   "hogOffice": "Prime Minister of New Zealand",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q74370310",
+     "name": "Christopher Luxon",
+     "start": "2023-11-27",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Christopher_Luxon"
+    }
+   ]
+  },
+  "OMN": {
+   "qid": "Q842",
+   "hosOffice": "Sultan of Oman",
+   "hogOffice": "Sultan of Oman",
+   "hos": [
+    {
+     "qid": "Q12250314",
+     "name": "Haitham bin Tarik Al Said",
+     "start": "2020-01-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Haitham_bin_Tariq"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q12250314",
+     "name": "Haitham bin Tarik Al Said",
+     "start": "2020-01-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Haitham_bin_Tariq"
+    }
+   ]
+  },
+  "PAK": {
+   "qid": "Q843",
+   "hosOffice": "President of Pakistan",
+   "hogOffice": "Prime Minister of Pakistan",
+   "hos": [
+    {
+     "qid": "Q57373",
+     "name": "Asif Ali Zardari",
+     "start": "2024-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Asif_Ali_Zardari"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q2096387",
+     "name": "Shehbaz Sharif",
+     "start": "2022-04-11",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Shehbaz_Sharif"
+    }
+   ]
+  },
+  "PAN": {
+   "qid": "Q804",
+   "hosOffice": "President of Panama",
+   "hogOffice": "President of Panama",
+   "hos": [
+    {
+     "qid": "Q108454869",
+     "name": "José Raúl Mulino",
+     "start": "2024-07-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Mulino"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q108454869",
+     "name": "José Raúl Mulino",
+     "start": "2024-07-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Mulino"
+    }
+   ]
+  },
+  "PCN": {
+   "qid": "Q35672",
+   "hosOffice": "Monarch of the United Kingdom",
+   "hogOffice": "Mayor of the Pitcairn Islands",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16215208",
+     "name": "Shawn Christian",
+     "start": "2026-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Shawn_Christian_(mayor)"
+    }
+   ]
+  },
+  "PER": {
+   "qid": "Q419",
+   "hosOffice": "President of Peru",
+   "hogOffice": "President of Peru",
+   "hos": [
+    {
+     "qid": "Q235137",
+     "name": "Keiko Fujimori",
+     "start": "2026-07-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Keiko_Fujimori"
+    }
+   ],
+   "hog": []
+  },
+  "PHL": {
+   "qid": "Q928",
+   "hosOffice": "President of the Philippines",
+   "hogOffice": "President of the Philippines",
+   "hos": [
+    {
+     "qid": "Q983324",
+     "name": "Bongbong Marcos",
+     "start": "2022-06-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bongbong_Marcos"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q983324",
+     "name": "Bongbong Marcos",
+     "start": "2022-06-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bongbong_Marcos"
+    }
+   ]
+  },
+  "PLW": {
+   "qid": "Q695",
+   "hosOffice": "President of Palau",
+   "hogOffice": "President of Palau",
+   "hos": [
+    {
+     "qid": "Q26703072",
+     "name": "Surangel Whipps Jr.",
+     "start": "2021-01-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Surangel_Whipps_Jr."
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q26703072",
+     "name": "Surangel Whipps Jr.",
+     "start": "2021-01-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Surangel_Whipps_Jr."
+    }
+   ]
+  },
+  "PNG": {
+   "qid": "Q691",
+   "hosOffice": "monarch of Papua New Guinea",
+   "hogOffice": "Prime Minister of Papua New Guinea",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6138903",
+     "name": "James Marape",
+     "start": "2019-05-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/James_Marape"
+    }
+   ]
+  },
+  "POL": {
+   "qid": "Q36",
+   "hosOffice": "President of the Republic of Poland",
+   "hogOffice": "Prime Minister of Poland",
+   "hos": [
+    {
+     "qid": "Q17704749",
+     "name": "Karol Nawrocki",
+     "start": "2025-08-06",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Karol_Nawrocki"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q946",
+     "name": "Donald Tusk",
+     "start": "2023-12-13",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Donald_Tusk"
+    }
+   ]
+  },
+  "PRI": {
+   "qid": "Q1183",
+   "hogOffice": "Governor of Puerto Rico",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q16215793",
+     "name": "Jenniffer González",
+     "start": "2025-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jenniffer_Gonz%C3%A1lez-Col%C3%B3n"
+    }
+   ]
+  },
+  "PRK": {
+   "qid": "Q423",
+   "hosOffice": "Supreme Leader of North Korea",
+   "hogOffice": "Premier of North Korea",
+   "hos": [
+    {
+     "qid": "Q56226",
+     "name": "Kim Jong-un",
+     "start": "2011-12-30",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Kim_Jong_Un"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16905281",
+     "name": "Pak Thae-song",
+     "start": "2024-12-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pak_Thae-song"
+    }
+   ]
+  },
+  "PRT": {
+   "qid": "Q45",
+   "hosOffice": "President of Portugal",
+   "hogOffice": "Prime Minister of Portugal",
+   "hos": [
+    {
+     "qid": "Q1580316",
+     "name": "António José Seguro",
+     "start": "2026-03-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ant%C3%B3nio_Jos%C3%A9_Seguro"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q11764394",
+     "name": "Luís Montenegro",
+     "start": "2024-04-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Lu%C3%ADs_Montenegro"
+    }
+   ]
+  },
+  "PRY": {
+   "qid": "Q733",
+   "hosOffice": "President of Paraguay",
+   "hogOffice": "President of Paraguay",
+   "hos": [
+    {
+     "qid": "Q51885479",
+     "name": "Pedro Alliana",
+     "start": "2026-11-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pedro_Alliana"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q51885479",
+     "name": "Pedro Alliana",
+     "start": "2026-11-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pedro_Alliana"
+    }
+   ]
+  },
+  "PYF": {
+   "qid": "Q30971",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q1106890",
+     "name": "Édouard Fritch",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/%C3%89douard_Fritch"
+    }
+   ]
+  },
+  "QAT": {
+   "qid": "Q846",
+   "hosOffice": "Emir of the State of Qatar",
+   "hogOffice": "Prime Minister of Qatar",
+   "hos": [
+    {
+     "qid": "Q1855372",
+     "name": "Tamim bin Hamad Al Thani",
+     "start": "2013-06-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tamim_bin_Hamad_Al_Thani"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q23020336",
+     "name": "Mohammed bin Abdulrahman Al Thani",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mohammed_bin_Abdulrahman_bin_Jassim_Al_Thani"
+    }
+   ]
+  },
+  "ROU": {
+   "qid": "Q218",
+   "hosOffice": "president of Romania",
+   "hogOffice": "Prime Minister of Romania",
+   "hos": [
+    {
+     "qid": "Q11163124",
+     "name": "Nicușor Dan",
+     "start": "2025-05-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nicu%C8%99or_Dan"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q121140873",
+     "name": "Luca Niculescu",
+     "start": "2026-10-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Luca_Niculescu"
+    }
+   ]
+  },
+  "RUS": {
+   "qid": "Q159",
+   "hosOffice": "President of Russia",
+   "hogOffice": "Prime Minister of Russia",
+   "hos": [
+    {
+     "qid": "Q7747",
+     "name": "Vladimir Putin",
+     "start": "2012-05-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Vladimir_Putin"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q4298520",
+     "name": "Mikhail Mishustin",
+     "start": "2020-01-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mikhail_Mishustin"
+    }
+   ]
+  },
+  "RWA": {
+   "qid": "Q1037",
+   "hosOffice": "President of Rwanda",
+   "hogOffice": "Prime Minister of Rwanda",
+   "hos": [
+    {
+     "qid": "Q1231345",
+     "name": "Paul Kagame",
+     "start": "2000-03-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Paul_Kagame"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q135454730",
+     "name": "Justin Nsengiyumva",
+     "start": "2025-07-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Justin_Nsengiyumva"
+    }
+   ]
+  },
+  "SAU": {
+   "qid": "Q851",
+   "hosOffice": "King of Saudi Arabia",
+   "hogOffice": "Prime Minister of Saudi Arabia",
+   "hos": [
+    {
+     "qid": "Q367825",
+     "name": "Salman bin Abdulaziz Al Saud",
+     "start": "2015-01-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Salman_of_Saudi_Arabia"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q367825",
+     "name": "Salman bin Abdulaziz Al Saud",
+     "start": "2015-01-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Salman_of_Saudi_Arabia"
+    }
+   ]
+  },
+  "SDN": {
+   "qid": "Q1049",
+   "hosOffice": "Chairman of the Transitional Military Council",
+   "hogOffice": "Prime Minister of Sudan",
+   "hos": [
+    {
+     "qid": "Q63111184",
+     "name": "Abdel Fattah al-Burhan",
+     "start": "2019-04-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdel_Fattah_al-Burhan"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q27654948",
+     "name": "Abdalla Hamdok",
+     "start": "2019-08-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdalla_Hamdok"
+    }
+   ]
+  },
+  "SEN": {
+   "qid": "Q1041",
+   "hosOffice": "President of Senegal",
+   "hogOffice": "President of Senegal",
+   "hos": [
+    {
+     "qid": "Q124382437",
+     "name": "Bassirou Diomaye Faye",
+     "start": "2024-04-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bassirou_Diomaye_Faye"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q124382437",
+     "name": "Bassirou Diomaye Faye",
+     "start": "2024-04-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bassirou_Diomaye_Faye"
+    }
+   ]
+  },
+  "SGP": {
+   "qid": "Q334",
+   "hosOffice": "President of Singapore",
+   "hogOffice": "Prime Minister of Singapore",
+   "hos": [
+    {
+     "qid": "Q983752",
+     "name": "Tharman Shanmugaratnam",
+     "start": "2023-09-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tharman_Shanmugaratnam"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6504758",
+     "name": "Lawrence Wong",
+     "start": "2024-05-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Lawrence_Wong"
+    }
+   ]
+  },
+  "SGS": {
+   "qid": "Q35086",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q3341354",
+     "name": "Nigel Haywood",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nigel_Haywood"
+    }
+   ]
+  },
+  "SLB": {
+   "qid": "Q685",
+   "hosOffice": "monarch of the Solomon Islands",
+   "hogOffice": "Prime Minister of the Solomon Islands",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q6180897",
+     "name": "Jeremiah Manele",
+     "start": "2024-05-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jeremiah_Manele"
+    }
+   ]
+  },
+  "SLE": {
+   "qid": "Q1044",
+   "hosOffice": "President of Sierra Leone",
+   "hogOffice": "Chief Minister of Sierra Leone",
+   "hos": [
+    {
+     "qid": "Q283829",
+     "name": "Julius Maada Bio",
+     "start": "2018-04-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Julius_Maada_Bio"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q23728768",
+     "name": "David Sengeh",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/David_Moinina_Sengeh"
+    }
+   ]
+  },
+  "SLV": {
+   "qid": "Q792",
+   "hosOffice": "President of El Salvador",
+   "hogOffice": "President of El Salvador",
+   "hos": [
+    {
+     "qid": "Q17712353",
+     "name": "Nayib Bukele",
+     "start": "2019-06-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nayib_Bukele"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q17712353",
+     "name": "Nayib Bukele",
+     "start": "2019-06-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nayib_Bukele"
+    }
+   ]
+  },
+  "SMR": {
+   "qid": "Q238",
+   "hosOffice": "Captain Regent of San Marino",
+   "hos": [
+    {
+     "qid": "Q57546",
+     "name": "Denise Bronzetti",
+     "start": "2025-04-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Denise_Bronzetti"
+    },
+    {
+     "qid": "Q1353628",
+     "name": "Italo Righi",
+     "start": "2025-04-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Italo_Righi"
+    }
+   ],
+   "hog": []
+  },
+  "SOL": {
+   "qid": "Q34754",
+   "hosOffice": "President of Somaliland",
+   "hogOffice": "President of Somaliland",
+   "hos": [
+    {
+     "qid": "Q4664994",
+     "name": "Abdirahman Mohamed Abdullahi",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Abdirahman_Mohamed_Abdullahi"
+    }
+   ],
+   "hog": []
+  },
+  "SOM": {
+   "qid": "Q1045",
+   "hosOffice": "President of Somalia",
+   "hogOffice": "Prime Minister of Somalia",
+   "hos": [
+    {
+     "qid": "Q319153",
+     "name": "Hassan Sheikh Mohamud",
+     "start": "2022-05-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hassan_Sheikh_Mohamud"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q112598575",
+     "name": "Hamza Abdi Barre",
+     "start": "2022-06-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hamza_Abdi_Barre"
+    }
+   ]
+  },
+  "SPM": {
+   "qid": "Q34617",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q3501568",
+     "name": "Stéphane Artano",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/St%C3%A9phane_Artano"
+    }
+   ]
+  },
+  "SRB": {
+   "qid": "Q403",
+   "hosOffice": "President of Serbia",
+   "hogOffice": "Prime Minister of Serbia",
+   "hos": [
+    {
+     "qid": "Q142195374",
+     "name": "Aleksandar Čupić",
+     "start": "2026-11-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Aleksandar_%C4%8Cupi%C4%87"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q42478807",
+     "name": "Đuro Macut",
+     "start": "2025-04-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/%C4%90uro_Macut"
+    }
+   ]
+  },
+  "SSD": {
+   "qid": "Q958",
+   "hosOffice": "President of South Sudan",
+   "hogOffice": "President of South Sudan",
+   "hos": [
+    {
+     "qid": "Q57315",
+     "name": "Salva Kiir Mayardit",
+     "start": "2011-07-09",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Salva_Kiir"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57315",
+     "name": "Salva Kiir Mayardit",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Salva_Kiir"
+    }
+   ]
+  },
+  "STP": {
+   "qid": "Q1039",
+   "hosOffice": "President of São Tomé and Príncipe",
+   "hogOffice": "Prime Minister of São Tomé and Príncipe",
+   "hos": [
+    {
+     "qid": "Q27982047",
+     "name": "Carlos Vila Nova",
+     "start": "2021-10-02",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Carlos_Vila_Nova"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q131749390",
+     "name": "Américo Ramos",
+     "start": "2025-01-12",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Am%C3%A9rico_Ramos"
+    }
+   ]
+  },
+  "SUR": {
+   "qid": "Q730",
+   "hosOffice": "President of Suriname",
+   "hogOffice": "President of Suriname",
+   "hos": [
+    {
+     "qid": "Q440403",
+     "name": "Jennifer Geerlings-Simons",
+     "start": "2025-07-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jennifer_Geerlings-Simons"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q440403",
+     "name": "Jennifer Geerlings-Simons",
+     "start": "2025-07-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jennifer_Geerlings-Simons"
+    }
+   ]
+  },
+  "SVK": {
+   "qid": "Q214",
+   "hosOffice": "President of Slovakia",
+   "hogOffice": "Prime Minister of Slovakia",
+   "hos": [
+    {
+     "qid": "Q17330556",
+     "name": "Peter Pellegrini",
+     "start": "2024-06-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Peter_Pellegrini"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57606",
+     "name": "Robert Fico",
+     "start": "2023-10-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Robert_Fico"
+    }
+   ]
+  },
+  "SVN": {
+   "qid": "Q215",
+   "hosOffice": "President of Slovenia",
+   "hogOffice": "Prime Minister of Slovenia",
+   "hos": [
+    {
+     "qid": "Q12797332",
+     "name": "Nataša Pirc Musar",
+     "start": "2022-12-22",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nata%C5%A1a_Pirc_Musar"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57627",
+     "name": "Janez Janša",
+     "start": "2026-06-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Janez_Jan%C5%A1a"
+    }
+   ]
+  },
+  "SWE": {
+   "qid": "Q34",
+   "hosOffice": "Monarch of Sweden",
+   "hogOffice": "Prime Minister of Sweden",
+   "hos": [
+    {
+     "qid": "Q45068",
+     "name": "Carl XVI Gustaf of Sweden",
+     "start": "1973-09-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Carl_XVI_Gustaf"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q1780398",
+     "name": "Ulf Kristersson",
+     "start": "2022-10-18",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ulf_Kristersson"
+    }
+   ]
+  },
+  "SWZ": {
+   "qid": "Q1050",
+   "hosOffice": "King of Swaziland",
+   "hogOffice": "Prime Minister of Eswatini",
+   "hos": [
+    {
+     "qid": "Q57340",
+     "name": "Mswati III",
+     "start": "1986-04-25",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mswati_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q123342092",
+     "name": "Edeupa Yerimin",
+     "start": "2023-11-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Russell_Dlamini"
+    }
+   ]
+  },
+  "SXM": {
+   "qid": "Q26273",
+   "hogOffice": "Prime Minister of Sint Maarten",
+   "hos": [
+    {
+     "qid": "Q2298739",
+     "name": "Eugene Holiday",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Eugene_Holiday"
+    },
+    {
+     "qid": "Q154952",
+     "name": "William Alexander of the Netherlands",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Willem-Alexander_of_the_Netherlands"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q47262798",
+     "name": "Leona Marlin-Romeo",
+     "start": "2018-01-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Leona_Marlin-Romeo"
+    }
+   ]
+  },
+  "SYC": {
+   "qid": "Q1042",
+   "hosOffice": "President of Seychelles",
+   "hogOffice": "President of Seychelles",
+   "hos": [
+    {
+     "qid": "Q16190544",
+     "name": "Patrick Herminie",
+     "start": "2025-10-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Patrick_Herminie"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16190544",
+     "name": "Patrick Herminie",
+     "start": "2025-10-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Patrick_Herminie"
+    }
+   ]
+  },
+  "SYR": {
+   "qid": "Q858",
+   "hosOffice": "President of Syria",
+   "hos": [
+    {
+     "qid": "Q7934206",
+     "name": "Ahmed al-Sharaa",
+     "start": "2025-01-29",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ahmed_al-Sharaa"
+    }
+   ],
+   "hog": []
+  },
+  "TCA": {
+   "qid": "Q18221",
+   "hogOffice": "Premier of the Turks and Caicos Islands",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q7972058",
+     "name": "Washington Misick",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Washington_Misick"
+    }
+   ]
+  },
+  "TCD": {
+   "qid": "Q657",
+   "hosOffice": "President of Chad",
+   "hogOffice": "President of Chad",
+   "hos": [
+    {
+     "qid": "Q16206405",
+     "name": "Mahamat Déby",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Mahamat_D%C3%A9by"
+    }
+   ],
+   "hog": []
+  },
+  "TGO": {
+   "qid": "Q945",
+   "hosOffice": "President of Togo",
+   "hogOffice": "President of the Council of Ministers of Togo",
+   "hos": [
+    {
+     "qid": "Q6169516",
+     "name": "Jean-Lucien Savi de Tové",
+     "start": "2025-05-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jean-Lucien_Savi_de_Tov%C3%A9"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q4414",
+     "name": "Faure Essozimna Gnassingbé",
+     "start": "2025-05-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Faure_Gnassingb%C3%A9"
+    }
+   ]
+  },
+  "THA": {
+   "qid": "Q869",
+   "hosOffice": "King of Thailand",
+   "hogOffice": "Prime Minister of Thailand",
+   "hos": [
+    {
+     "qid": "Q548733",
+     "name": "Rama X of Thailand",
+     "start": "2016-10-13",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Vajiralongkorn"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q13026319",
+     "name": "Paetongtarn Shinawatra",
+     "start": "2024-08-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Paetongtarn_Shinawatra"
+    }
+   ]
+  },
+  "TJK": {
+   "qid": "Q863",
+   "hosOffice": "president of Tajikistan",
+   "hogOffice": "Prime Minister of Tajikistan",
+   "hos": [
+    {
+     "qid": "Q57366",
+     "name": "Emomali Rahmon",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Emomali_Rahmon"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q15222839",
+     "name": "Kokhir Rasulzoda",
+     "start": "2013-11-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Qohir_Rasulzoda"
+    }
+   ]
+  },
+  "TKM": {
+   "qid": "Q874",
+   "hosOffice": "President of Turkmenistan",
+   "hogOffice": "President of Turkmenistan",
+   "hos": [
+    {
+     "qid": "Q51874548",
+     "name": "Serdar Berdimuhamedow",
+     "start": "2022-03-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Serdar_Berdimuhamedow"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q51874548",
+     "name": "Serdar Berdimuhamedow",
+     "start": "2022-03-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Serdar_Berdimuhamedow"
+    }
+   ]
+  },
+  "TLS": {
+   "qid": "Q574",
+   "hosOffice": "President of East Timor",
+   "hogOffice": "Prime Minister of East Timor",
+   "hos": [
+    {
+     "qid": "Q11665",
+     "name": "José Ramos-Horta",
+     "start": "2022-05-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ramos-Horta"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q11509",
+     "name": "Xanana Gusmão",
+     "start": "2023-01-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Xanana_Gusm%C3%A3o"
+    }
+   ]
+  },
+  "TON": {
+   "qid": "Q678",
+   "hosOffice": "Monarch of Tonga",
+   "hogOffice": "Prime Minister of Tonga",
+   "hos": [
+    {
+     "qid": "Q208497",
+     "name": "Tupou VI of Tonga",
+     "start": "2012-03-18",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tupou_VI"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5437258",
+     "name": "Fatafehi Fakafānua, 8th Lord Fakafānua",
+     "start": "2025-12-18",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Fatafehi_Fakaf%C4%81nua"
+    }
+   ]
+  },
+  "TTO": {
+   "qid": "Q754",
+   "hosOffice": "President of Trinidad and Tobago",
+   "hogOffice": "Prime Minister of Trinidad and Tobago",
+   "hos": [
+    {
+     "qid": "Q97400315",
+     "name": "Christine Kangaloo",
+     "start": "2023-03-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Christine_Kangaloo"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57712",
+     "name": "Kamla Persad-Bissessar",
+     "start": "2025-05-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Kamla_Persad-Bissessar"
+    }
+   ]
+  },
+  "TUN": {
+   "qid": "Q948",
+   "hosOffice": "President of Tunisia",
+   "hogOffice": "Prime Minister of Tunisia",
+   "hos": [
+    {
+     "qid": "Q16120878",
+     "name": "Kais Saied",
+     "start": "2019-10-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Kais_Saied"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q108892374",
+     "name": "Sarra Zaafrani",
+     "start": "2025-03-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Sara_Zaafarani"
+    }
+   ]
+  },
+  "TUR": {
+   "qid": "Q43",
+   "hosOffice": "President of Turkey",
+   "hogOffice": "President of Turkey",
+   "hos": [
+    {
+     "qid": "Q39259",
+     "name": "Recep Tayyip Erdoğan",
+     "start": "2014-08-28",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Recep_Tayyip_Erdo%C4%9Fan"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q39259",
+     "name": "Recep Tayyip Erdoğan",
+     "start": "2018-06-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Recep_Tayyip_Erdo%C4%9Fan"
+    }
+   ]
+  },
+  "TUV": {
+   "qid": "Q672",
+   "hosOffice": "monarch of Tuvalu",
+   "hogOffice": "Prime Minister of Tuvalu",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5441662",
+     "name": "Ben Do",
+     "start": "2024-02-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Feleti_Teo"
+    }
+   ]
+  },
+  "TWN": {
+   "qid": "Q865",
+   "hosOffice": "President of the Republic of China",
+   "hogOffice": "Premier of the Republic of China",
+   "hos": [
+    {
+     "qid": "Q3847080",
+     "name": "Lai Ching-te",
+     "start": "2024-05-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Lai_Ching-te"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q5116472",
+     "name": "Cho Jung-tai",
+     "start": "2024-05-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Cho_Jung-tai"
+    }
+   ]
+  },
+  "TZA": {
+   "qid": "Q924",
+   "hosOffice": "President of Tanzania",
+   "hogOffice": "President of Tanzania",
+   "hos": [
+    {
+     "qid": "Q16193885",
+     "name": "Samia Suluhu Hassan",
+     "start": "2021-03-19",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Samia_Suluhu_Hassan"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16193885",
+     "name": "Samia Suluhu Hassan",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Samia_Suluhu_Hassan"
+    }
+   ]
+  },
+  "UGA": {
+   "qid": "Q1036",
+   "hosOffice": "President of Uganda",
+   "hogOffice": "Prime Minister of Uganda",
+   "hos": [
+    {
+     "qid": "Q57274",
+     "name": "Yoweri Museveni",
+     "start": "1986-01-29",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Yoweri_Museveni"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q62481397",
+     "name": "Nabbanja Robinah",
+     "start": "2021-06-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Robinah_Nabbanja"
+    }
+   ]
+  },
+  "UKR": {
+   "qid": "Q212",
+   "hosOffice": "President of Ukraine",
+   "hogOffice": "Prime Minister of Ukraine",
+   "hos": [
+    {
+     "qid": "Q3874799",
+     "name": "Volodymyr Zelenskyy",
+     "start": "2019-05-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q124101558",
+     "name": "Serhii Koretskyi",
+     "start": "2026-07-16",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Serhii_Koretskyi"
+    }
+   ]
+  },
+  "URY": {
+   "qid": "Q77",
+   "hosOffice": "President of Uruguay",
+   "hogOffice": "President of Uruguay",
+   "hos": [
+    {
+     "qid": "Q19946921",
+     "name": "Yamandú Orsi",
+     "start": "2025-03-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Yamand%C3%BA_Orsi"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q19946921",
+     "name": "Yamandú Orsi",
+     "start": "2025-03-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Yamand%C3%BA_Orsi"
+    }
+   ]
+  },
+  "USA": {
+   "qid": "Q30",
+   "hosOffice": "President of the United States",
+   "hogOffice": "President of the United States",
+   "hos": [
+    {
+     "qid": "Q22686",
+     "name": "Donald Trump",
+     "start": "2025-01-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Donald_Trump"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q22686",
+     "name": "Donald Trump",
+     "start": "2025-01-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Donald_Trump"
+    }
+   ]
+  },
+  "UZB": {
+   "qid": "Q265",
+   "hosOffice": "President of Uzbekistan",
+   "hogOffice": "Prime Minister of Uzbekistan",
+   "hos": [
+    {
+     "qid": "Q57808",
+     "name": "Shavkat Mirziyoyev",
+     "start": "2016-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Shavkat_Mirziyoyev"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57808",
+     "name": "Shavkat Mirziyoyev",
+     "start": "2016-12-14",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Shavkat_Mirziyoyev"
+    }
+   ]
+  },
+  "VAT": {
+   "qid": "Q237",
+   "hosOffice": "Pope",
+   "hogOffice": "President of the Pontifical Commission for the Vatican City State",
+   "hos": [
+    {
+     "qid": "Q6109517",
+     "name": "Leo XIV",
+     "start": "2025-05-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Pope_Leo_XIV"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q109385659",
+     "name": "Raffaella Petrini",
+     "start": "2025-03-01",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Raffaella_Petrini"
+    }
+   ]
+  },
+  "VCT": {
+   "qid": "Q757",
+   "hosOffice": "monarch of Saint Vincent and the Grenadines",
+   "hogOffice": "Prime Minister of Saint Vincent and the Grenadines",
+   "hos": [
+    {
+     "qid": "Q43274",
+     "name": "Charles III",
+     "start": "2022-09-08",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Charles_III"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q28319076",
+     "name": "Godwin Friday",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Godwin_Friday"
+    }
+   ]
+  },
+  "VEN": {
+   "qid": "Q717",
+   "hosOffice": "President of Venezuela",
+   "hogOffice": "President of Venezuela",
+   "hos": [
+    {
+     "qid": "Q15081116",
+     "name": "Delcy Rodriguez",
+     "start": "2026-01-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Delcy_Rodr%C3%ADguez"
+    }
+   ],
+   "hog": []
+  },
+  "VGB": {
+   "qid": "Q25305",
+   "hogOffice": "Premier of the Virgin Islands",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q28709152",
+     "name": "Andrew Fahie",
+     "start": "2019-02-26",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Andrew_Fahie"
+    }
+   ]
+  },
+  "VIR": {
+   "qid": "Q11703",
+   "hogOffice": "Governor of the United States Virgin Islands",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q59302363",
+     "name": "Albert Bryan Jr.",
+     "start": "2019-01-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Albert_Bryan_Jr."
+    }
+   ]
+  },
+  "VNM": {
+   "qid": "Q881",
+   "hosOffice": "President of Vietnam",
+   "hogOffice": "Prime Minister of Vietnam",
+   "hos": [
+    {
+     "qid": "Q10831196",
+     "name": "Tô Lâm",
+     "start": "2024-05-22",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/T%C3%B4_L%C3%A2m"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q10806940",
+     "name": "Phạm Minh Chính",
+     "start": "2021-04-05",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Ph%E1%BA%A1m_Minh_Ch%C3%ADnh"
+    }
+   ]
+  },
+  "VUT": {
+   "qid": "Q686",
+   "hosOffice": "President of Vanuatu",
+   "hogOffice": "Prime Minister of Vanuatu",
+   "hos": [
+    {
+     "qid": "Q113239716",
+     "name": "Nikenike Vurobaravu",
+     "start": "2022-07-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Nikenike_Vurobaravu"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q16190741",
+     "name": "Bob Loughman",
+     "start": "2020-04-20",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Bob_Loughman"
+    }
+   ]
+  },
+  "WSM": {
+   "qid": "Q683",
+   "hosOffice": "O le Ao o le Malo",
+   "hogOffice": "Prime Minister of Samoa",
+   "hos": [
+    {
+     "qid": "Q32014514",
+     "name": "Va'aletoa Sualauvi II",
+     "start": "2017-07-21",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tuimaleali%CA%BBifano_Va%CA%BBaleto%CA%BBa_Sualauvi_II"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q57723",
+     "name": "Tuilaʻepa Saʻilele Malielegaoi",
+     "start": "1998-11-23",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Tuila%CA%BBepa_Sa%CA%BBilele_Malielegaoi"
+    },
+    {
+     "qid": "Q5446290",
+     "name": "Fiamē Naomi Mataʻafa",
+     "start": "2021-05-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Fiam%C4%93_Naomi_Mata%CA%BBafa"
+    }
+   ]
+  },
+  "XKX": {
+   "qid": "Q1246",
+   "hosOffice": "President of Kosovo",
+   "hogOffice": "Prime Minister of Kosovo",
+   "hos": [
+    {
+     "qid": "Q13036897",
+     "name": "Albulena Haxhiu",
+     "start": "2026-04-04",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Albulena_Haxhiu"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q441633",
+     "name": "Albin Kurti",
+     "start": "2021-03-22",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Albin_Kurti"
+    }
+   ]
+  },
+  "YEM": {
+   "qid": "Q805",
+   "hosOffice": "President of Yemen",
+   "hogOffice": "Prime Minister of Yemen",
+   "hos": [
+    {
+     "qid": "Q12213376",
+     "name": "Rashad al-Alimi",
+     "start": "2022-04-07",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Rashad_al-Alimi"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q68837007",
+     "name": "Salem Saleh bin Braik",
+     "start": "2025-05-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Salem_Saleh_bin_Braik"
+    }
+   ]
+  },
+  "ZAF": {
+   "qid": "Q258",
+   "hosOffice": "President of South Africa",
+   "hogOffice": "President of South Africa",
+   "hos": [
+    {
+     "qid": "Q1148669",
+     "name": "Cyril Ramaphosa",
+     "start": "2018-02-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Cyril_Ramaphosa"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q1148669",
+     "name": "Cyril Ramaphosa",
+     "start": "2018-02-15",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Cyril_Ramaphosa"
+    }
+   ]
+  },
+  "ZMB": {
+   "qid": "Q953",
+   "hosOffice": "President of Zambia",
+   "hogOffice": "President of Zambia",
+   "hos": [
+    {
+     "qid": "Q717185",
+     "name": "Hakainde Hichilema",
+     "start": "2021-08-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Hakainde_Hichilema"
+    }
+   ],
+   "hog": []
+  },
+  "ZWE": {
+   "qid": "Q954",
+   "hosOffice": "President of Zimbabwe",
+   "hogOffice": "President of Zimbabwe",
+   "hos": [
+    {
+     "qid": "Q510523",
+     "name": "Emmerson Mnangagwa",
+     "start": "2017-11-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Emmerson_Mnangagwa"
+    }
+   ],
+   "hog": [
+    {
+     "qid": "Q510523",
+     "name": "Emmerson Mnangagwa",
+     "start": "2017-11-24",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Emmerson_Mnangagwa"
+    }
+   ]
+  }
+ }
+}
