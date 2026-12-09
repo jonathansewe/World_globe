@@ -1,0 +1,30 @@
+# Weekly check of the wars layer (PLAN.md M3b): every source link must answer HTTP 200,
+# every Wikipedia title must be a real article, and year differences with Wikidata are
+# listed for review. Runs only on main: weekly, or by hand (Actions → Run workflow).
+# It never runs on pushes. A failure here means a link really is dead: fix data-src/wars.csv.
+name: Check wars sources
+
+on:
+  schedule:
+    - cron: '53 5 * * 0' # Sundays 05:53 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check wars sources
+        run: node scripts/check-wars.mjs

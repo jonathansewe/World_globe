@@ -27,6 +27,7 @@ Not every fact here was checked the same way, so each one is tagged:
 | 5 | `iptv-org` API/database | TV channel list and official websites | CC0 / Unlicense ✅ | About every 1.5 h ✅ | 📄 GitHub Pages sends `*` | Build time (filtered) |
 | 6 | globe.gl | 3D globe rendering | MIT ✅ | v2.46.2 (2026-08-22) ✅ | 📄 jsDelivr sends `*` | Pinned CDN or vendored |
 | 7 | Natural Earth | Present-day borders and join keys | Public domain ✅ | **Stale: v5.1.2, 2022-05-13** ✅ | ✅ `*` via raw.githubusercontent.com | Vendored |
+| 8 | Curated wars list (links to Wikipedia and Wikidata) | Major wars through time | Facts only; links to CC BY-SA 4.0 and CC0 📄 | By hand; links checked weekly | n/a (own file) | Build time (`data-src/wars.csv`) |
 
 ---
 
@@ -182,6 +183,31 @@ Not every fact here was checked the same way, so each one is tagged:
   - Borders are **de facto**, meaning who controls the ground. Version 5.1 also ships **33 point-of-view variants** at 10m (`ne_10m_admin_0_countries_<code>.geojson`, for example `_ind`, `_chn`, `_ukr`), because disputed borders look different depending on the government. v1 uses the default de facto layer and says so.
 - **Known visual seam:** Natural Earth's coastlines differ from historical-basemaps' coastlines, so the 2010 → present-day step on the slider will visibly "jump". This is accepted and documented in the UI tooltip.
 
+## 8. Wars (M3b): source audit
+
+Researched 2026-12-08, by web search only: this container can't reach wikidata.org, ucdp.uu.se, correlatesofwar.org or the other hosts directly, so most tags are 📄. The deciding question was the one PLAN.md asks: **is there a source whose license lets its data ship inside a GPL-3.0 project?**
+
+| Candidate | Coverage | License | GPL-3.0 compatible? | Dates and casualties |
+|---|---|---|---|---|
+| **Wikidata** (items that are wars, `Q198` and subclasses) | All periods | **CC0** 📄 | ✅ Yes: public-domain dedication, no conditions | Start `P580` and end `P582` dates, location `P276`/`P625`, participants `P710`, deaths `P1120`. Coverage and precision vary by item; casualty figures are sparse and come from mixed sources. |
+| **English Wikipedia** articles | All periods | **CC BY-SA 4.0** 📄 | ✅ One-way: Creative Commons declared GPLv3 a "BY-SA-compatible license" on 2015-10-08 📄, so BY-SA 4.0 material may go into a GPL-3.0 work (not the reverse) | Infobox dates and casualty estimates, usually with cited ranges. Not used as copied data here: only linked. |
+| **UCDP/PRIO Armed Conflict Dataset** v26.1 | **1946–2025 only** 📄 | ⚠️ Not found. The download pages and codebook give citation instructions but no license in the search results | ⚠️ Unknown | Conflict-years with ≥ 25 battle-related deaths (definition, not a casualty count). |
+| **Correlates of War** war data v4.0 | 1816–2007 📄 | Terms 📄: no commercial use, no redistribution to third parties without written permission | ❌ **No.** GPL-3.0 forbids adding restrictions such as "non-commercial" | Battle deaths per war, with known disputes. |
+| **Brecke Conflict Catalog** | 1400–c. 2000, 3,708 conflicts 📄 | ⚠️ None stated; the author calls it "an unfinished product" 📄 | ⚠️ Unknown | Fatality estimates per conflict. |
+| **Historical Conflict Event Dataset** (Miller & Bakar, *J. Conflict Resolution* 2023) | 1468 BC–2003, about 6,951 battles 📄 | ⚠️ Not found | ⚠️ Unknown | Battles (events), not wars. |
+
+**Result: a GPL-3.0-compatible source exists (Wikidata, CC0), so M3b goes ahead.** None of the independent conflict datasets has a license I could confirm as compatible, and Correlates of War is ruled out.
+
+**How the layer stays clean legally:**
+- The list in `data-src/wars.csv` holds **facts** (a war's name, years, a representative point and its main belligerents). Facts aren't copyrightable, and nothing is copied from the datasets marked ⚠️ or ❌.
+- Each war's Wikidata item (CC0) is found from its Wikipedia title. `scripts/check-wars.mjs` compares Wikidata's start (`P580`) and end (`P582`) years with the curated years and lists the differences for review. It runs weekly on `main` and, without failing the run, in every pull request's CI.
+- Sources are **linked, not copied**: every war links to its English Wikipedia article and its Wikidata item. Linking redistributes nothing.
+- **Casualty numbers are not shown.** They are the most disputed field in every source above, and PLAN.md already rules out a casualty threshold for "major".
+
+**Known limitation:** the two links per war (Wikipedia and Wikidata) are not fully independent, since Wikidata items are often filled from Wikipedia. They satisfy "at least two source URLs", but they are not two independent confirmations. An independent second source (a printed reference or an encyclopedia) would need a hand-checked URL per war, and couldn't be link-checked from this container.
+
+**How it was built (2026-12-09):** `data-src/wars.csv` holds 65 wars from 602 to today, with the selection rule written at the top. `scripts/build-wars.mjs` turns it into `public/data/wars.json` without network access (4.7 KB gzipped). Each war gets two links built from its Wikipedia title: the article, and Wikidata's `Special:ItemByTitle/enwiki/…` lookup, which redirects to the item. ⚠️ **Links not yet checked from here:** this container can't reach Wikipedia or Wikidata. `scripts/check-wars.mjs` checks that every link answers HTTP 200 in GitHub Actions, and its first result is in the M3b pull request.
+
 ---
 
 ## Attribution the site must display
@@ -191,6 +217,7 @@ Show this on the About page and in the footer:
 - World Bank: "Source: World Bank, World Development Indicators (CC BY 4.0)" plus a link.
 - GDELT: "News data: The GDELT Project" plus a link to gdeltproject.org.
 - historical-basemaps: "Historical borders © André Ourednik and contributors, GPL-3.0" plus a link.
+- Wars layer: the war list is this project's own (facts only, GPL-3.0 like the repo). It links to English Wikipedia (CC BY-SA 4.0) and Wikidata (CC0) and copies no text from them, so a credit is a courtesy; the About page names both.
 - Wikidata (CC0), Natural Earth (public domain), iptv-org (public domain) and globe.gl (MIT): credited as a courtesy, not as a legal requirement.
 
 ## Open verification items (closed in M1)

@@ -69,7 +69,6 @@ a { color: #8cc4ff; }
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   padding: 8px 16px;
   background: rgba(0, 0, 0, 0.6);
   border-radius: 8px;
@@ -124,6 +123,15 @@ footer {
 #timebar input { flex: 1; min-width: 0; accent-color: #ffb45a; }
 #year-label { min-width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 #snapshot-note { margin: 4px 0 6px; }
+#warsbar { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+#warsbar input { accent-color: #ff6b5a; vertical-align: -2px; }
+#wars-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.war-marker {
+  pointer-events: auto; cursor: pointer;
+  width: 14px; height: 14px; padding: 0; border-radius: 50%;
+  background: #ff6b5a; border: 2px solid #fff; box-shadow: 0 0 0 3px rgba(255, 107, 90, 0.35);
+}
+.war-marker:hover, .war-marker:focus-visible { background: #ffd0c8; outline: 2px solid #ffb45a; outline-offset: 2px; }
 #colorbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 #colorbar select { background: #1a2636; color: inherit; border: 1px solid #34465c; border-radius: 6px; padding: 4px 6px; }
 #legend { flex-basis: 100%; }

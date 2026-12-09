@@ -195,6 +195,78 @@ try {
     await np.close();
   }
 
+  // M3b: wars layer.
+  {
+    const wp = await newPage({ viewport: { width: 1280, height: 800 } });
+    const warErrors = [];
+    wp.on('pageerror', (e) => warErrors.push(e.message));
+    await wp.goto(URL);
+    await wp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+    const warsAt = (y) => wp.evaluate(async (yr) => {
+      await window.__worldGlobe.setYear(yr);
+      return window.__worldGlobe.activeWars().map((w) => w.name);
+    }, y);
+    const w1340 = await warsAt(1340);
+    const w1917 = await warsAt(1917);
+    const w1950 = await warsAt(1950);
+    check('M3b: 1340 shows the Hundred Years\' War', w1340.includes("Hundred Years' War"), w1340.join(', '));
+    check('M3b: 1917 shows World War I', w1917.includes('World War I'), w1917.join(', '));
+    check('M3b: 1950 shows the Korean War and not World War II', w1950.includes('Korean War') && !w1950.includes('World War II'), w1950.join(', '));
+
+    // Markers are buttons with a text label; a real click on one opens its panel.
+    // HTML markers are placed on render, and newPage() pauses the render loop: resume it here.
+    await wp.evaluate(() => { const g = window.__worldGlobe.globe; g.controls().autoRotate = false; g.resumeAnimation(); g.pointOfView({ lat: 38.3, lng: 127, altitude: 2 }, 0); });
+    await wp.waitForTimeout(500);
+    const marker = wp.locator('.war-marker[aria-label^="War: Korean War"]');
+    check('M3b: markers are buttons with a screen-reader label', await marker.count() === 1 && await marker.evaluate((b) => b.tagName === 'BUTTON'), await marker.getAttribute('aria-label'));
+    await marker.click();
+    const title = await wp.locator('#panel-name').textContent();
+    const srcLinks = await wp.locator('#panel-codes a').evaluateAll((as) => as.map((a) => [a.href, a.rel]));
+    check('M3b: clicking a marker opens the war with its sources', title === 'Korean War' && srcLinks.length === 2 && srcLinks.some(([h]) => h.startsWith('https://en.wikipedia.org/wiki/Korean_War')) && srcLinks.some(([h]) => h.startsWith('https://www.wikidata.org/')) && srcLinks.every(([, r]) => r.includes('noopener')), `${title} ${srcLinks.map((l) => l[0]).join(' ')}`);
+
+    // The toggle works by keyboard and has an ARIA label.
+    const tg = wp.locator('#wars-toggle');
+    const ariaLabel = await tg.getAttribute('aria-label');
+    await tg.focus();
+    await wp.keyboard.press('Space');
+    const offCount = await wp.evaluate(() => window.__worldGlobe.activeWars().length);
+    // Markers leave the DOM on the next rendered frame.
+    await wp.waitForFunction(() => document.querySelectorAll('.war-marker').length === 0, null, { timeout: 5000 }).catch(() => {});
+    const offMarkers = await wp.locator('.war-marker').count();
+    await wp.keyboard.press('Space');
+    const onCount = await wp.evaluate(() => window.__worldGlobe.activeWars().length);
+    check('M3b: wars toggle works by keyboard and has an ARIA label', Boolean(ariaLabel) && offCount === 0 && offMarkers === 0 && onCount > 0, `${ariaLabel} | off: ${offCount} wars, ${offMarkers} markers | on: ${onCount}`);
+
+    // Slider end to end, layer on vs off (software WebGL: compare, don't read as phone numbers).
+    // One slider step per rendered frame; record total and slowest frame.
+    const sweep = () => wp.evaluate(async () => {
+      const frame = () => new Promise(requestAnimationFrame);
+      let worst = 0;
+      const t0 = performance.now();
+      for (let y = 600; y <= new Date().getFullYear(); y += 28) {
+        const t = performance.now();
+        await window.__worldGlobe.setYear(y);
+        await frame();
+        worst = Math.max(worst, performance.now() - t);
+      }
+      return { total: performance.now() - t0, worst };
+    });
+    await sweep(); // warm the snapshot cache
+    const on = await sweep();
+    await tg.uncheck();
+    const off = await sweep();
+    await tg.check();
+    const f = (r) => `${Math.round(r.total)} ms total, slowest frame ${Math.round(r.worst)} ms`;
+    check('M3b: slider sweep with wars on is no slower than off (+25 %, software WebGL)', on.total <= off.total * 1.25 + 100, `on: ${f(on)} | off: ${f(off)} | ${Math.ceil((new Date().getFullYear() - 600) / 28)} steps`);
+
+    await wp.locator('#about-link').click();
+    const aboutWars = await wp.locator('#about').textContent();
+    check('M3b: About lists the wars sources and their licenses', /Major wars/.test(aboutWars) && /CC BY-SA 4\.0/.test(aboutWars) && /Wikidata.*CC0/.test(aboutWars));
+    await wp.keyboard.press('Escape');
+    check('M3b: no page errors on the wars page', warErrors.length === 0, warErrors.join(' | '));
+    await wp.close();
+  }
+
   // M3: historical borders.
   const namesAt = (y) => page.evaluate(async (yr) => {
     await window.__worldGlobe.setYear(yr);

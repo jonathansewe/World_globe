@@ -116,21 +116,23 @@ Throughout this plan, `data/…`, `vendor/…` and `tools/…` mean paths inside
 
 Added 2026-11-27 at the user's request. Built only after M3 is done, because it reuses the M3 time slider.
 
+> **Status (2026-12-09): 6 of 7 checks pass. Smoothness on the reference phone needs a real phone.**
+
 **Scope**
 - **Step 1, source audit (no code):** before any data is used, add a "Wars" section to `DATA_SOURCES.md` covering at least Wikidata (wars with start/end dates and locations) and one independent conflict dataset. For each: URL, license, coverage in years, and what it says about dates and casualties. Every fact gets a ✅ / 📄 / ⚠️ tag. If no candidate has a license compatible with GPL-3.0, stop and report.
-- **Curated list, not a query:** `data-src/wars.csv` holds a hand-picked list of about 50 major wars from 600 to today. Each row has a stable id, English and French names, start year, end year, a representative point (lat/lon), the main belligerents, and **at least two sources** (URLs). "Major" is decided by the list, not by a casualty threshold, because casualty figures are disputed and inconsistent across sources. The selection rule is written at the top of the file.
+- **Curated list, not a query:** `data-src/wars.csv` holds a hand-picked list of about 50 major wars from 600 to today. Each row has a stable id, an English name, start year, end year, a representative point (lat/lon), the main belligerents, and **at least two sources** (URLs). *(Changed 2026-12-09. Was "English and French names": the site is English-only for now, by the owner's decision. Was "two sources (URLs)" in each row: each row now holds its English Wikipedia title, and the build makes two links from it, the article and its Wikidata item. That keeps them consistent, and the weekly check finds the item and confirms both answer. The two aren't fully independent, as DATA_SOURCES.md section 8 says. A war that isn't over has the end year `ongoing`, which the validator accepts explicitly.)* "Major" is decided by the list, not by a casualty threshold, because casualty figures are disputed and inconsistent across sources. The selection rule is written at the top of the file.
 - `scripts/build-wars.mjs` turns the CSV into `public/data/wars.json`. `scripts/validate-data.mjs` checks it.
 - On the globe, a war appears as a marker when the slider year falls between its start and end years. Clicking it opens the panel with its names, dates, belligerents and source links. A toggle shows or hides the layer.
 - Uncertain dates are shown as uncertain (for example "c. 1450"), never as precise.
 
 **Acceptance checks**
-- [ ] `DATA_SOURCES.md` has a "Wars" section with license and coverage for each candidate source, and every item is tagged.
-- [ ] The validator fails the build if any war has no start year, no end year, an end year before its start year, fewer than two source URLs, or a point outside valid lat/lon ranges.
-- [ ] Spot checks: at slider year 1340 the Hundred Years' War is shown. At 1917 World War I is shown. At 1950 the Korean War is shown and World War II is not.
-- [ ] Every source URL in `wars.json` returns HTTP 200 when checked by a script (dead links are listed, not silently dropped).
-- [ ] With the layer on, dragging the slider end-to-end stays as smooth as M3 without it (no new frame drops on the reference phone), and `wars.json` is ≤ 100 KB gzipped.
-- [ ] The toggle works by keyboard and has an ARIA label. Markers have a text label for screen readers.
-- [ ] About lists the wars data sources and their licenses.
+- [x] `DATA_SOURCES.md` has a "Wars" section with license and coverage for each candidate source, and every item is tagged. *(2026-12-09: section 8 covers Wikidata, English Wikipedia, UCDP/PRIO, Correlates of War, Brecke and HCED. Wikidata (CC0) is compatible, so the milestone went ahead; Correlates of War is ruled out.)*
+- [x] The validator fails the build if any war has no start year, no end year, an end year before its start year, fewer than two source URLs, or a point outside valid lat/lon ranges. *(2026-12-09: tested by breaking the CSV on purpose: an end before the start, latitude 98.3, an empty end, an empty start and an empty Wikipedia title each failed with a named error. The validator also fails if `wars.json` doesn't match a fresh build of the CSV.)*
+- [x] Spot checks: at slider year 1340 the Hundred Years' War is shown. At 1917 World War I is shown. At 1950 the Korean War is shown and World War II is not. *(2026-12-09: smoke test. 1340: Hundred Years' War and Byzantine–Ottoman wars. 1917: World War I and Russian Civil War. 1950: First Indochina War and Korean War.)*
+- [x] Every source URL in `wars.json` returns HTTP 200 when checked by a script (dead links are listed, not silently dropped). *(2026-12-09: `scripts/check-wars.mjs` in PR #4 CI, job `wars-links`: **130 of 130 links answered HTTP 200**. The same run found 4 titles that were redirects, which are now fixed to the article titles, and 8 year differences with Wikidata, kept and listed in the PR. Weekly on `main` from now on.)*
+- [ ] With the layer on, dragging the slider end-to-end stays as smooth as M3 without it (no new frame drops on the reference phone), and `wars.json` is ≤ 100 KB gzipped. *(Size ✅ 4.7 KB gzipped. Smoothness: in software WebGL, one slider step per frame took the same time with the layer on as off (53.2 s vs 53.7 s for 204 steps), but the reference-phone test needs a real phone.)*
+- [x] The toggle works by keyboard and has an ARIA label. Markers have a text label for screen readers. *(2026-12-09: smoke test. Space turns the layer off (0 markers) and on again. The checkbox is labelled "Show major wars on the globe". Markers are `<button>`s labelled like "War: Korean War, 1950–1953", and a real click opens the war's panel.)*
+- [x] About lists the wars data sources and their licenses. *(2026-12-09: smoke test.)*
 
 ## M4: Heads of state and government (Wikidata)
 

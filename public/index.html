@@ -49,6 +49,11 @@
       <output id="year-label" for="year">Present day</output>
     </div>
     <p id="snapshot-note" class="small muted" aria-live="polite">Borders: Natural Earth (2022)</p>
+    <div id="warsbar">
+      <label class="small"><input id="wars-toggle" type="checkbox" checked
+             aria-label="Show major wars on the globe" aria-describedby="wars-note"> Major wars</label>
+      <span id="wars-note" class="small muted" aria-live="polite"></span>
+    </div>
     <div id="colorbar">
       <label for="color-by" class="small muted">Colour by</label>
       <select id="color-by">
@@ -74,6 +79,8 @@
       <li>Population and birth rate: World Bank, World Development Indicators (CC BY 4.0),
         <a href="https://data.worldbank.org/">data.worldbank.org</a>.</li>
       <li>Heads of state and government: <a href="https://www.wikidata.org/">Wikidata</a> (CC0), refreshed daily; changes are reviewed before they go live.</li>
+      <li>Major wars: a list curated for this site (<a href="https://github.com/jonathansewe/World_globe/blob/main/data-src/wars.csv">wars.csv</a>, with its selection rule), facts only and no casualty figures. Each war links to
+        <a href="https://en.wikipedia.org/">English Wikipedia</a> (CC BY-SA 4.0) and <a href="https://www.wikidata.org/">Wikidata</a> (CC0), whose years are cross-checked weekly.</li>
       <li>News headlines: <a href="https://www.gdeltproject.org/">The GDELT Project</a>, DOC 2.0 API, collected every 6 hours from outlets based in each country.</li>
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>

@@ -36,6 +36,14 @@ function timeAgo(iso, now = Date.now()) {
 }
 const sinceText = (d) => (d.endsWith('-01-01') ? `since ${d.slice(0, 4)}` : `since ${fmtDate.format(new Date(`${d}T00:00:00Z`))}`);
 
+// "1337–1453", "c. 1450–1453", "2014–present". Uncertain years get "c.", never a fake precision.
+function warYears(w) {
+  const y = (n, approx) => (n < 0 ? `${approx ? 'c. ' : ''}${-n} BC` : `${approx ? 'c. ' : ''}${n}`);
+  const a = y(w.start, w.approx.includes('start'));
+  if (w.ongoing) return `${a}–present`;
+  return w.start === w.end && !w.approx.length ? a : `${a}–${y(w.end, w.approx.includes('end'))}`;
+}
+
 function applySiteName() {
   document.title = `${SITE_NAME} · Interactive world globe`;
   $('about-title').textContent = `About ${SITE_NAME}`;
@@ -199,12 +207,13 @@ async function start() {
     return;
   }
 
-  const [geo, index, wb, history, leaders] = await Promise.all([
+  const [geo, index, wb, history, leaders, warsData] = await Promise.all([
     getJSON('data/countries-50m.json'),
     getJSON('data/country-index.json'),
     getOptionalJSON('data/countries.json'), // created by the World Bank refresh Action
     getOptionalJSON('data/history-index.json'),
     getOptionalJSON('data/leaders.json'), // created by the leaders refresh Action
+    getOptionalJSON('data/wars.json'), // built from data-src/wars.csv (M3b)
   ]);
   const countries = index.countries;
   const presentFeatures = geo.features;
@@ -216,6 +225,7 @@ async function start() {
   let breaks = null;
   let hovered = null;
   let selected = null;
+  let openWar = null; // the war whose panel is open (M3b)
 
   const statsFor = (f) => wb?.countries?.[countries[f.properties.key]?.iso3] ?? null;
   const baseColor = (f) => {
@@ -298,6 +308,7 @@ async function start() {
   // smoke test and select() call this directly instead of reading it back.
   function handleClick(f) {
     selected = f;
+    openWar = null;
     refresh();
     if (mode === 'present') showPresentPanel(f);
     else showHistoryPanel(f);
@@ -339,6 +350,7 @@ async function start() {
   const closePanel = () => {
     $('panel').hidden = true;
     selected = null;
+    openWar = null;
     refresh();
   };
   $('panel-close').addEventListener('click', closePanel);
@@ -416,6 +428,7 @@ async function start() {
     $('snapshot-note').textContent = target === 'present'
       ? 'Borders: Natural Earth (2022)'
       : `Showing borders of ${target}${target !== y ? ` (nearest earlier map to ${y})` : ''}`;
+    showWarsAt(y);
     if (target === mode) return;
 
     const ticket = ++pending;
@@ -458,6 +471,77 @@ async function start() {
     setYear(next);
   });
 
+  // ---- M3b: major wars as markers at the slider year ----------------------------------
+  // A war shows while the slider's year (not the snapshot's) is within its years.
+  // Markers are buttons, so they can be reached by keyboard and have a text label.
+  const wars = warsData?.wars ?? [];
+  const warEls = new Map(); // id -> button, built once
+  const toggle = $('wars-toggle');
+  let warYear = PRESENT;
+  const activeAt = (y) => wars.filter((w) => w.start <= y && (w.ongoing || w.end >= y));
+
+  function warEl(w) {
+    if (!warEls.has(w.id)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'war-marker';
+      b.setAttribute('aria-label', `War: ${w.name}, ${warYears(w)}`);
+      b.title = `${w.name} (${warYears(w)})`;
+      // globe.gl picks countries on pointerup; keep marker presses from reaching it.
+      for (const t of ['pointerdown', 'pointerup']) b.addEventListener(t, (e) => e.stopPropagation());
+      b.addEventListener('click', (e) => { e.stopPropagation(); showWarPanel(w); });
+      warEls.set(w.id, b);
+    }
+    return warEls.get(w.id);
+  }
+
+  function showWarsAt(y) {
+    warYear = y;
+    if (!wars.length) return;
+    const on = toggle.checked;
+    const active = on ? activeAt(y) : [];
+    globe.htmlElementsData(active);
+    const label = y >= PRESENT ? 'today' : `in ${y}`;
+    $('wars-note').textContent = !on ? 'Wars hidden'
+      : active.length ? `Wars ${label}: ${active.map((w) => w.name).join(', ')}` : `No listed war ${label}`;
+    if (openWar && !active.includes(openWar)) closePanel();
+  }
+
+  function showWarPanel(w) {
+    selected = null;
+    openWar = w;
+    refresh();
+    $('panel-name').textContent = w.name;
+    $('panel-name-fr').textContent = `War · ${warYears(w)}`;
+    fillRows($('panel-stats'), [
+      ['Years', warYears(w)],
+      ...w.belligerents.map((side, i) => [i === 0 ? 'Sides' : '', side]),
+    ]);
+    $('panel-leaders').hidden = true;
+    $('panel-news').hidden = true;
+    newsTicket++;
+    fillRows($('panel-codes'), w.sources.map((src) => [src.label, { text: src.label === 'Wikidata' ? 'Wikidata item' : `${src.label} article`, href: src.url }]));
+    $('panel-credit').textContent = 'War list curated for this site from public facts; no casualty figures. The marker is one representative point, not the area of the war. Links: English Wikipedia (CC BY-SA 4.0) and Wikidata (CC0).';
+    $('panel').hidden = false;
+  }
+
+  if (wars.length) {
+    globe
+      .htmlLat('lat')
+      .htmlLng('lon')
+      .htmlAltitude(0.015)
+      .htmlTransitionDuration(0)
+      .htmlElement(warEl)
+      // Markers on the far side of the globe are hidden and taken out of the tab order.
+      .htmlElementVisibilityModifier((elm, visible) => {
+        elm.style.display = visible ? '' : 'none';
+      });
+    toggle.addEventListener('change', () => showWarsAt(warYear));
+    showWarsAt(PRESENT);
+  } else {
+    $('warsbar').hidden = true;
+  }
+
   // ---- About dialog ------------------------------------------------------------------
   if (history) $('about-history-source').href = `${history.folder}/SOURCE.md`;
   $('about-link').addEventListener('click', (e) => {
@@ -467,7 +551,8 @@ async function start() {
 
   // Exposed for the smoke test and for debugging in the console.
   window.__worldGlobe = {
-    globe, countries, features: presentFeatures, wb, years, leaders,
+    globe, countries, features: presentFeatures, wb, years, leaders, wars,
+    activeWars: () => (toggle.checked ? activeAt(warYear) : []),
     select: (key) => {
       const f = (mode === 'present' ? presentFeatures : globe.polygonsData()).find((x) => (x.properties.key ?? x.properties.NAME) === key);
       if (f) handleClick(f);
