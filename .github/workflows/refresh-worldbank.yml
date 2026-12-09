@@ -1,5 +1,6 @@
 # Refreshes public/data/countries.json from the World Bank API.
-# Runs weekly on main, on demand, and whenever the fetch script or this file changes.
+# Runs only on main: weekly on a schedule, or by hand (Actions → Run workflow).
+# It never runs on pushes, so work branches don't trigger it or its failure emails.
 # It commits only when the data changed, so a rerun with no upstream change does nothing.
 name: Refresh World Bank data
 
@@ -7,10 +8,6 @@ on:
   schedule:
     - cron: '23 7 * * 1' # Mondays 07:23 UTC
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/fetch-worldbank.mjs
-      - .github/workflows/refresh-worldbank.yml
 
 permissions:
   contents: write # needed to commit the refreshed JSON
@@ -21,6 +18,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

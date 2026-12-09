@@ -1,25 +1,21 @@
 # Refreshes public/data/leaders.json (heads of state and government) from Wikidata.
 #
-# - Daily on main (and on demand): if any leader changed, the new file goes to the
-#   branch data/leaders-refresh and a pull request is opened, so a person reviews the
-#   diff before it ships. This guards against Wikidata vandalism (PLAN.md M4).
-# - On a push to any other branch that changes the fetch scripts or this file: the
-#   data is committed straight to that branch, so a feature PR carries real data.
+# Runs only on main: daily on a schedule, or by hand (Actions → Run workflow).
+# It never runs on pushes, so work branches don't trigger it or its failure emails.
+# If any leader changed, the new file goes to the branch data/leaders-refresh and a
+# pull request is opened, so a person reviews the diff before it ships. This guards
+# against Wikidata vandalism (PLAN.md M4).
 #
 # Opening the pull request needs the repository setting
 #   Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
-# Without it the job pushes the branch, prints a link to open the PR by hand, and fails.
+# Without it the job still pushes the branch and prints a warning with a link to open
+# the PR by hand; the run does not fail, so it doesn't send a failure email every day.
 name: Refresh leaders (Wikidata)
 
 on:
   schedule:
     - cron: '41 4 * * *' # daily 04:41 UTC
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/fetch-leaders.mjs
-      - scripts/spot-check-leaders.mjs
-      - .github/workflows/refresh-leaders.yml
 
 permissions:
   contents: write # commit the refreshed JSON / push the review branch
@@ -36,6 +32,7 @@ defaults:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -72,12 +69,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/leaders.json
 
-          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF_NAME" != "main" ]; then
-            git commit -m "Refresh leaders from Wikidata"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-            exit 0
-          fi
-
           BRANCH=data/leaders-refresh
           git checkout -B "$BRANCH"
           git commit -m "Refresh leaders from Wikidata ($(date -u +%F))"
@@ -105,6 +96,8 @@ jobs:
           } > body.md
           if ! gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Refresh leaders from Wikidata ($(date -u +%F))" \
                -f head="$BRANCH" -f base=main -F body=@body.md; then
-            echo "::error::Could not open the pull request. Enable 'Allow GitHub Actions to create and approve pull requests' in the repository's Actions settings, or open it by hand: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCH}"
-            exit 1
+            LINK="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCH}"
+            echo "::warning::Could not open the pull request. Enable 'Allow GitHub Actions to create and approve pull requests' in the repository's Actions settings, or open it by hand: ${LINK}"
+            echo "### Review branch pushed, pull request not opened" >> "$GITHUB_STEP_SUMMARY"
+            echo "Open it by hand: ${LINK}" >> "$GITHUB_STEP_SUMMARY"
           fi
