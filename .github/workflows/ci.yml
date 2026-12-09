@@ -41,3 +41,20 @@ jobs:
           name: screenshots
           path: test-results/
           if-no-files-found: ignore
+
+  # M3b: are the wars' Wikipedia/Wikidata links alive, and do the years agree with
+  # Wikidata? Needs the internet, so the result is shown in the run summary but never
+  # fails a pull request (a flaky site shouldn't block a merge or send failure emails).
+  # The weekly check on main (check-wars.yml) is the one that fails on a dead link.
+  wars-links:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check wars sources (report only)
+        continue-on-error: true
+        run: node scripts/check-wars.mjs

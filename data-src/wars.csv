@@ -1,0 +1,85 @@
+# Major wars shown on the globe (PLAN.md M3b). Curated by hand; English only.
+#
+# Selection rule: a war is listed if it has its own English Wikipedia article AND it
+# created, destroyed or moved the border of a large state, empire or dynasty (or decided
+# who ruled one). The list is spread across periods (600 to today) and continents.
+# There is no casualty threshold: casualty figures are disputed and inconsistent.
+#
+# Columns:
+#   id            stable id, lower case
+#   name          English name
+#   start, end    years (negative = BC; none here). end = "ongoing" for wars not over.
+#   approx        "start", "end" or "start;end" when that year is uncertain (shown as "c.")
+#   lat, lon      one representative point (where fighting centred), not the extent
+#   belligerents  main sides separated by ";" (no commas anywhere in this file)
+#   wikipedia     English Wikipedia article title. The Wikidata item is found from it.
+#
+# Sources: facts only (names, years, places, sides). Nothing is copied from datasets with
+# unconfirmed or incompatible licenses (DATA_SOURCES.md, section 8). Years are checked
+# against Wikidata (CC0) by scripts/check-wars.mjs; this file stays the authority.
+id,name,start,end,approx,lat,lon,belligerents,wikipedia
+byzantine_sasanian_602,Byzantine–Sasanian War of 602–628,602,628,,37.0,40.0,Byzantine Empire; Sasanian Empire,Byzantine–Sasanian War of 602–628
+muslim_conquest_persia,Muslim conquest of Persia,633,654,,33.0,44.4,Rashidun Caliphate; Sasanian Empire,Muslim conquest of Persia
+muslim_conquest_maghreb,Muslim conquest of the Maghreb,647,709,,35.7,10.1,Rashidun and Umayyad caliphates; Byzantine Empire and Berber states,Muslim conquest of the Maghreb
+umayyad_conquest_hispania,Umayyad conquest of Hispania,711,718,,37.9,-4.8,Umayyad Caliphate; Visigothic Kingdom,Umayyad conquest of Hispania
+abbasid_revolution,Abbasid Revolution,747,750,,37.6,62.2,Abbasids; Umayyad Caliphate,Abbasid Revolution
+an_lushan_rebellion,An Lushan Rebellion,755,763,,34.3,108.9,Tang dynasty; Yan (An Lushan and Shi Siming),An Lushan rebellion
+saxon_wars,Saxon Wars,772,804,,52.0,9.0,Francia; Saxons,Saxon Wars
+great_heathen_army,Great Heathen Army invasion of England,865,878,,53.0,-1.0,Norse armies; Anglo-Saxon kingdoms,Great Heathen Army
+norman_conquest,Norman Conquest of England,1066,1071,,50.9,0.5,Duchy of Normandy; Kingdom of England,Norman Conquest
+first_crusade,First Crusade,1096,1099,,31.8,35.2,Crusaders; Seljuk Turks; Fatimid Caliphate,First Crusade
+third_crusade,Third Crusade,1189,1192,,32.9,35.1,Crusaders; Ayyubid Sultanate,Third Crusade
+albigensian_crusade,Albigensian Crusade,1209,1229,,43.2,2.4,Kingdom of France and crusaders; County of Toulouse and Cathars,Albigensian Crusade
+mongol_conquest_jin,Mongol conquest of the Jin dynasty,1211,1234,,39.9,116.4,Mongol Empire; Jin dynasty,Mongol conquest of the Jin dynasty
+mongol_khwarazm,Mongol invasion of the Khwarazmian Empire,1219,1221,,39.65,66.96,Mongol Empire; Khwarazmian Empire,Mongol invasion of the Khwarazmian Empire
+mongol_europe,Mongol invasion of Europe,1236,1242,,50.4,30.5,Mongol Empire; Kievan Rus' principalities; Kingdom of Hungary; Poland,Mongol invasion of Europe
+mongol_conquest_song,Mongol conquest of the Song dynasty,1235,1279,,30.3,120.2,Mongol Empire and Yuan dynasty; Song dynasty,Mongol conquest of the Song dynasty
+hundred_years_war,Hundred Years' War,1337,1453,,48.0,1.0,Kingdom of England; Kingdom of France,Hundred Years' War
+byzantine_ottoman_wars,Byzantine–Ottoman wars,1265,1479,,41.0,28.97,Ottoman Empire; Byzantine Empire,Byzantine–Ottoman wars
+wars_of_the_roses,Wars of the Roses,1455,1487,,53.0,-1.5,House of Lancaster; House of York,Wars of the Roses
+granada_war,Granada War,1482,1492,,37.18,-3.6,Crown of Castile and Crown of Aragon; Emirate of Granada,Granada War
+italian_wars,Italian Wars,1494,1559,,44.0,10.0,France; Spain and the Holy Roman Empire; Italian states,Italian Wars
+conquest_aztec,Spanish conquest of the Aztec Empire,1519,1521,,19.43,-99.13,Spanish Empire and Tlaxcala; Aztec Empire,Spanish conquest of the Aztec Empire
+ethiopian_adal_war,Ethiopian–Adal war,1529,1543,,9.0,40.5,Ethiopian Empire and Portugal; Adal Sultanate and Ottoman Empire,Ethiopian–Adal war
+conquest_inca,Spanish conquest of the Inca Empire,1532,1572,,-13.5,-72.0,Spanish Empire; Inca Empire,Spanish conquest of the Inca Empire
+eighty_years_war,Eighty Years' War,1568,1648,,51.8,4.9,Dutch Republic; Spanish Empire,Eighty Years' War
+imjin_war,Japanese invasions of Korea,1592,1598,,37.5,127.0,Joseon and Ming dynasty; Japan (Toyotomi regime),Japanese invasions of Korea (1592–1598)
+thirty_years_war,Thirty Years' War,1618,1648,,50.5,11.0,Holy Roman Empire and Spain; Sweden and France and Protestant states,Thirty Years' War
+ming_qing_transition,Transition from Ming to Qing,1618,1683,,39.9,116.4,Qing dynasty; Ming dynasty and Southern Ming,Transition from Ming to Qing
+english_civil_war,English Civil War,1642,1651,,52.5,-1.5,Parliamentarians; Royalists,English Civil War
+great_turkish_war,Great Turkish War,1683,1699,,47.5,19.0,Holy League (Habsburg monarchy and Poland–Lithuania and Venice and Russia); Ottoman Empire,Great Turkish War
+great_northern_war,Great Northern War,1700,1721,,59.0,25.0,Russia and Denmark–Norway and Saxony; Swedish Empire,Great Northern War
+spanish_succession,War of the Spanish Succession,1701,1714,,50.0,4.0,Grand Alliance (Britain and Dutch Republic and Austria); France and Spain (Bourbon),War of the Spanish Succession
+seven_years_war,Seven Years' War,1756,1763,,51.0,12.0,Great Britain and Prussia; France and Austria and Russia,Seven Years' War
+american_revolutionary_war,American Revolutionary War,1775,1783,,40.0,-76.0,United States and France and Spain; Great Britain,American Revolutionary War
+french_revolutionary_wars,French Revolutionary Wars,1792,1802,,49.0,6.0,France; European coalitions,French Revolutionary Wars
+napoleonic_wars,Napoleonic Wars,1803,1815,,50.0,12.0,French Empire and allies; European coalitions,Napoleonic Wars
+spanish_american_independence,Spanish American wars of independence,1808,1833,,-12.0,-75.0,Independence movements; Spanish Empire,Spanish American wars of independence
+first_opium_war,First Opium War,1839,1842,,23.1,113.3,United Kingdom; Qing dynasty,First Opium War
+mexican_american_war,Mexican–American War,1846,1848,,25.0,-100.0,United States; Mexico,Mexican–American War
+taiping_rebellion,Taiping Rebellion,1850,1864,,32.06,118.8,Qing dynasty; Taiping Heavenly Kingdom,Taiping Rebellion
+crimean_war,Crimean War,1853,1856,,44.6,33.5,Ottoman Empire and France and Britain and Sardinia; Russian Empire,Crimean War
+american_civil_war,American Civil War,1861,1865,,37.5,-77.4,United States (Union); Confederate States,American Civil War
+paraguayan_war,Paraguayan War,1864,1870,,-25.3,-57.6,Brazil and Argentina and Uruguay; Paraguay,Paraguayan War
+franco_prussian_war,Franco-Prussian War,1870,1871,,49.0,6.0,North German Confederation and south German states; French Empire then French Republic,Franco-Prussian War
+russo_japanese_war,Russo-Japanese War,1904,1905,,38.8,121.3,Japan; Russian Empire,Russo-Japanese War
+second_boer_war,Second Boer War,1899,1902,,-28.5,27.0,British Empire; South African Republic and Orange Free State,Second Boer War
+world_war_i,World War I,1914,1918,,50.0,2.8,Allied Powers; Central Powers,World War I
+russian_civil_war,Russian Civil War,1917,1922,,55.75,37.6,Bolsheviks (Reds); Whites and others,Russian Civil War
+chinese_civil_war,Chinese Civil War,1927,1949,,34.0,113.0,Chinese Communist Party; Kuomintang (Republic of China),Chinese Civil War
+spanish_civil_war,Spanish Civil War,1936,1939,,40.4,-3.7,Republicans; Nationalists,Spanish Civil War
+second_sino_japanese_war,Second Sino-Japanese War,1937,1945,,32.06,118.8,China; Japan,Second Sino-Japanese War
+world_war_ii,World War II,1939,1945,,52.0,20.0,Allies; Axis powers,World War II
+first_indochina_war,First Indochina War,1946,1954,,21.0,105.8,Viet Minh; France,First Indochina War
+korean_war,Korean War,1950,1953,,38.3,127.0,South Korea and United Nations Command; North Korea and China,Korean War
+algerian_war,Algerian War,1954,1962,,36.7,3.1,National Liberation Front (FLN); France,Algerian War
+vietnam_war,Vietnam War,1955,1975,,16.0,107.0,North Vietnam and Viet Cong; South Vietnam and United States,Vietnam War
+nigerian_civil_war,Nigerian Civil War,1967,1970,,5.5,7.5,Nigeria; Biafra,Nigerian Civil War
+soviet_afghan_war,Soviet–Afghan War,1979,1989,,34.5,69.2,Soviet Union and Democratic Republic of Afghanistan; Afghan mujahideen,Soviet–Afghan War
+iran_iraq_war,Iran–Iraq War,1980,1988,,31.0,47.5,Iran; Iraq,Iran–Iraq War
+bosnian_war,Bosnian War,1992,1995,,43.85,18.4,Bosnia and Herzegovina; Republika Srpska; Herzeg-Bosnia,Bosnian War
+second_congo_war,Second Congo War,1998,2003,,-2.5,28.0,DR Congo and allies; Rwanda and Uganda and rebel groups,Second Congo War
+war_in_afghanistan_2001,War in Afghanistan,2001,2021,,34.5,69.2,United States and NATO and Afghan government; Taliban,War in Afghanistan (2001–2021)
+iraq_war,Iraq War,2003,2011,,33.3,44.4,United States and coalition and Iraqi government; Ba'athist Iraq then insurgents,Iraq War
+syrian_civil_war,Syrian civil war,2011,2024,,35.0,38.5,Syrian government and allies; opposition groups; Kurdish-led forces; Islamic State,Syrian civil war
+russo_ukrainian_war,Russo-Ukrainian War,2014,ongoing,,48.5,37.5,Ukraine; Russia,Russo-Ukrainian war

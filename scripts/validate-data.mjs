@@ -5,6 +5,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { isInverted } from './lib/rewind.mjs';
 import { UN_MEMBERS } from './lib/un-members.mjs';
+import { parseWars, buildWars, serialize } from './build-wars.mjs';
 
 const geo = JSON.parse(await readFile('public/data/countries-50m.json', 'utf8'));
 const { countries } = JSON.parse(await readFile('public/data/country-index.json', 'utf8'));
@@ -145,6 +146,36 @@ check(sourceMd.includes(hist.commit), 'SOURCE.md must name the pinned upstream c
 check(hist.folder.includes(hist.commit.slice(0, 7)), 'History folder name must contain the pinned commit (immutable cache)');
 console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024).toFixed(0)} KB gzipped (limit 400).`);
 
+// M3b: wars layer. wars.json must be exactly what the CSV builds (run build-wars.mjs).
+{
+  const csv = await readFile('data-src/wars.csv', 'utf8');
+  check(/^# Selection rule:/m.test(csv), 'data-src/wars.csv must state its selection rule in a comment at the top');
+  let rows = [];
+  try { rows = parseWars(csv); } catch (err) { check(false, `data-src/wars.csv: ${err.message}`); }
+  const builtText = await readFile('public/data/wars.json', 'utf8');
+  check(builtText === serialize(buildWars(rows)), 'public/data/wars.json is out of date: run node scripts/build-wars.mjs');
+  const { wars } = JSON.parse(builtText);
+  const ids = new Set();
+  const isYear = (y) => Number.isInteger(y) && y >= 600 && y <= new Date().getFullYear();
+  for (const w of wars) {
+    const at = `wars.json ${w.id || '(no id)'}`;
+    check(/^[a-z0-9_]+$/.test(w.id) && !ids.has(w.id), `${at}: id must be unique, lower case`);
+    ids.add(w.id);
+    check(w.name, `${at}: no name`);
+    check(isYear(w.start), `${at}: no valid start year (${w.start})`);
+    check(w.ongoing ? w.end === null : isYear(w.end), `${at}: no end year (use "ongoing" for wars not over)`);
+    check(w.ongoing || w.end >= w.start, `${at}: ends (${w.end}) before it starts (${w.start})`);
+    check(w.approx.every((a) => a === 'start' || a === 'end'), `${at}: approx may only hold "start" and "end"`);
+    check(Number.isFinite(w.lat) && w.lat >= -90 && w.lat <= 90 && Number.isFinite(w.lon) && w.lon >= -180 && w.lon <= 180, `${at}: point outside valid lat/lon (${w.lat}, ${w.lon})`);
+    check(w.belligerents.length >= 2, `${at}: list at least two sides`);
+    const urls = new Set(w.sources.map((s) => s.url));
+    check(urls.size >= 2 && [...urls].every((u) => /^https:\/\/.+[^/]$/.test(u)), `${at}: needs at least two distinct https source URLs (is the wikipedia title empty?)`);
+  }
+  const gz = gzipSync(Buffer.from(builtText)).length;
+  check(gz <= 100 * 1024, `wars.json is ${(gz / 1024).toFixed(1)} KB gzipped (limit 100)`);
+  console.log(`Wars: ${wars.length} wars, ${(gz / 1024).toFixed(1)} KB gzipped (limit 100).`);
+}
+
 // Cloudflare _headers: "*" matches "/" too, and overlapping rules join Cache-Control values
 // with a comma. Every deployed data file must match exactly one Cache-Control rule.
 {
@@ -156,7 +187,7 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   }
   const toRe = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
   const cacheRules = rules.filter((r) => r.cache).map((r) => ({ ...r, re: toRe(r.path) }));
-  const samples = ['/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json',
+  const samples = ['/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json', '/data/wars.json',
     `/${hist.folder.replace(/^\/?/, '')}/world_600.json`, '/data/news/index.json', '/data/news/DEU.json', '/vendor/globe.gl-2.46.2.min.js'];
   for (const s of samples) {
     const hits = cacheRules.filter((r) => r.re.test(s)).map((r) => r.path);

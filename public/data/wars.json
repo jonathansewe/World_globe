@@ -1,0 +1,1574 @@
+{
+ "source": "Curated list (data-src/wars.csv). Facts only; each war links to English Wikipedia (CC BY-SA 4.0) and Wikidata (CC0).",
+ "selection": "Wars with their own English Wikipedia article that created, destroyed or moved the border of a large state, empire or dynasty, spread across periods and continents. No casualty threshold.",
+ "point": "Each marker is one representative point where fighting centred, not the area of the war.",
+ "wars": [
+  {
+   "id": "byzantine_sasanian_602",
+   "name": "Byzantine–Sasanian War of 602–628",
+   "start": 602,
+   "end": 628,
+   "ongoing": false,
+   "approx": [],
+   "lat": 37,
+   "lon": 40,
+   "belligerents": [
+    "Byzantine Empire",
+    "Sasanian Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Byzantine%E2%80%93Sasanian_War_of_602%E2%80%93628"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Byzantine%E2%80%93Sasanian_War_of_602%E2%80%93628"
+    }
+   ]
+  },
+  {
+   "id": "muslim_conquest_persia",
+   "name": "Muslim conquest of Persia",
+   "start": 633,
+   "end": 654,
+   "ongoing": false,
+   "approx": [],
+   "lat": 33,
+   "lon": 44.4,
+   "belligerents": [
+    "Rashidun Caliphate",
+    "Sasanian Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muslim_conquest_of_Persia"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Muslim_conquest_of_Persia"
+    }
+   ]
+  },
+  {
+   "id": "muslim_conquest_maghreb",
+   "name": "Muslim conquest of the Maghreb",
+   "start": 647,
+   "end": 709,
+   "ongoing": false,
+   "approx": [],
+   "lat": 35.7,
+   "lon": 10.1,
+   "belligerents": [
+    "Rashidun and Umayyad caliphates",
+    "Byzantine Empire and Berber states"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muslim_conquest_of_the_Maghreb"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Muslim_conquest_of_the_Maghreb"
+    }
+   ]
+  },
+  {
+   "id": "umayyad_conquest_hispania",
+   "name": "Umayyad conquest of Hispania",
+   "start": 711,
+   "end": 718,
+   "ongoing": false,
+   "approx": [],
+   "lat": 37.9,
+   "lon": -4.8,
+   "belligerents": [
+    "Umayyad Caliphate",
+    "Visigothic Kingdom"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Umayyad_conquest_of_Hispania"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Umayyad_conquest_of_Hispania"
+    }
+   ]
+  },
+  {
+   "id": "abbasid_revolution",
+   "name": "Abbasid Revolution",
+   "start": 747,
+   "end": 750,
+   "ongoing": false,
+   "approx": [],
+   "lat": 37.6,
+   "lon": 62.2,
+   "belligerents": [
+    "Abbasids",
+    "Umayyad Caliphate"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abbasid_Revolution"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Abbasid_Revolution"
+    }
+   ]
+  },
+  {
+   "id": "an_lushan_rebellion",
+   "name": "An Lushan Rebellion",
+   "start": 755,
+   "end": 763,
+   "ongoing": false,
+   "approx": [],
+   "lat": 34.3,
+   "lon": 108.9,
+   "belligerents": [
+    "Tang dynasty",
+    "Yan (An Lushan and Shi Siming)"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/An_Lushan_rebellion"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/An_Lushan_rebellion"
+    }
+   ]
+  },
+  {
+   "id": "saxon_wars",
+   "name": "Saxon Wars",
+   "start": 772,
+   "end": 804,
+   "ongoing": false,
+   "approx": [],
+   "lat": 52,
+   "lon": 9,
+   "belligerents": [
+    "Francia",
+    "Saxons"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Saxon_Wars"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Saxon_Wars"
+    }
+   ]
+  },
+  {
+   "id": "great_heathen_army",
+   "name": "Great Heathen Army invasion of England",
+   "start": 865,
+   "end": 878,
+   "ongoing": false,
+   "approx": [],
+   "lat": 53,
+   "lon": -1,
+   "belligerents": [
+    "Norse armies",
+    "Anglo-Saxon kingdoms"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Great_Heathen_Army"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Great_Heathen_Army"
+    }
+   ]
+  },
+  {
+   "id": "norman_conquest",
+   "name": "Norman Conquest of England",
+   "start": 1066,
+   "end": 1071,
+   "ongoing": false,
+   "approx": [],
+   "lat": 50.9,
+   "lon": 0.5,
+   "belligerents": [
+    "Duchy of Normandy",
+    "Kingdom of England"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Norman_Conquest"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Norman_Conquest"
+    }
+   ]
+  },
+  {
+   "id": "first_crusade",
+   "name": "First Crusade",
+   "start": 1096,
+   "end": 1099,
+   "ongoing": false,
+   "approx": [],
+   "lat": 31.8,
+   "lon": 35.2,
+   "belligerents": [
+    "Crusaders",
+    "Seljuk Turks",
+    "Fatimid Caliphate"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/First_Crusade"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/First_Crusade"
+    }
+   ]
+  },
+  {
+   "id": "third_crusade",
+   "name": "Third Crusade",
+   "start": 1189,
+   "end": 1192,
+   "ongoing": false,
+   "approx": [],
+   "lat": 32.9,
+   "lon": 35.1,
+   "belligerents": [
+    "Crusaders",
+    "Ayyubid Sultanate"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Third_Crusade"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Third_Crusade"
+    }
+   ]
+  },
+  {
+   "id": "albigensian_crusade",
+   "name": "Albigensian Crusade",
+   "start": 1209,
+   "end": 1229,
+   "ongoing": false,
+   "approx": [],
+   "lat": 43.2,
+   "lon": 2.4,
+   "belligerents": [
+    "Kingdom of France and crusaders",
+    "County of Toulouse and Cathars"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Albigensian_Crusade"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Albigensian_Crusade"
+    }
+   ]
+  },
+  {
+   "id": "mongol_conquest_jin",
+   "name": "Mongol conquest of the Jin dynasty",
+   "start": 1211,
+   "end": 1234,
+   "ongoing": false,
+   "approx": [],
+   "lat": 39.9,
+   "lon": 116.4,
+   "belligerents": [
+    "Mongol Empire",
+    "Jin dynasty"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Jin_dynasty"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Mongol_conquest_of_the_Jin_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "mongol_khwarazm",
+   "name": "Mongol invasion of the Khwarazmian Empire",
+   "start": 1219,
+   "end": 1221,
+   "ongoing": false,
+   "approx": [],
+   "lat": 39.65,
+   "lon": 66.96,
+   "belligerents": [
+    "Mongol Empire",
+    "Khwarazmian Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mongol_invasion_of_the_Khwarazmian_Empire"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Mongol_invasion_of_the_Khwarazmian_Empire"
+    }
+   ]
+  },
+  {
+   "id": "mongol_europe",
+   "name": "Mongol invasion of Europe",
+   "start": 1236,
+   "end": 1242,
+   "ongoing": false,
+   "approx": [],
+   "lat": 50.4,
+   "lon": 30.5,
+   "belligerents": [
+    "Mongol Empire",
+    "Kievan Rus' principalities",
+    "Kingdom of Hungary",
+    "Poland"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mongol_invasion_of_Europe"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Mongol_invasion_of_Europe"
+    }
+   ]
+  },
+  {
+   "id": "mongol_conquest_song",
+   "name": "Mongol conquest of the Song dynasty",
+   "start": 1235,
+   "end": 1279,
+   "ongoing": false,
+   "approx": [],
+   "lat": 30.3,
+   "lon": 120.2,
+   "belligerents": [
+    "Mongol Empire and Yuan dynasty",
+    "Song dynasty"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Mongol_conquest_of_the_Song_dynasty"
+    }
+   ]
+  },
+  {
+   "id": "hundred_years_war",
+   "name": "Hundred Years' War",
+   "start": 1337,
+   "end": 1453,
+   "ongoing": false,
+   "approx": [],
+   "lat": 48,
+   "lon": 1,
+   "belligerents": [
+    "Kingdom of England",
+    "Kingdom of France"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hundred_Years'_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Hundred_Years'_War"
+    }
+   ]
+  },
+  {
+   "id": "byzantine_ottoman_wars",
+   "name": "Byzantine–Ottoman wars",
+   "start": 1265,
+   "end": 1479,
+   "ongoing": false,
+   "approx": [],
+   "lat": 41,
+   "lon": 28.97,
+   "belligerents": [
+    "Ottoman Empire",
+    "Byzantine Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Byzantine%E2%80%93Ottoman_wars"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Byzantine%E2%80%93Ottoman_wars"
+    }
+   ]
+  },
+  {
+   "id": "wars_of_the_roses",
+   "name": "Wars of the Roses",
+   "start": 1455,
+   "end": 1487,
+   "ongoing": false,
+   "approx": [],
+   "lat": 53,
+   "lon": -1.5,
+   "belligerents": [
+    "House of Lancaster",
+    "House of York"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wars_of_the_Roses"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Wars_of_the_Roses"
+    }
+   ]
+  },
+  {
+   "id": "granada_war",
+   "name": "Granada War",
+   "start": 1482,
+   "end": 1492,
+   "ongoing": false,
+   "approx": [],
+   "lat": 37.18,
+   "lon": -3.6,
+   "belligerents": [
+    "Crown of Castile and Crown of Aragon",
+    "Emirate of Granada"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Granada_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Granada_War"
+    }
+   ]
+  },
+  {
+   "id": "italian_wars",
+   "name": "Italian Wars",
+   "start": 1494,
+   "end": 1559,
+   "ongoing": false,
+   "approx": [],
+   "lat": 44,
+   "lon": 10,
+   "belligerents": [
+    "France",
+    "Spain and the Holy Roman Empire",
+    "Italian states"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Italian_Wars"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Italian_Wars"
+    }
+   ]
+  },
+  {
+   "id": "conquest_aztec",
+   "name": "Spanish conquest of the Aztec Empire",
+   "start": 1519,
+   "end": 1521,
+   "ongoing": false,
+   "approx": [],
+   "lat": 19.43,
+   "lon": -99.13,
+   "belligerents": [
+    "Spanish Empire and Tlaxcala",
+    "Aztec Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Spanish_conquest_of_the_Aztec_Empire"
+    }
+   ]
+  },
+  {
+   "id": "ethiopian_adal_war",
+   "name": "Ethiopian–Adal war",
+   "start": 1529,
+   "end": 1543,
+   "ongoing": false,
+   "approx": [],
+   "lat": 9,
+   "lon": 40.5,
+   "belligerents": [
+    "Ethiopian Empire and Portugal",
+    "Adal Sultanate and Ottoman Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ethiopian%E2%80%93Adal_war"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Ethiopian%E2%80%93Adal_war"
+    }
+   ]
+  },
+  {
+   "id": "conquest_inca",
+   "name": "Spanish conquest of the Inca Empire",
+   "start": 1532,
+   "end": 1572,
+   "ongoing": false,
+   "approx": [],
+   "lat": -13.5,
+   "lon": -72,
+   "belligerents": [
+    "Spanish Empire",
+    "Inca Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Spanish_conquest_of_the_Inca_Empire"
+    }
+   ]
+  },
+  {
+   "id": "eighty_years_war",
+   "name": "Eighty Years' War",
+   "start": 1568,
+   "end": 1648,
+   "ongoing": false,
+   "approx": [],
+   "lat": 51.8,
+   "lon": 4.9,
+   "belligerents": [
+    "Dutch Republic",
+    "Spanish Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eighty_Years'_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Eighty_Years'_War"
+    }
+   ]
+  },
+  {
+   "id": "imjin_war",
+   "name": "Japanese invasions of Korea",
+   "start": 1592,
+   "end": 1598,
+   "ongoing": false,
+   "approx": [],
+   "lat": 37.5,
+   "lon": 127,
+   "belligerents": [
+    "Joseon and Ming dynasty",
+    "Japan (Toyotomi regime)"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Japanese_invasions_of_Korea_(1592%E2%80%931598)"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Japanese_invasions_of_Korea_(1592%E2%80%931598)"
+    }
+   ]
+  },
+  {
+   "id": "thirty_years_war",
+   "name": "Thirty Years' War",
+   "start": 1618,
+   "end": 1648,
+   "ongoing": false,
+   "approx": [],
+   "lat": 50.5,
+   "lon": 11,
+   "belligerents": [
+    "Holy Roman Empire and Spain",
+    "Sweden and France and Protestant states"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Thirty_Years'_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Thirty_Years'_War"
+    }
+   ]
+  },
+  {
+   "id": "ming_qing_transition",
+   "name": "Transition from Ming to Qing",
+   "start": 1618,
+   "end": 1683,
+   "ongoing": false,
+   "approx": [],
+   "lat": 39.9,
+   "lon": 116.4,
+   "belligerents": [
+    "Qing dynasty",
+    "Ming dynasty and Southern Ming"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Transition_from_Ming_to_Qing"
+    }
+   ]
+  },
+  {
+   "id": "english_civil_war",
+   "name": "English Civil War",
+   "start": 1642,
+   "end": 1651,
+   "ongoing": false,
+   "approx": [],
+   "lat": 52.5,
+   "lon": -1.5,
+   "belligerents": [
+    "Parliamentarians",
+    "Royalists"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/English_Civil_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/English_Civil_War"
+    }
+   ]
+  },
+  {
+   "id": "great_turkish_war",
+   "name": "Great Turkish War",
+   "start": 1683,
+   "end": 1699,
+   "ongoing": false,
+   "approx": [],
+   "lat": 47.5,
+   "lon": 19,
+   "belligerents": [
+    "Holy League (Habsburg monarchy and Poland–Lithuania and Venice and Russia)",
+    "Ottoman Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Great_Turkish_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Great_Turkish_War"
+    }
+   ]
+  },
+  {
+   "id": "great_northern_war",
+   "name": "Great Northern War",
+   "start": 1700,
+   "end": 1721,
+   "ongoing": false,
+   "approx": [],
+   "lat": 59,
+   "lon": 25,
+   "belligerents": [
+    "Russia and Denmark–Norway and Saxony",
+    "Swedish Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Great_Northern_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Great_Northern_War"
+    }
+   ]
+  },
+  {
+   "id": "spanish_succession",
+   "name": "War of the Spanish Succession",
+   "start": 1701,
+   "end": 1714,
+   "ongoing": false,
+   "approx": [],
+   "lat": 50,
+   "lon": 4,
+   "belligerents": [
+    "Grand Alliance (Britain and Dutch Republic and Austria)",
+    "France and Spain (Bourbon)"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/War_of_the_Spanish_Succession"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/War_of_the_Spanish_Succession"
+    }
+   ]
+  },
+  {
+   "id": "seven_years_war",
+   "name": "Seven Years' War",
+   "start": 1756,
+   "end": 1763,
+   "ongoing": false,
+   "approx": [],
+   "lat": 51,
+   "lon": 12,
+   "belligerents": [
+    "Great Britain and Prussia",
+    "France and Austria and Russia"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Seven_Years'_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Seven_Years'_War"
+    }
+   ]
+  },
+  {
+   "id": "american_revolutionary_war",
+   "name": "American Revolutionary War",
+   "start": 1775,
+   "end": 1783,
+   "ongoing": false,
+   "approx": [],
+   "lat": 40,
+   "lon": -76,
+   "belligerents": [
+    "United States and France and Spain",
+    "Great Britain"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/American_Revolutionary_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/American_Revolutionary_War"
+    }
+   ]
+  },
+  {
+   "id": "french_revolutionary_wars",
+   "name": "French Revolutionary Wars",
+   "start": 1792,
+   "end": 1802,
+   "ongoing": false,
+   "approx": [],
+   "lat": 49,
+   "lon": 6,
+   "belligerents": [
+    "France",
+    "European coalitions"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/French_Revolutionary_Wars"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/French_Revolutionary_Wars"
+    }
+   ]
+  },
+  {
+   "id": "napoleonic_wars",
+   "name": "Napoleonic Wars",
+   "start": 1803,
+   "end": 1815,
+   "ongoing": false,
+   "approx": [],
+   "lat": 50,
+   "lon": 12,
+   "belligerents": [
+    "French Empire and allies",
+    "European coalitions"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Napoleonic_Wars"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Napoleonic_Wars"
+    }
+   ]
+  },
+  {
+   "id": "spanish_american_independence",
+   "name": "Spanish American wars of independence",
+   "start": 1808,
+   "end": 1833,
+   "ongoing": false,
+   "approx": [],
+   "lat": -12,
+   "lon": -75,
+   "belligerents": [
+    "Independence movements",
+    "Spanish Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Spanish_American_wars_of_independence"
+    }
+   ]
+  },
+  {
+   "id": "first_opium_war",
+   "name": "First Opium War",
+   "start": 1839,
+   "end": 1842,
+   "ongoing": false,
+   "approx": [],
+   "lat": 23.1,
+   "lon": 113.3,
+   "belligerents": [
+    "United Kingdom",
+    "Qing dynasty"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/First_Opium_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/First_Opium_War"
+    }
+   ]
+  },
+  {
+   "id": "mexican_american_war",
+   "name": "Mexican–American War",
+   "start": 1846,
+   "end": 1848,
+   "ongoing": false,
+   "approx": [],
+   "lat": 25,
+   "lon": -100,
+   "belligerents": [
+    "United States",
+    "Mexico"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mexican%E2%80%93American_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Mexican%E2%80%93American_War"
+    }
+   ]
+  },
+  {
+   "id": "taiping_rebellion",
+   "name": "Taiping Rebellion",
+   "start": 1850,
+   "end": 1864,
+   "ongoing": false,
+   "approx": [],
+   "lat": 32.06,
+   "lon": 118.8,
+   "belligerents": [
+    "Qing dynasty",
+    "Taiping Heavenly Kingdom"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Taiping_Rebellion"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Taiping_Rebellion"
+    }
+   ]
+  },
+  {
+   "id": "crimean_war",
+   "name": "Crimean War",
+   "start": 1853,
+   "end": 1856,
+   "ongoing": false,
+   "approx": [],
+   "lat": 44.6,
+   "lon": 33.5,
+   "belligerents": [
+    "Ottoman Empire and France and Britain and Sardinia",
+    "Russian Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crimean_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Crimean_War"
+    }
+   ]
+  },
+  {
+   "id": "american_civil_war",
+   "name": "American Civil War",
+   "start": 1861,
+   "end": 1865,
+   "ongoing": false,
+   "approx": [],
+   "lat": 37.5,
+   "lon": -77.4,
+   "belligerents": [
+    "United States (Union)",
+    "Confederate States"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/American_Civil_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/American_Civil_War"
+    }
+   ]
+  },
+  {
+   "id": "paraguayan_war",
+   "name": "Paraguayan War",
+   "start": 1864,
+   "end": 1870,
+   "ongoing": false,
+   "approx": [],
+   "lat": -25.3,
+   "lon": -57.6,
+   "belligerents": [
+    "Brazil and Argentina and Uruguay",
+    "Paraguay"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Paraguayan_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Paraguayan_War"
+    }
+   ]
+  },
+  {
+   "id": "franco_prussian_war",
+   "name": "Franco-Prussian War",
+   "start": 1870,
+   "end": 1871,
+   "ongoing": false,
+   "approx": [],
+   "lat": 49,
+   "lon": 6,
+   "belligerents": [
+    "North German Confederation and south German states",
+    "French Empire then French Republic"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Franco-Prussian_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Franco-Prussian_War"
+    }
+   ]
+  },
+  {
+   "id": "russo_japanese_war",
+   "name": "Russo-Japanese War",
+   "start": 1904,
+   "end": 1905,
+   "ongoing": false,
+   "approx": [],
+   "lat": 38.8,
+   "lon": 121.3,
+   "belligerents": [
+    "Japan",
+    "Russian Empire"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russo-Japanese_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Russo-Japanese_War"
+    }
+   ]
+  },
+  {
+   "id": "second_boer_war",
+   "name": "Second Boer War",
+   "start": 1899,
+   "end": 1902,
+   "ongoing": false,
+   "approx": [],
+   "lat": -28.5,
+   "lon": 27,
+   "belligerents": [
+    "British Empire",
+    "South African Republic and Orange Free State"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_Boer_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Second_Boer_War"
+    }
+   ]
+  },
+  {
+   "id": "world_war_i",
+   "name": "World War I",
+   "start": 1914,
+   "end": 1918,
+   "ongoing": false,
+   "approx": [],
+   "lat": 50,
+   "lon": 2.8,
+   "belligerents": [
+    "Allied Powers",
+    "Central Powers"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/World_War_I"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/World_War_I"
+    }
+   ]
+  },
+  {
+   "id": "russian_civil_war",
+   "name": "Russian Civil War",
+   "start": 1917,
+   "end": 1922,
+   "ongoing": false,
+   "approx": [],
+   "lat": 55.75,
+   "lon": 37.6,
+   "belligerents": [
+    "Bolsheviks (Reds)",
+    "Whites and others"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russian_Civil_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Russian_Civil_War"
+    }
+   ]
+  },
+  {
+   "id": "chinese_civil_war",
+   "name": "Chinese Civil War",
+   "start": 1927,
+   "end": 1949,
+   "ongoing": false,
+   "approx": [],
+   "lat": 34,
+   "lon": 113,
+   "belligerents": [
+    "Chinese Communist Party",
+    "Kuomintang (Republic of China)"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chinese_Civil_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Chinese_Civil_War"
+    }
+   ]
+  },
+  {
+   "id": "spanish_civil_war",
+   "name": "Spanish Civil War",
+   "start": 1936,
+   "end": 1939,
+   "ongoing": false,
+   "approx": [],
+   "lat": 40.4,
+   "lon": -3.7,
+   "belligerents": [
+    "Republicans",
+    "Nationalists"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spanish_Civil_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Spanish_Civil_War"
+    }
+   ]
+  },
+  {
+   "id": "second_sino_japanese_war",
+   "name": "Second Sino-Japanese War",
+   "start": 1937,
+   "end": 1945,
+   "ongoing": false,
+   "approx": [],
+   "lat": 32.06,
+   "lon": 118.8,
+   "belligerents": [
+    "China",
+    "Japan"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Second_Sino-Japanese_War"
+    }
+   ]
+  },
+  {
+   "id": "world_war_ii",
+   "name": "World War II",
+   "start": 1939,
+   "end": 1945,
+   "ongoing": false,
+   "approx": [],
+   "lat": 52,
+   "lon": 20,
+   "belligerents": [
+    "Allies",
+    "Axis powers"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/World_War_II"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/World_War_II"
+    }
+   ]
+  },
+  {
+   "id": "first_indochina_war",
+   "name": "First Indochina War",
+   "start": 1946,
+   "end": 1954,
+   "ongoing": false,
+   "approx": [],
+   "lat": 21,
+   "lon": 105.8,
+   "belligerents": [
+    "Viet Minh",
+    "France"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/First_Indochina_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/First_Indochina_War"
+    }
+   ]
+  },
+  {
+   "id": "korean_war",
+   "name": "Korean War",
+   "start": 1950,
+   "end": 1953,
+   "ongoing": false,
+   "approx": [],
+   "lat": 38.3,
+   "lon": 127,
+   "belligerents": [
+    "South Korea and United Nations Command",
+    "North Korea and China"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Korean_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Korean_War"
+    }
+   ]
+  },
+  {
+   "id": "algerian_war",
+   "name": "Algerian War",
+   "start": 1954,
+   "end": 1962,
+   "ongoing": false,
+   "approx": [],
+   "lat": 36.7,
+   "lon": 3.1,
+   "belligerents": [
+    "National Liberation Front (FLN)",
+    "France"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Algerian_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Algerian_War"
+    }
+   ]
+  },
+  {
+   "id": "vietnam_war",
+   "name": "Vietnam War",
+   "start": 1955,
+   "end": 1975,
+   "ongoing": false,
+   "approx": [],
+   "lat": 16,
+   "lon": 107,
+   "belligerents": [
+    "North Vietnam and Viet Cong",
+    "South Vietnam and United States"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Vietnam_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Vietnam_War"
+    }
+   ]
+  },
+  {
+   "id": "nigerian_civil_war",
+   "name": "Nigerian Civil War",
+   "start": 1967,
+   "end": 1970,
+   "ongoing": false,
+   "approx": [],
+   "lat": 5.5,
+   "lon": 7.5,
+   "belligerents": [
+    "Nigeria",
+    "Biafra"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nigerian_Civil_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Nigerian_Civil_War"
+    }
+   ]
+  },
+  {
+   "id": "soviet_afghan_war",
+   "name": "Soviet–Afghan War",
+   "start": 1979,
+   "end": 1989,
+   "ongoing": false,
+   "approx": [],
+   "lat": 34.5,
+   "lon": 69.2,
+   "belligerents": [
+    "Soviet Union and Democratic Republic of Afghanistan",
+    "Afghan mujahideen"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Soviet%E2%80%93Afghan_War"
+    }
+   ]
+  },
+  {
+   "id": "iran_iraq_war",
+   "name": "Iran–Iraq War",
+   "start": 1980,
+   "end": 1988,
+   "ongoing": false,
+   "approx": [],
+   "lat": 31,
+   "lon": 47.5,
+   "belligerents": [
+    "Iran",
+    "Iraq"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Iran%E2%80%93Iraq_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Iran%E2%80%93Iraq_War"
+    }
+   ]
+  },
+  {
+   "id": "bosnian_war",
+   "name": "Bosnian War",
+   "start": 1992,
+   "end": 1995,
+   "ongoing": false,
+   "approx": [],
+   "lat": 43.85,
+   "lon": 18.4,
+   "belligerents": [
+    "Bosnia and Herzegovina",
+    "Republika Srpska",
+    "Herzeg-Bosnia"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bosnian_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Bosnian_War"
+    }
+   ]
+  },
+  {
+   "id": "second_congo_war",
+   "name": "Second Congo War",
+   "start": 1998,
+   "end": 2003,
+   "ongoing": false,
+   "approx": [],
+   "lat": -2.5,
+   "lon": 28,
+   "belligerents": [
+    "DR Congo and allies",
+    "Rwanda and Uganda and rebel groups"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_Congo_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Second_Congo_War"
+    }
+   ]
+  },
+  {
+   "id": "war_in_afghanistan_2001",
+   "name": "War in Afghanistan",
+   "start": 2001,
+   "end": 2021,
+   "ongoing": false,
+   "approx": [],
+   "lat": 34.5,
+   "lon": 69.2,
+   "belligerents": [
+    "United States and NATO and Afghan government",
+    "Taliban"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/War_in_Afghanistan_(2001%E2%80%932021)"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/War_in_Afghanistan_(2001%E2%80%932021)"
+    }
+   ]
+  },
+  {
+   "id": "iraq_war",
+   "name": "Iraq War",
+   "start": 2003,
+   "end": 2011,
+   "ongoing": false,
+   "approx": [],
+   "lat": 33.3,
+   "lon": 44.4,
+   "belligerents": [
+    "United States and coalition and Iraqi government",
+    "Ba'athist Iraq then insurgents"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Iraq_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Iraq_War"
+    }
+   ]
+  },
+  {
+   "id": "syrian_civil_war",
+   "name": "Syrian civil war",
+   "start": 2011,
+   "end": 2024,
+   "ongoing": false,
+   "approx": [],
+   "lat": 35,
+   "lon": 38.5,
+   "belligerents": [
+    "Syrian government and allies",
+    "opposition groups",
+    "Kurdish-led forces",
+    "Islamic State"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syrian_civil_war"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Syrian_civil_war"
+    }
+   ]
+  },
+  {
+   "id": "russo_ukrainian_war",
+   "name": "Russo-Ukrainian War",
+   "start": 2014,
+   "end": null,
+   "ongoing": true,
+   "approx": [],
+   "lat": 48.5,
+   "lon": 37.5,
+   "belligerents": [
+    "Ukraine",
+    "Russia"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Russo-Ukrainian_war"
+    }
+   ]
+  }
+ ]
+}
