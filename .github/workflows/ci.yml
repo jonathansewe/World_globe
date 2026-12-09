@@ -42,10 +42,10 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
 
-  # M3b: are the wars' Wikipedia/Wikidata links alive, and do the years agree with
-  # Wikidata? Needs the internet, so the result is shown in the run summary but never
-  # fails a pull request (a flaky site shouldn't block a merge or send failure emails).
-  # The weekly check on main (check-wars.yml) is the one that fails on a dead link.
+  # Checks that need the internet: are the wars' links alive and do their years agree
+  # with Wikidata (M3b); are the listed TV channels still allowed by iptv-org (M6)?
+  # Results show in the run, but never fail a pull request (a flaky site shouldn't block
+  # a merge or send failure emails). The weekly runs on main are the strict ones.
   wars-links:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -58,3 +58,6 @@ jobs:
       - name: Check wars sources (report only)
         continue-on-error: true
         run: node scripts/check-wars.mjs
+      - name: Re-check TV channels against iptv-org (report only)
+        continue-on-error: true
+        run: node scripts/check-tv.mjs data

@@ -176,6 +176,44 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   console.log(`Wars: ${wars.length} wars, ${(gz / 1024).toFixed(1)} KB gzipped (limit 100).`);
 }
 
+// M6: TV channels. Links only; the site never plays video.
+{
+  const tv = JSON.parse(await readFile('public/data/tv.json', 'utf8'));
+  const allow = JSON.parse(await readFile('data-src/tv-allowlist.json', 'utf8')).entries;
+  const bytes = (await readFile('public/data/tv.json')).length;
+  check(bytes <= 300 * 1024, `tv.json is ${(bytes / 1024).toFixed(0)} KB (limit 300)`);
+  check(/iptv-org/.test(tv.source) && /Unlicense/.test(tv.license), 'tv.json must name iptv-org and its license');
+  const allowUrls = new Set(allow.map((a) => a.url));
+  let entries = 0;
+  for (const [key, list] of Object.entries(tv.countries)) {
+    check(countries[key], `tv.json: unknown country key ${key}`);
+    check(list.filter((e) => !e.pub).length <= 10, `tv.json ${key}: more than 10 non-allowlisted channels`);
+    for (const e of list) {
+      entries++;
+      check(e.id && e.n, `tv.json ${key}: entry without id or name`);
+      check(/^https:\/\/[^\s"'<>]+$/.test(e.u ?? ''), `tv.json ${key} ${e.id}: link must be https (${e.u})`);
+      if (e.pub) check(allowUrls.has(e.u), `tv.json ${key} ${e.id}: marked public broadcaster but not in the allowlist`);
+    }
+  }
+  for (const a of allow) {
+    check(/^https:\/\//.test(a.url), `tv-allowlist ${a.channel}: url must be https`);
+    check(a.verifiedByHand === null || /^\d{4}-\d{2}-\d{2}$/.test(a.verifiedByHand), `tv-allowlist ${a.channel}: verifiedByHand must be null or YYYY-MM-DD`);
+  }
+  const verified = new Set(allow.filter((a) => a.verifiedByHand).map((a) => a.country));
+  console.log(`TV: ${entries} channels in ${Object.keys(tv.countries).length} countries, ${(bytes / 1024).toFixed(0)} KB; public broadcasters in ${new Set(allow.map((a) => a.country)).size} countries, verified by hand in ${verified.size} (PLAN M6 asks for 50).`);
+}
+
+// M6: no video player anywhere in the site or the scripts (links out only).
+{
+  const files = [...uiFiles, ...codeFiles];
+  const playerHits = [];
+  for (const f of new Set(files)) {
+    const t = await readFile(f, 'utf8');
+    if (/<\s*(video|iframe)\b|createElement\(\s*['"](video|iframe)['"]|\bhls(\.min)?\.js\b|\bHls\s*\(|\.m3u8\b/i.test(t)) playerHits.push(f);
+  }
+  check(playerHits.length === 0, `A video/iframe/HLS player appears in: ${playerHits.join(', ')}`);
+}
+
 // Cloudflare _headers: "*" matches "/" too, and overlapping rules join Cache-Control values
 // with a comma. Every deployed data file must match exactly one Cache-Control rule.
 {
@@ -187,7 +225,7 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   }
   const toRe = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
   const cacheRules = rules.filter((r) => r.cache).map((r) => ({ ...r, re: toRe(r.path) }));
-  const samples = ['/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json', '/data/wars.json',
+  const samples = ['/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json', '/data/wars.json', '/data/tv.json',
     `/${hist.folder.replace(/^\/?/, '')}/world_600.json`, '/data/news/index.json', '/data/news/DEU.json', '/vendor/globe.gl-2.46.2.min.js'];
   for (const s of samples) {
     const hits = cacheRules.filter((r) => r.re.test(s)).map((r) => r.path);

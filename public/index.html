@@ -29,6 +29,12 @@
       <p id="panel-news-state" class="small" role="status"></p>
       <p class="muted small">News data: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">The GDELT Project</a>. Headlines from outlets based in this country, collected every 6 hours. Titles are shown as published; they are not checked or endorsed by this site.</p>
     </section>
+    <section id="panel-tv" hidden aria-labelledby="panel-tv-title">
+      <h3 id="panel-tv-title">TV channels</h3>
+      <ul id="panel-tv-list"></ul>
+      <p id="panel-tv-state" class="small" role="status"></p>
+      <p class="muted small">Links go to each channel's own website; this site never plays video. Public broadcasters first. List: <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener noreferrer">iptv-org</a> (public domain).</p>
+    </section>
     <dl id="panel-codes"></dl>
     <p id="panel-credit" class="muted small"></p>
   </aside>
@@ -42,6 +48,13 @@
   <div id="status" role="status">Loading the globe…</div>
 
   <div id="controls">
+    <form id="search" role="search">
+      <label for="search-input" class="visually-hidden">Find a country</label>
+      <input id="search-input" type="search" list="country-names" placeholder="Find a country…" autocomplete="off" enterkeyhint="search">
+      <datalist id="country-names"></datalist>
+      <button type="submit">Go</button>
+      <span id="search-msg" class="small warn" role="status"></span>
+    </form>
     <div id="timebar">
       <label for="year" class="small muted">Year</label>
       <input id="year" type="range" min="600" max="2026" step="1" value="2026"
@@ -76,12 +89,13 @@
         <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>
         (<a id="about-history-source" href="data/history-index.json">pinned version and changes</a>).
         Maps are snapshots, and the upstream project calls them a work in progress.</li>
-      <li>Population and birth rate: World Bank, World Development Indicators (CC BY 4.0),
+      <li>Population and birth rate. Source: World Bank, World Development Indicators (CC BY 4.0),
         <a href="https://data.worldbank.org/">data.worldbank.org</a>.</li>
       <li>Heads of state and government: <a href="https://www.wikidata.org/">Wikidata</a> (CC0), refreshed daily; changes are reviewed before they go live.</li>
       <li>Major wars: a list curated for this site (<a href="https://github.com/jonathansewe/World_globe/blob/main/data-src/wars.csv">wars.csv</a>, with its selection rule), facts only and no casualty figures. Each war links to
         <a href="https://en.wikipedia.org/">English Wikipedia</a> (CC BY-SA 4.0) and <a href="https://www.wikidata.org/">Wikidata</a> (CC0), whose years are cross-checked weekly.</li>
-      <li>News headlines: <a href="https://www.gdeltproject.org/">The GDELT Project</a>, DOC 2.0 API, collected every 6 hours from outlets based in each country.</li>
+      <li>News data: <a href="https://www.gdeltproject.org/">The GDELT Project</a>. Headlines from the DOC 2.0 API, collected every 6 hours from outlets based in each country.</li>
+      <li>TV channels: the <a href="https://github.com/iptv-org/database">iptv-org database</a> (public domain, Unlicense), refreshed weekly; public broadcasters chosen by hand. Links only: this site never plays or embeds video.</li>
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
     </ul>

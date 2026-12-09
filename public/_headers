@@ -25,6 +25,8 @@
   Cache-Control: public, max-age=3600
 /data/wars.json
   Cache-Control: public, max-age=3600
+/data/tv.json
+  Cache-Control: public, max-age=3600
 
 # Headlines change every 6 hours.
 /data/news/*

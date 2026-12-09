@@ -44,6 +44,27 @@ function warYears(w) {
   return w.start === w.end && !w.approx.length ? a : `${a}–${y(w.end, w.approx.includes('end'))}`;
 }
 
+// Lower case without accents, for search: "Côte d'Ivoire" matches "cote d'ivoire".
+const fold = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+// Is a point (lon, lat) inside a GeoJSON Polygon or MultiPolygon? Even-odd ray casting
+// on plain lon/lat, which is fine for a label point well inside a country.
+function inRing(ring, x, y) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function pointInFeature(f, lon, lat) {
+  const g = f.geometry;
+  if (!g) return false;
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  return polys.some((rings) => rings.reduce((acc, ring) => (inRing(ring, lon, lat) ? !acc : acc), false));
+}
+
 function applySiteName() {
   document.title = `${SITE_NAME} · Interactive world globe`;
   $('about-title').textContent = `About ${SITE_NAME}`;
@@ -226,6 +247,7 @@ async function start() {
   let hovered = null;
   let selected = null;
   let openWar = null; // the war whose panel is open (M3b)
+  let focusedKey = null; // present-day country in the address bar (M6 deep links)
 
   const statsFor = (f) => wb?.countries?.[countries[f.properties.key]?.iso3] ?? null;
   const baseColor = (f) => {
@@ -272,6 +294,7 @@ async function start() {
     }
     if (leaders) renderLeaders(leaders.countries[key]);
     renderNews(key, info.name);
+    renderTv(key, info.name);
     $('panel-leaders').hidden = !leaders;
     fillRows($('panel-codes'), [
       ['ISO 3166 code', info.iso3 || 'None (not an ISO country)'],
@@ -293,6 +316,7 @@ async function start() {
     $('panel-stats').replaceChildren();
     $('panel-leaders').hidden = true; // present-day data only
     $('panel-news').hidden = true;
+    $('panel-tv').hidden = true;
     newsTicket++; // drop any headline request still in flight
     fillRows($('panel-codes'), [
       ['Controlled by', p.SUBJECTO || 'Unknown'],
@@ -309,9 +333,11 @@ async function start() {
   function handleClick(f) {
     selected = f;
     openWar = null;
+    focusedKey = mode === 'present' ? f.properties.key : null; // focusCountry() sets it after
     refresh();
     if (mode === 'present') showPresentPanel(f);
     else showHistoryPanel(f);
+    writeHash();
   }
 
   const el = $('globe');
@@ -343,15 +369,29 @@ async function start() {
   globe.controls().autoRotateSpeed = 0.3;
   el.addEventListener('pointerdown', () => { globe.controls().autoRotate = false; }, { once: true });
 
-  const resize = () => globe.width(window.innerWidth).height(window.innerHeight);
+  // On a phone the controls and the panel (a bottom sheet) cover the lower screen, so the
+  // globe gets only the space above them and stays centred in what can be seen.
+  const resize = () => {
+    let h = window.innerHeight;
+    if (window.innerWidth <= 600) {
+      const cover = [$('panel'), $('controls')].filter((x) => !x.hidden).map((x) => x.getBoundingClientRect().top);
+      if (cover.length) h = Math.max(220, Math.round(Math.min(...cover)) - 8);
+    }
+    if (globe.width() !== window.innerWidth || globe.height() !== h) globe.width(window.innerWidth).height(h);
+  };
   window.addEventListener('resize', resize);
+  const ro = new ResizeObserver(resize);
+  ro.observe($('panel'));
+  ro.observe($('controls'));
   resize();
 
   const closePanel = () => {
     $('panel').hidden = true;
     selected = null;
     openWar = null;
+    focusedKey = null;
     refresh();
+    writeHash();
   };
   $('panel-close').addEventListener('click', closePanel);
 
@@ -429,6 +469,7 @@ async function start() {
       ? 'Borders: Natural Earth (2022)'
       : `Showing borders of ${target}${target !== y ? ` (nearest earlier map to ${y})` : ''}`;
     showWarsAt(y);
+    writeHash();
     if (target === mode) return;
 
     const ticket = ++pending;
@@ -519,6 +560,7 @@ async function start() {
     ]);
     $('panel-leaders').hidden = true;
     $('panel-news').hidden = true;
+    $('panel-tv').hidden = true;
     newsTicket++;
     fillRows($('panel-codes'), w.sources.map((src) => [src.label, { text: src.label === 'Wikidata' ? 'Wikidata item' : `${src.label} article`, href: src.url }]));
     $('panel-credit').textContent = 'War list curated for this site from public facts; no casualty figures. The marker is one representative point, not the area of the war. Links: English Wikipedia (CC BY-SA 4.0) and Wikidata (CC0).';
@@ -542,6 +584,118 @@ async function start() {
     $('warsbar').hidden = true;
   }
 
+  // ---- M6: TV channels, links only ------------------------------------------------
+  let tvData; // Promise of data/tv.json, loaded the first time a panel opens
+  let tvTicket = 0;
+  async function renderTv(key, name) {
+    const ticket = ++tvTicket;
+    const list = $('panel-tv-list');
+    const note = $('panel-tv-state');
+    list.replaceChildren();
+    $('panel-tv').hidden = false;
+    note.textContent = 'Loading channels…';
+    tvData ??= getJSON('data/tv.json').catch(() => null);
+    const tv = await tvData;
+    if (ticket !== tvTicket) return;
+    const channels = tv?.countries?.[key] ?? [];
+    if (!tv) { note.textContent = 'The channel list is unavailable right now.'; return; }
+    if (!channels.length) { note.textContent = `No channel with an https website is listed for ${name}.`; return; }
+    note.textContent = '';
+    for (const c of channels) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = c.u;
+      a.textContent = c.n;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      li.append(a);
+      const tag = c.pub ? 'Public broadcaster' : c.c;
+      if (tag) {
+        const t = document.createElement('span');
+        t.className = c.pub ? 'tag pub' : 'tag';
+        t.textContent = tag;
+        li.append(' ', t);
+      }
+      list.append(li);
+    }
+  }
+
+  // ---- M6: country search and deep links (#country=DEU&year=1914) -------------------
+  const searchTerms = Object.entries(countries).map(([key, c]) => ({
+    key, name: fold(c.name), codes: [c.iso3, c.iso2, key].filter(Boolean).map(fold), alt: fold(c.nameFr),
+  }));
+  function findCountry(q) {
+    const t = fold(q);
+    if (!t) return null;
+    return (searchTerms.find((s) => s.name === t || s.codes.includes(t) || s.alt === t)
+      ?? searchTerms.find((s) => s.name.startsWith(t))
+      ?? searchTerms.find((s) => s.name.includes(t) || s.alt.includes(t)))?.key ?? null;
+  }
+  const names = $('country-names');
+  for (const c of Object.values(countries).map((x) => x.name).sort((a, b) => a.localeCompare(b, 'en'))) {
+    const o = document.createElement('option');
+    o.value = c;
+    names.append(o);
+  }
+
+  // Opens a present-day country, or on a historical map the polity at its label point.
+  function focusCountry(key, fly = true) {
+    const c = countries[key];
+    if (!c) return false;
+    const [lat, lng] = c.label ?? [0, 0];
+    if (mode === 'present') {
+      const f = presentFeatures.find((x) => x.properties.key === key);
+      if (f) handleClick(f);
+    } else {
+      const f = globe.polygonsData().find((x) => pointInFeature(x, lng, lat));
+      if (f) handleClick(f);
+      else { closePanel(); status(`The ${mode} map has no border data where ${c.name} is today.`); }
+    }
+    focusedKey = key;
+    writeHash();
+    if (fly) {
+      globe.controls().autoRotate = false;
+      globe.pointOfView({ lat, lng, altitude: 2 }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800);
+    }
+    return true;
+  }
+
+  $('search').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('search-input');
+    const key = findCountry(input.value);
+    $('search-msg').textContent = key ? '' : `No country matches "${input.value}".`;
+    if (key) { focusCountry(key); input.value = ''; }
+  });
+
+  // The address bar mirrors the open country and the year, so a view can be shared.
+  let applyingHash = false;
+  function writeHash() {
+    if (applyingHash) return;
+    const p = new URLSearchParams();
+    if (focusedKey && !$('panel').hidden) p.set('country', focusedKey);
+    const y = Number(slider.value);
+    if (y < PRESENT) p.set('year', String(y));
+    const h = p.toString();
+    // window.history: inside start(), "history" is the borders index.
+    if (h !== location.hash.slice(1)) window.history.replaceState(null, '', h ? `#${h}` : `${location.pathname}${location.search}`);
+  }
+  async function applyHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (!p.has('country') && !p.has('year')) return;
+    applyingHash = true;
+    try {
+      const y = Number(p.get('year'));
+      await setYear(Number.isFinite(y) && y > 0 ? y : PRESENT);
+      const key = p.get('country') ? findCountry(p.get('country')) : null;
+      if (key) focusCountry(key);
+    } finally {
+      applyingHash = false;
+    }
+    writeHash();
+  }
+  window.addEventListener('hashchange', applyHash);
+
   // ---- About dialog ------------------------------------------------------------------
   if (history) $('about-history-source').href = `${history.folder}/SOURCE.md`;
   $('about-link').addEventListener('click', (e) => {
@@ -559,10 +713,13 @@ async function start() {
       return Boolean(f);
     },
     setYear,
+    focusCountry,
+    findCountry,
     current: () => ({ mode, features: globe.polygonsData() }),
   };
 
   status('');
+  await applyHash();
 }
 
 start().catch((err) => {

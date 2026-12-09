@@ -6,7 +6,7 @@
 // Without a path, the file is downloaded from the pinned Natural Earth commit below.
 // Outputs (both committed, both deployed):
 //   public/data/countries-50m.json  simplified GeoJSON, only the fields the site needs
-//   public/data/country-index.json  key -> { name, nameFr, iso3, fips, qid, ... }
+//   public/data/country-index.json  key -> { name, nameFr, iso3, iso2, fips, qid, label, ... }
 
 import { readFile, writeFile, mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -24,7 +24,7 @@ const OUT_INDEX = join(ROOT, 'public/data/country-index.json');
 // Natural Earth uses -99 for "no value". These overrides fix the known gaps.
 // Each value here is a manual decision; `source` says how sure we are.
 const OVERRIDES = {
-  KOS: { iso3: 'XKX', source: 'World Bank / EU user-assigned code; ISO has none' },
+  KOS: { iso3: 'XKX', iso2: 'XK', source: 'World Bank / EU user-assigned code; ISO has none' },
   NOR: { fips: 'NO', source: 'FIPS 10-4' },
   ISR: { fips: 'IS', source: 'FIPS 10-4' },
   PSX: { fips: 'WE', fipsAlt: ['GZ'], source: 'FIPS 10-4 West Bank (WE) and Gaza Strip (GZ); confirm against GDELT in M5' },
@@ -70,9 +70,12 @@ for (const f of src.features) {
     sovereign: p.SOVEREIGNT,
     iso3,
     adm0: adm,
+    iso2: 'iso2' in o ? o.iso2 : clean(p.ISO_A2_EH),
     fips: 'fips' in o ? o.fips : clean(p.FIPS_10),
     ...(o.fipsAlt ? { fipsAlt: o.fipsAlt } : {}),
     qid: clean(p.WIKIDATAID),
+    // Natural Earth's label point: inside the country, used for deep links and search.
+    label: [Math.round(p.LABEL_Y * 100) / 100, Math.round(p.LABEL_X * 100) / 100],
     ...(o.source || o.note ? { override: o.source || o.note } : {}),
   };
   // Keep only what the browser needs on each feature.
