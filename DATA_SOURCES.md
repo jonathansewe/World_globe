@@ -149,6 +149,8 @@ Not every fact here was checked the same way, so each one is tagged:
   3. Prefer public broadcasters, via an optional **hand-verified allowlist** (`data/tv-allowlist.json`) with each broadcaster's official live page.
   4. Never embed a raw `m3u8` from `streams.json` unless its host matches the channel's official website domain. Embedding is out of scope for v1. Many streams are geo-blocked, served over `http` (which the browser blocks on an `https` page as mixed content), or sent without CORS headers, so hls.js couldn't play them anyway.
 - **Decision:** A filtered **build-time** snapshot of a few hundred KB.
+- **Built in M6 ✅ (2026-12-09):** `scripts/fetch-tv.mjs` writes `public/data/tv.json`: 1675 channels in 216 countries, 142 KB. The weekly `refresh-tv` workflow rebuilds it and `tv-links` HEAD-checks every URL. The validator rejects NSFW, blocklisted, closed and `http://` entries, and the site embeds no video.
+- **Allowlist ⚠️:** `data-src/tv-allowlist.json` has 59 entries covering 57 countries. **None is hand-verified yet** (`verifiedByHand` is null), so the "verified by hand" claim can't be made until a person opens each link and records the date.
 
 ## 6. Globe library: globe.gl
 
