@@ -174,6 +174,8 @@ Added 2026-11-27 at the user's request. Built only after M3 is done, because it 
 
 ## M6: Official TV links and launch hardening
 
+**Status (2026-12-09): built, not done.** Three checks stay open: hand verification of the allowlist, the first link-check run, and the Lighthouse Performance score.
+
 **Scope**
 - `scripts/fetch-tv.mjs` filters iptv-org `channels.json`: not NSFW, not on the blocklist, not closed, with an `https` website. It merges in `data/tv-allowlist.json` (hand-verified public broadcasters' official live pages) and writes `data/tv.json`, which must stay ≤ 300 KB.
 - The panel lists channels per country, allowlisted public broadcasters first. Every entry **links out** to the official site, and no video is embedded.
@@ -181,14 +183,14 @@ Added 2026-11-27 at the user's request. Built only after M3 is done, because it 
 - Hardening: an About/attribution page, country search box, deep links (`#country=DEU&year=1914`), and a final pass on accessibility and performance.
 
 **Acceptance checks**
-- [ ] `tv.json` contains zero NSFW, blocklisted or closed channels, and zero `http://` links (the validator checks each).
-- [ ] No `<video>`/`<iframe>`/hls player exists in the codebase (grep check in CI).
-- [ ] ≥ 50 countries have at least one allowlisted public broadcaster, each verified by hand with the date recorded.
-- [ ] The link check runs green, or the issues it opens are triaged.
-- [ ] The About page lists every source with its license and the required attributions (World Bank, GDELT, GPL notice).
-- [ ] Lighthouse scores ≥ 90 for Accessibility and Best Practices, and ≥ 80 for Performance on mobile.
-- [ ] Deep link `#country=DEU&year=1914` opens on Germany in 1914.
-- [ ] README describes how to run the site, the architecture and the licenses as they are at launch.
+- [x] `tv.json` contains zero NSFW, blocklisted or closed channels, and zero `http://` links (the validator checks each). *(2026-12-09: `npm run validate` passes. 1675 channels in 216 countries, 142 KB.)*
+- [x] No `<video>`/`<iframe>`/hls player exists in the codebase (grep check in CI). *(2026-12-09: the validator blocks them, and a grep of `public/index.html` and `public/src` finds none.)*
+- [ ] ≥ 50 countries have at least one allowlisted public broadcaster, each verified by hand with the date recorded. *(**Not met.** 57 countries have an allowlisted broadcaster, but `verifiedByHand` is null for all of them. Only a person can open each link and record the date, so Jonathan needs to do that.)*
+- [ ] The link check runs green, or the issues it opens are triaged. *(Pending: `tv-links.yml` first runs on `main`.)*
+- [x] The About page lists every source with its license and the required attributions (World Bank, GDELT, GPL notice). *(2026-12-09: smoke test.)*
+- [ ] Lighthouse scores ≥ 90 for Accessibility and Best Practices, and ≥ 80 for Performance on mobile. *(Partly met. Mobile run in the container: Accessibility 96, Best Practices 96, SEO 100, **Performance 61**. That Performance number comes from software WebGL, so it fails the check as measured. Recheck on PageSpeed Insights once the site is live. The `#color-by` aria-label and the favicon were added after this run.)*
+- [x] Deep link `#country=DEU&year=1914` opens on Germany in 1914. *(2026-12-09: smoke test.)*
+- [x] README describes how to run the site, the architecture and the licenses as they are at launch. *(2026-12-09: README rewritten.)*
 
 ---
 

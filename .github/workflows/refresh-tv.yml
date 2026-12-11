@@ -1,0 +1,55 @@
+# Refreshes public/data/tv.json (TV channels per country, links only) from the iptv-org
+# database (PLAN.md M6). Runs only on main: weekly, or by hand (Actions → Run workflow).
+# It never runs on pushes. Commits only when the list changed.
+name: Refresh TV channels (iptv-org)
+
+on:
+  schedule:
+    - cron: '37 6 * * 2' # Tuesdays 06:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-tv-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dev dependencies (no browsers needed here)
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Unit test the filter
+        run: node --test tests/tv.test.mjs
+      - name: Build tv.json from iptv-org
+        run: node scripts/fetch-tv.mjs
+      - name: Re-check every channel against iptv-org (NSFW, blocklist, closed, https)
+        run: node scripts/check-tv.mjs data
+      - name: Validate all data
+        run: node scripts/validate-data.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- public/data/tv.json; then
+            echo "No change in the TV list; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/tv.json
+          git commit -m "Refresh TV channels from iptv-org"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

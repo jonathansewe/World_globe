@@ -8,36 +8,36 @@ An interactive 3D globe in the browser. Click a country to see:
 - **News:** recent articles from outlets based in that country (GDELT)
 - **TV:** links to official broadcaster websites and live pages
 
-It is a **static site**: HTML, CSS and JavaScript on **Cloudflare Pages** at **https://world.jonathansewe.com** (not live yet). There is no backend, no paid API and no API key anywhere.
-
-> **Status: planning.** No application code yet. This repo currently holds the research and the plan.
+It is a **static site**: HTML, CSS and JavaScript on **Cloudflare Pages** at **https://world.jonathansewe.com** . There is no backend, no paid API and no API key anywhere.
 
 ## Documents
 
 | File | What's in it |
 |---|---|
-| [DATA_SOURCES.md](DATA_SOURCES.md) | The 7 data sources, each with URL, license, update frequency, CORS, limits and verified gotchas |
+| [DATA_SOURCES.md](DATA_SOURCES.md) | The data sources, each with URL, license, update frequency, CORS, limits and verified gotchas |
 | [PLAN.md](PLAN.md) | Architecture decisions, hosting setup, milestones M1–M6 with acceptance checks, and the risk register |
 | [CLAUDE.md](CLAUDE.md) | Rules for AI assistants working in this repo |
 | [LICENSE](LICENSE) | GPL-3.0 |
 
-## How it works (planned)
+## How it works
 
 ```
-            build time (GitHub Actions, scheduled)                runtime (visitor's browser)
- ┌───────────────────────────────────────────────┐      ┌──────────────────────────────────────┐
- │ World Bank API ──► data/countries.json  weekly │      │ index.html + globe.gl                │
- │ Wikidata SPARQL ─► data/leaders.json    daily  │─────►│   reads data/*.json (same origin)    │
- │   (opens a PR for human review)                │ Pages│   lazy-loads data/history/*.json     │
- │ iptv-org ───────► data/tv.json          weekly │      │                                      │
- │ historical-basemaps + Natural Earth            │      │ GDELT DOC API ◄── live fetch,        │
- │   ──► simplified GeoJSON (pinned, one-off)     │      │   throttled, cached 15 min           │
- └───────────────────────────────────────────────┘      └──────────────────────────────────────┘
+        build time (GitHub Actions, scheduled)                 runtime (visitor's browser)
+ ┌────────────────────────────────────────────────┐      ┌──────────────────────────────────┐
+ │ World Bank API ──► countries.json     weekly   │      │ index.html + globe.gl            │
+ │ Wikidata SPARQL ─► leaders.json      daily     │      │   reads data/*.json (same origin)│
+ │   (opens a PR for human review)                │─────►│   lazy-loads history/*.json      │
+ │ GDELT DOC API ───► news/<country>.json 6-hourly│ Pages│   lazy-loads news/<country>.json │
+ │ iptv-org ────────► tv.json            weekly   │      │                                  │
+ │ curated wars list ► wars.json                  │      │ No request to any third-party API│
+ │ historical-basemaps + Natural Earth            │      │ at runtime                       │
+ │   ──► simplified GeoJSON (pinned, one-off)     │      │                                  │
+ └────────────────────────────────────────────────┘      └──────────────────────────────────┘
 ```
 
-**Why most data is fetched at build time.** A static site's browser can only read another server's response if that server allows CORS, and several of these APIs either don't publish their CORS policy or have rate limits. A scheduled GitHub Action fetches the data and commits plain JSON. That isn't a backend, because nothing runs when someone visits. In return the page loads faster, keeps working when an API is down, and each data change shows up as a reviewable diff. News is the only live feed, because it is the only data that must be fresh.
+**Why most data is fetched at build time.** A static site's browser can only read another server's response if that server allows CORS, and several of these APIs either don't publish their CORS policy or have rate limits. A scheduled GitHub Action fetches the data and commits plain JSON. That isn't a backend, because nothing runs when someone visits. In return the page loads faster, keeps working when an API is down, and each data change shows up as a reviewable diff. News is rebuilt every 6 hours, so it can be a few hours old. The browser never calls GDELT.
 
-## Running locally (once M1 lands)
+## Running locally
 
 No build step is needed. The deployable site is the `public/` folder, so serve that folder with any static server. Opening `index.html` directly from disk won't work, because browsers block `fetch()` on `file://` URLs:
 

@@ -267,6 +267,48 @@ try {
     await wp.close();
   }
 
+  // M6: deep links, search, TV links, About attributions.
+  {
+    const mp = await newPage({ viewport: { width: 1280, height: 800 } });
+    const m6Errors = [];
+    mp.on('pageerror', (e) => m6Errors.push(e.message));
+    await mp.goto(`${URL}#country=DEU&year=1914`);
+    await mp.waitForFunction(() => window.__worldGlobe && !document.querySelector('#panel').hidden, null, { timeout: 30000 });
+    const dl = await mp.evaluate(() => ({ name: document.querySelector('#panel-name').textContent, year: document.querySelector('#year').value, mode: window.__worldGlobe.current().mode }));
+    check('M6: deep link #country=DEU&year=1914 opens Germany in 1914', dl.year === '1914' && dl.mode === 1914 && /German/.test(dl.name), JSON.stringify(dl));
+
+    await mp.evaluate(() => window.__worldGlobe.setYear(new Date().getFullYear()));
+    await mp.evaluate(() => window.__worldGlobe.select('FRA'));
+    check('M6: the address bar follows the open country', (await mp.evaluate(() => location.hash)) === '#country=FRA', await mp.evaluate(() => location.hash));
+
+    await mp.fill('#search-input', "cote d'ivoire");
+    await mp.press('#search-input', 'Enter');
+    const civ = await mp.locator('#panel-name').textContent();
+    await mp.fill('#search-input', 'jpn');
+    await mp.press('#search-input', 'Enter');
+    const jpn = await mp.locator('#panel-name').textContent();
+    await mp.fill('#search-input', 'Atlantis');
+    await mp.press('#search-input', 'Enter');
+    const miss = await mp.locator('#search-msg').textContent();
+    const searchLabel = await mp.locator('label[for="search-input"]').textContent();
+    check('M6: search finds countries by name (accents ignored) or code, and says when nothing matches', civ === "Côte d'Ivoire" && jpn === 'Japan' && /No country matches/.test(miss) && Boolean(searchLabel), `${civ} | ${jpn} | ${miss}`);
+
+    await mp.evaluate(() => window.__worldGlobe.select('DEU'));
+    await mp.waitForFunction(() => document.querySelectorAll('#panel-tv-list li').length > 0, null, { timeout: 10000 });
+    const tv = await mp.evaluate(() => [...document.querySelectorAll('#panel-tv-list li')].map((li) => ({ t: li.querySelector('a').textContent, h: li.querySelector('a').href, rel: li.querySelector('a').rel, tag: li.querySelector('.tag')?.textContent ?? '' })));
+    check('M6: TV channels link out over https, public broadcasters first', tv[0].tag === 'Public broadcaster' && tv.every((c) => c.h.startsWith('https://') && c.rel.includes('noopener')), `${tv.length} links; first: ${tv[0].t} (${tv[0].tag})`);
+    check('M6: no video or iframe on the page', await mp.evaluate(() => document.querySelectorAll('video, iframe, audio').length) === 0);
+
+    await mp.locator('#about-link').click();
+    const about = await mp.locator('#about').textContent();
+    const need = ['Source: World Bank, World Development Indicators (CC BY 4.0)', 'News data: The GDELT Project', 'GNU General Public License v3.0', 'André Ourednik', 'Wikidata', 'Natural Earth', 'iptv-org', 'globe.gl'];
+    const missing = need.filter((t) => !about.includes(t));
+    check('M6: About lists every source and the required attributions', missing.length === 0, missing.length ? `missing: ${missing.join(', ')}` : need.join(' · '));
+    await mp.keyboard.press('Escape');
+    check('M6: no page errors', m6Errors.length === 0, m6Errors.join(' | '));
+    await mp.close();
+  }
+
   // M3: historical borders.
   const namesAt = (y) => page.evaluate(async (yr) => {
     await window.__worldGlobe.setYear(yr);
@@ -334,6 +376,8 @@ try {
   const sideways = await phone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check('Phone: panel is a bottom sheet', box && Math.round(box.y + box.height) === 844 && Math.round(box.width) === 390, JSON.stringify(box));
   check('Phone: no sideways scroll', !sideways);
+  const fit = await phone.evaluate(() => ({ globe: window.__worldGlobe.globe.height(), sheetTop: Math.round(document.querySelector('#panel').getBoundingClientRect().top) }));
+  check('Phone: the globe is framed above the open bottom sheet', fit.globe <= fit.sheetTop && fit.globe >= 200, JSON.stringify(fit));
   await phone.screenshot({ path: 'test-results/phone.png' });
 
   // WebGL disabled

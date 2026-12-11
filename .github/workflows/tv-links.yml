@@ -1,0 +1,44 @@
+# Weekly check that every TV link still answers (PLAN.md M6). Runs only on main: weekly,
+# or by hand. Dead links don't fail the run: they are listed in an issue for a person to
+# triage, because many sites refuse automated requests.
+name: Check TV links
+
+on:
+  schedule:
+    - cron: '11 7 * * 3' # Wednesdays 07:11 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  links:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Request every TV link
+        id: check
+        run: node scripts/check-tv.mjs links
+      - name: Open or update the dead-links issue
+        if: steps.check.outputs.dead != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="TV link check: dead links"
+          NUM=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&per_page=100" --jq ".[] | select(.title == \"${TITLE}\") | .number" | head -1)
+          if [ -n "$NUM" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/${NUM}" -F body=@tv-link-report.md >/dev/null
+            echo "Updated issue #${NUM}"
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="${TITLE}" -F body=@tv-link-report.md --jq '"Opened issue #\(.number)"'
+          fi

@@ -8,8 +8,13 @@
    "sovereign": "Netherlands",
    "iso3": "ABW",
    "adm0": "ABW",
+   "iso2": "AW",
    "fips": "AA",
-   "qid": "Q21203"
+   "qid": "Q21203",
+   "label": [
+    12.52,
+    -69.97
+   ]
   },
   "AFG": {
    "name": "Afghanistan",
@@ -18,8 +23,13 @@
    "sovereign": "Afghanistan",
    "iso3": "AFG",
    "adm0": "AFG",
+   "iso2": "AF",
    "fips": "AF",
-   "qid": "Q889"
+   "qid": "Q889",
+   "label": [
+    34.16,
+    66.5
+   ]
   },
   "AGO": {
    "name": "Angola",
@@ -28,8 +38,13 @@
    "sovereign": "Angola",
    "iso3": "AGO",
    "adm0": "AGO",
+   "iso2": "AO",
    "fips": "AO",
-   "qid": "Q916"
+   "qid": "Q916",
+   "label": [
+    -12.18,
+    17.98
+   ]
   },
   "AIA": {
    "name": "Anguilla",
@@ -38,8 +53,13 @@
    "sovereign": "United Kingdom",
    "iso3": "AIA",
    "adm0": "AIA",
+   "iso2": "AI",
    "fips": "AV",
-   "qid": "Q25228"
+   "qid": "Q25228",
+   "label": [
+    18.24,
+    -63.03
+   ]
   },
   "ALA": {
    "name": "Åland",
@@ -48,8 +68,13 @@
    "sovereign": "Finland",
    "iso3": "ALA",
    "adm0": "ALD",
+   "iso2": "AX",
    "fips": null,
-   "qid": "Q5689"
+   "qid": "Q5689",
+   "label": [
+    60.16,
+    19.87
+   ]
   },
   "ALB": {
    "name": "Albania",
@@ -58,8 +83,13 @@
    "sovereign": "Albania",
    "iso3": "ALB",
    "adm0": "ALB",
+   "iso2": "AL",
    "fips": "AL",
-   "qid": "Q222"
+   "qid": "Q222",
+   "label": [
+    40.65,
+    20.11
+   ]
   },
   "AND": {
    "name": "Andorra",
@@ -68,8 +98,13 @@
    "sovereign": "Andorra",
    "iso3": "AND",
    "adm0": "AND",
+   "iso2": "AD",
    "fips": "AN",
-   "qid": "Q228"
+   "qid": "Q228",
+   "label": [
+    42.55,
+    1.54
+   ]
   },
   "ARE": {
    "name": "United Arab Emirates",
@@ -78,8 +113,13 @@
    "sovereign": "United Arab Emirates",
    "iso3": "ARE",
    "adm0": "ARE",
+   "iso2": "AE",
    "fips": "AE",
-   "qid": "Q878"
+   "qid": "Q878",
+   "label": [
+    23.47,
+    54.55
+   ]
   },
   "ARG": {
    "name": "Argentina",
@@ -88,8 +128,13 @@
    "sovereign": "Argentina",
    "iso3": "ARG",
    "adm0": "ARG",
+   "iso2": "AR",
    "fips": "AR",
-   "qid": "Q414"
+   "qid": "Q414",
+   "label": [
+    -33.5,
+    -64.17
+   ]
   },
   "ARM": {
    "name": "Armenia",
@@ -98,8 +143,13 @@
    "sovereign": "Armenia",
    "iso3": "ARM",
    "adm0": "ARM",
+   "iso2": "AM",
    "fips": "AM",
-   "qid": "Q399"
+   "qid": "Q399",
+   "label": [
+    40.46,
+    44.8
+   ]
   },
   "ASM": {
    "name": "American Samoa",
@@ -108,8 +158,13 @@
    "sovereign": "United States of America",
    "iso3": "ASM",
    "adm0": "ASM",
+   "iso2": "AS",
    "fips": "AQ",
-   "qid": "Q16641"
+   "qid": "Q16641",
+   "label": [
+    -14.33,
+    -170.75
+   ]
   },
   "ATA": {
    "name": "Antarctica",
@@ -118,8 +173,13 @@
    "sovereign": "Antarctica",
    "iso3": "ATA",
    "adm0": "ATA",
+   "iso2": "AQ",
    "fips": "AY",
-   "qid": "Q51"
+   "qid": "Q51",
+   "label": [
+    -79.84,
+    35.89
+   ]
   },
   "ATC": {
    "name": "Ashmore and Cartier Is.",
@@ -128,8 +188,13 @@
    "sovereign": "Australia",
    "iso3": null,
    "adm0": "ATC",
+   "iso2": "AU",
    "fips": "AT",
-   "qid": "Q133888"
+   "qid": "Q133888",
+   "label": [
+    -12.43,
+    123.59
+   ]
   },
   "ATF": {
    "name": "Fr. S. Antarctic Lands",
@@ -138,8 +203,13 @@
    "sovereign": "France",
    "iso3": "ATF",
    "adm0": "ATF",
+   "iso2": "TF",
    "fips": "FS",
-   "qid": "Q129003"
+   "qid": "Q129003",
+   "label": [
+    -49.3,
+    69.12
+   ]
   },
   "ATG": {
    "name": "Antigua and Barb.",
@@ -148,8 +218,13 @@
    "sovereign": "Antigua and Barbuda",
    "iso3": "ATG",
    "adm0": "ATG",
+   "iso2": "AG",
    "fips": "AC",
-   "qid": "Q781"
+   "qid": "Q781",
+   "label": [
+    17.35,
+    -61.79
+   ]
   },
   "AUS": {
    "name": "Australia",
@@ -158,8 +233,13 @@
    "sovereign": "Australia",
    "iso3": "AUS",
    "adm0": "AUS",
+   "iso2": "AU",
    "fips": "AS",
-   "qid": "Q408"
+   "qid": "Q408",
+   "label": [
+    -24.13,
+    134.05
+   ]
   },
   "AUT": {
    "name": "Austria",
@@ -168,8 +248,13 @@
    "sovereign": "Austria",
    "iso3": "AUT",
    "adm0": "AUT",
+   "iso2": "AT",
    "fips": "AU",
-   "qid": "Q40"
+   "qid": "Q40",
+   "label": [
+    47.52,
+    14.13
+   ]
   },
   "AZE": {
    "name": "Azerbaijan",
@@ -178,8 +263,13 @@
    "sovereign": "Azerbaijan",
    "iso3": "AZE",
    "adm0": "AZE",
+   "iso2": "AZ",
    "fips": "AJ",
-   "qid": "Q227"
+   "qid": "Q227",
+   "label": [
+    40.4,
+    47.21
+   ]
   },
   "BDI": {
    "name": "Burundi",
@@ -188,8 +278,13 @@
    "sovereign": "Burundi",
    "iso3": "BDI",
    "adm0": "BDI",
+   "iso2": "BI",
    "fips": "BY",
-   "qid": "Q967"
+   "qid": "Q967",
+   "label": [
+    -3.33,
+    29.92
+   ]
   },
   "BEL": {
    "name": "Belgium",
@@ -198,8 +293,13 @@
    "sovereign": "Belgium",
    "iso3": "BEL",
    "adm0": "BEL",
+   "iso2": "BE",
    "fips": "BE",
-   "qid": "Q31"
+   "qid": "Q31",
+   "label": [
+    50.79,
+    4.8
+   ]
   },
   "BEN": {
    "name": "Benin",
@@ -208,8 +308,13 @@
    "sovereign": "Benin",
    "iso3": "BEN",
    "adm0": "BEN",
+   "iso2": "BJ",
    "fips": "BN",
-   "qid": "Q962"
+   "qid": "Q962",
+   "label": [
+    10.32,
+    2.35
+   ]
   },
   "BFA": {
    "name": "Burkina Faso",
@@ -218,8 +323,13 @@
    "sovereign": "Burkina Faso",
    "iso3": "BFA",
    "adm0": "BFA",
+   "iso2": "BF",
    "fips": "UV",
-   "qid": "Q965"
+   "qid": "Q965",
+   "label": [
+    12.67,
+    -1.36
+   ]
   },
   "BGD": {
    "name": "Bangladesh",
@@ -228,8 +338,13 @@
    "sovereign": "Bangladesh",
    "iso3": "BGD",
    "adm0": "BGD",
+   "iso2": "BD",
    "fips": "BG",
-   "qid": "Q902"
+   "qid": "Q902",
+   "label": [
+    24.21,
+    89.68
+   ]
   },
   "BGR": {
    "name": "Bulgaria",
@@ -238,8 +353,13 @@
    "sovereign": "Bulgaria",
    "iso3": "BGR",
    "adm0": "BGR",
+   "iso2": "BG",
    "fips": "BU",
-   "qid": "Q219"
+   "qid": "Q219",
+   "label": [
+    42.51,
+    25.16
+   ]
   },
   "BHR": {
    "name": "Bahrain",
@@ -248,8 +368,13 @@
    "sovereign": "Bahrain",
    "iso3": "BHR",
    "adm0": "BHR",
+   "iso2": "BH",
    "fips": "BA",
-   "qid": "Q398"
+   "qid": "Q398",
+   "label": [
+    26.06,
+    50.55
+   ]
   },
   "BHS": {
    "name": "Bahamas",
@@ -258,8 +383,13 @@
    "sovereign": "The Bahamas",
    "iso3": "BHS",
    "adm0": "BHS",
+   "iso2": "BS",
    "fips": "BF",
-   "qid": "Q778"
+   "qid": "Q778",
+   "label": [
+    26.4,
+    -77.15
+   ]
   },
   "BIH": {
    "name": "Bosnia and Herz.",
@@ -268,8 +398,13 @@
    "sovereign": "Bosnia and Herzegovina",
    "iso3": "BIH",
    "adm0": "BIH",
+   "iso2": "BA",
    "fips": "BK",
-   "qid": "Q225"
+   "qid": "Q225",
+   "label": [
+    44.09,
+    18.07
+   ]
   },
   "BLM": {
    "name": "St-Barthélemy",
@@ -278,8 +413,13 @@
    "sovereign": "France",
    "iso3": "BLM",
    "adm0": "BLM",
+   "iso2": "BL",
    "fips": "TB",
-   "qid": "Q25362"
+   "qid": "Q25362",
+   "label": [
+    17.9,
+    -62.83
+   ]
   },
   "BLR": {
    "name": "Belarus",
@@ -288,8 +428,13 @@
    "sovereign": "Belarus",
    "iso3": "BLR",
    "adm0": "BLR",
+   "iso2": "BY",
    "fips": "BO",
-   "qid": "Q184"
+   "qid": "Q184",
+   "label": [
+    53.82,
+    28.42
+   ]
   },
   "BLZ": {
    "name": "Belize",
@@ -298,8 +443,13 @@
    "sovereign": "Belize",
    "iso3": "BLZ",
    "adm0": "BLZ",
+   "iso2": "BZ",
    "fips": "BH",
-   "qid": "Q242"
+   "qid": "Q242",
+   "label": [
+    17.2,
+    -88.71
+   ]
   },
   "BMU": {
    "name": "Bermuda",
@@ -308,8 +458,13 @@
    "sovereign": "United Kingdom",
    "iso3": "BMU",
    "adm0": "BMU",
+   "iso2": "BM",
    "fips": "BD",
-   "qid": "Q23635"
+   "qid": "Q23635",
+   "label": [
+    32.3,
+    -64.76
+   ]
   },
   "BOL": {
    "name": "Bolivia",
@@ -318,8 +473,13 @@
    "sovereign": "Bolivia",
    "iso3": "BOL",
    "adm0": "BOL",
+   "iso2": "BO",
    "fips": "BL",
-   "qid": "Q750"
+   "qid": "Q750",
+   "label": [
+    -16.67,
+    -64.59
+   ]
   },
   "BRA": {
    "name": "Brazil",
@@ -328,8 +488,13 @@
    "sovereign": "Brazil",
    "iso3": "BRA",
    "adm0": "BRA",
+   "iso2": "BR",
    "fips": "BR",
-   "qid": "Q155"
+   "qid": "Q155",
+   "label": [
+    -12.1,
+    -49.56
+   ]
   },
   "BRB": {
    "name": "Barbados",
@@ -338,8 +503,13 @@
    "sovereign": "Barbados",
    "iso3": "BRB",
    "adm0": "BRB",
+   "iso2": "BB",
    "fips": "BB",
-   "qid": "Q244"
+   "qid": "Q244",
+   "label": [
+    13.16,
+    -59.57
+   ]
   },
   "BRN": {
    "name": "Brunei",
@@ -348,8 +518,13 @@
    "sovereign": "Brunei",
    "iso3": "BRN",
    "adm0": "BRN",
+   "iso2": "BN",
    "fips": "BX",
-   "qid": "Q921"
+   "qid": "Q921",
+   "label": [
+    4.45,
+    114.55
+   ]
   },
   "BTN": {
    "name": "Bhutan",
@@ -358,8 +533,13 @@
    "sovereign": "Bhutan",
    "iso3": "BTN",
    "adm0": "BTN",
+   "iso2": "BT",
    "fips": "BT",
-   "qid": "Q917"
+   "qid": "Q917",
+   "label": [
+    27.54,
+    90.04
+   ]
   },
   "BWA": {
    "name": "Botswana",
@@ -368,8 +548,13 @@
    "sovereign": "Botswana",
    "iso3": "BWA",
    "adm0": "BWA",
+   "iso2": "BW",
    "fips": "BC",
-   "qid": "Q963"
+   "qid": "Q963",
+   "label": [
+    -22.1,
+    24.18
+   ]
   },
   "CAF": {
    "name": "Central African Rep.",
@@ -378,8 +563,13 @@
    "sovereign": "Central African Republic",
    "iso3": "CAF",
    "adm0": "CAF",
+   "iso2": "CF",
    "fips": "CT",
-   "qid": "Q929"
+   "qid": "Q929",
+   "label": [
+    6.99,
+    20.91
+   ]
   },
   "CAN": {
    "name": "Canada",
@@ -388,8 +578,13 @@
    "sovereign": "Canada",
    "iso3": "CAN",
    "adm0": "CAN",
+   "iso2": "CA",
    "fips": "CA",
-   "qid": "Q16"
+   "qid": "Q16",
+   "label": [
+    60.32,
+    -101.91
+   ]
   },
   "CHE": {
    "name": "Switzerland",
@@ -398,8 +593,13 @@
    "sovereign": "Switzerland",
    "iso3": "CHE",
    "adm0": "CHE",
+   "iso2": "CH",
    "fips": "SZ",
-   "qid": "Q39"
+   "qid": "Q39",
+   "label": [
+    46.72,
+    7.46
+   ]
   },
   "CHL": {
    "name": "Chile",
@@ -408,8 +608,13 @@
    "sovereign": "Chile",
    "iso3": "CHL",
    "adm0": "CHL",
+   "iso2": "CL",
    "fips": "CI",
-   "qid": "Q298"
+   "qid": "Q298",
+   "label": [
+    -38.15,
+    -72.32
+   ]
   },
   "CHN": {
    "name": "China",
@@ -418,8 +623,13 @@
    "sovereign": "China",
    "iso3": "CHN",
    "adm0": "CHN",
+   "iso2": "CN",
    "fips": "CH",
-   "qid": "Q148"
+   "qid": "Q148",
+   "label": [
+    32.5,
+    106.34
+   ]
   },
   "CIV": {
    "name": "Côte d'Ivoire",
@@ -428,8 +638,13 @@
    "sovereign": "Ivory Coast",
    "iso3": "CIV",
    "adm0": "CIV",
+   "iso2": "CI",
    "fips": "IV",
-   "qid": "Q1008"
+   "qid": "Q1008",
+   "label": [
+    7.49,
+    -5.57
+   ]
   },
   "CMR": {
    "name": "Cameroon",
@@ -438,8 +653,13 @@
    "sovereign": "Cameroon",
    "iso3": "CMR",
    "adm0": "CMR",
+   "iso2": "CM",
    "fips": "CM",
-   "qid": "Q1009"
+   "qid": "Q1009",
+   "label": [
+    4.59,
+    12.47
+   ]
   },
   "COD": {
    "name": "Dem. Rep. Congo",
@@ -448,8 +668,13 @@
    "sovereign": "Democratic Republic of the Congo",
    "iso3": "COD",
    "adm0": "COD",
+   "iso2": "CD",
    "fips": "CG",
-   "qid": "Q974"
+   "qid": "Q974",
+   "label": [
+    -1.86,
+    23.46
+   ]
   },
   "COG": {
    "name": "Congo",
@@ -458,8 +683,13 @@
    "sovereign": "Republic of the Congo",
    "iso3": "COG",
    "adm0": "COG",
+   "iso2": "CG",
    "fips": "CF",
-   "qid": "Q971"
+   "qid": "Q971",
+   "label": [
+    0.14,
+    15.9
+   ]
   },
   "COK": {
    "name": "Cook Is.",
@@ -468,8 +698,13 @@
    "sovereign": "New Zealand",
    "iso3": "COK",
    "adm0": "COK",
+   "iso2": "CK",
    "fips": "CW",
-   "qid": "Q26988"
+   "qid": "Q26988",
+   "label": [
+    -21.22,
+    -159.79
+   ]
   },
   "COL": {
    "name": "Colombia",
@@ -478,8 +713,13 @@
    "sovereign": "Colombia",
    "iso3": "COL",
    "adm0": "COL",
+   "iso2": "CO",
    "fips": "CO",
-   "qid": "Q739"
+   "qid": "Q739",
+   "label": [
+    3.37,
+    -73.17
+   ]
   },
   "COM": {
    "name": "Comoros",
@@ -488,8 +728,13 @@
    "sovereign": "Comoros",
    "iso3": "COM",
    "adm0": "COM",
+   "iso2": "KM",
    "fips": "CN",
-   "qid": "Q970"
+   "qid": "Q970",
+   "label": [
+    -11.73,
+    43.32
+   ]
   },
   "CPV": {
    "name": "Cabo Verde",
@@ -498,8 +743,13 @@
    "sovereign": "Cabo Verde",
    "iso3": "CPV",
    "adm0": "CPV",
+   "iso2": "CV",
    "fips": "CV",
-   "qid": "Q1011"
+   "qid": "Q1011",
+   "label": [
+    15.07,
+    -23.64
+   ]
   },
   "CRI": {
    "name": "Costa Rica",
@@ -508,8 +758,13 @@
    "sovereign": "Costa Rica",
    "iso3": "CRI",
    "adm0": "CRI",
+   "iso2": "CR",
    "fips": "CS",
-   "qid": "Q800"
+   "qid": "Q800",
+   "label": [
+    10.07,
+    -84.08
+   ]
   },
   "CUB": {
    "name": "Cuba",
@@ -518,8 +773,13 @@
    "sovereign": "Cuba",
    "iso3": "CUB",
    "adm0": "CUB",
+   "iso2": "CU",
    "fips": "CU",
-   "qid": "Q241"
+   "qid": "Q241",
+   "label": [
+    21.33,
+    -77.98
+   ]
   },
   "CUW": {
    "name": "Curaçao",
@@ -528,8 +788,13 @@
    "sovereign": "Netherlands",
    "iso3": "CUW",
    "adm0": "CUW",
+   "iso2": "CW",
    "fips": "NT",
-   "qid": "Q25279"
+   "qid": "Q25279",
+   "label": [
+    12.15,
+    -68.92
+   ]
   },
   "CYM": {
    "name": "Cayman Is.",
@@ -538,8 +803,13 @@
    "sovereign": "United Kingdom",
    "iso3": "CYM",
    "adm0": "CYM",
+   "iso2": "KY",
    "fips": "CJ",
-   "qid": "Q5785"
+   "qid": "Q5785",
+   "label": [
+    19.32,
+    -81.24
+   ]
   },
   "CYN": {
    "name": "N. Cyprus",
@@ -548,8 +818,13 @@
    "sovereign": "Northern Cyprus",
    "iso3": null,
    "adm0": "CYN",
+   "iso2": null,
    "fips": null,
    "qid": "Q23681",
+   "label": [
+    35.22,
+    33.69
+   ],
    "override": "No FIPS code of its own; GDELT counts it under Cyprus (CY)?"
   },
   "CYP": {
@@ -559,8 +834,13 @@
    "sovereign": "Cyprus",
    "iso3": "CYP",
    "adm0": "CYP",
+   "iso2": "CY",
    "fips": "CY",
-   "qid": "Q229"
+   "qid": "Q229",
+   "label": [
+    34.91,
+    33.08
+   ]
   },
   "CZE": {
    "name": "Czechia",
@@ -569,8 +849,13 @@
    "sovereign": "Czechia",
    "iso3": "CZE",
    "adm0": "CZE",
+   "iso2": "CZ",
    "fips": "EZ",
-   "qid": "Q213"
+   "qid": "Q213",
+   "label": [
+    49.88,
+    15.38
+   ]
   },
   "DEU": {
    "name": "Germany",
@@ -579,8 +864,13 @@
    "sovereign": "Germany",
    "iso3": "DEU",
    "adm0": "DEU",
+   "iso2": "DE",
    "fips": "GM",
-   "qid": "Q183"
+   "qid": "Q183",
+   "label": [
+    50.96,
+    9.68
+   ]
   },
   "DJI": {
    "name": "Djibouti",
@@ -589,8 +879,13 @@
    "sovereign": "Djibouti",
    "iso3": "DJI",
    "adm0": "DJI",
+   "iso2": "DJ",
    "fips": "DJ",
-   "qid": "Q977"
+   "qid": "Q977",
+   "label": [
+    11.98,
+    42.5
+   ]
   },
   "DMA": {
    "name": "Dominica",
@@ -599,8 +894,13 @@
    "sovereign": "Dominica",
    "iso3": "DMA",
    "adm0": "DMA",
+   "iso2": "DM",
    "fips": "DO",
-   "qid": "Q784"
+   "qid": "Q784",
+   "label": [
+    15.46,
+    -61.34
+   ]
   },
   "DNK": {
    "name": "Denmark",
@@ -609,8 +909,13 @@
    "sovereign": "Denmark",
    "iso3": "DNK",
    "adm0": "DNK",
+   "iso2": "DK",
    "fips": "DA",
-   "qid": "Q35"
+   "qid": "Q35",
+   "label": [
+    55.97,
+    9.02
+   ]
   },
   "DOM": {
    "name": "Dominican Rep.",
@@ -619,8 +924,13 @@
    "sovereign": "Dominican Republic",
    "iso3": "DOM",
    "adm0": "DOM",
+   "iso2": "DO",
    "fips": "DR",
-   "qid": "Q786"
+   "qid": "Q786",
+   "label": [
+    19.1,
+    -70.65
+   ]
   },
   "DZA": {
    "name": "Algeria",
@@ -629,8 +939,13 @@
    "sovereign": "Algeria",
    "iso3": "DZA",
    "adm0": "DZA",
+   "iso2": "DZ",
    "fips": "AG",
-   "qid": "Q262"
+   "qid": "Q262",
+   "label": [
+    27.4,
+    2.81
+   ]
   },
   "ECU": {
    "name": "Ecuador",
@@ -639,8 +954,13 @@
    "sovereign": "Ecuador",
    "iso3": "ECU",
    "adm0": "ECU",
+   "iso2": "EC",
    "fips": "EC",
-   "qid": "Q736"
+   "qid": "Q736",
+   "label": [
+    -1.26,
+    -78.19
+   ]
   },
   "EGY": {
    "name": "Egypt",
@@ -649,8 +969,13 @@
    "sovereign": "Egypt",
    "iso3": "EGY",
    "adm0": "EGY",
+   "iso2": "EG",
    "fips": "EG",
-   "qid": "Q79"
+   "qid": "Q79",
+   "label": [
+    26.19,
+    29.45
+   ]
   },
   "ERI": {
    "name": "Eritrea",
@@ -659,8 +984,13 @@
    "sovereign": "Eritrea",
    "iso3": "ERI",
    "adm0": "ERI",
+   "iso2": "ER",
    "fips": "ER",
-   "qid": "Q986"
+   "qid": "Q986",
+   "label": [
+    15.79,
+    38.29
+   ]
   },
   "ESH": {
    "name": "W. Sahara",
@@ -669,8 +999,13 @@
    "sovereign": "Western Sahara",
    "iso3": "ESH",
    "adm0": "SAH",
+   "iso2": "EH",
    "fips": "WI",
-   "qid": "Q6250"
+   "qid": "Q6250",
+   "label": [
+    23.97,
+    -12.63
+   ]
   },
   "ESP": {
    "name": "Spain",
@@ -679,8 +1014,13 @@
    "sovereign": "Spain",
    "iso3": "ESP",
    "adm0": "ESP",
+   "iso2": "ES",
    "fips": "SP",
-   "qid": "Q29"
+   "qid": "Q29",
+   "label": [
+    40.09,
+    -3.46
+   ]
   },
   "EST": {
    "name": "Estonia",
@@ -689,8 +1029,13 @@
    "sovereign": "Estonia",
    "iso3": "EST",
    "adm0": "EST",
+   "iso2": "EE",
    "fips": "EN",
-   "qid": "Q191"
+   "qid": "Q191",
+   "label": [
+    58.72,
+    25.87
+   ]
   },
   "ETH": {
    "name": "Ethiopia",
@@ -699,8 +1044,13 @@
    "sovereign": "Ethiopia",
    "iso3": "ETH",
    "adm0": "ETH",
+   "iso2": "ET",
    "fips": "ET",
-   "qid": "Q115"
+   "qid": "Q115",
+   "label": [
+    8.03,
+    39.09
+   ]
   },
   "FIN": {
    "name": "Finland",
@@ -709,8 +1059,13 @@
    "sovereign": "Finland",
    "iso3": "FIN",
    "adm0": "FIN",
+   "iso2": "FI",
    "fips": "FI",
-   "qid": "Q33"
+   "qid": "Q33",
+   "label": [
+    63.25,
+    27.28
+   ]
   },
   "FJI": {
    "name": "Fiji",
@@ -719,8 +1074,13 @@
    "sovereign": "Fiji",
    "iso3": "FJI",
    "adm0": "FJI",
+   "iso2": "FJ",
    "fips": "FJ",
-   "qid": "Q712"
+   "qid": "Q712",
+   "label": [
+    -17.83,
+    177.98
+   ]
   },
   "FLK": {
    "name": "Falkland Is.",
@@ -729,8 +1089,13 @@
    "sovereign": "United Kingdom",
    "iso3": "FLK",
    "adm0": "FLK",
+   "iso2": "FK",
    "fips": "FK",
-   "qid": "Q9648"
+   "qid": "Q9648",
+   "label": [
+    -51.61,
+    -58.74
+   ]
   },
   "FRA": {
    "name": "France",
@@ -739,8 +1104,13 @@
    "sovereign": "France",
    "iso3": "FRA",
    "adm0": "FRA",
+   "iso2": "FR",
    "fips": "FR",
-   "qid": "Q142"
+   "qid": "Q142",
+   "label": [
+    46.7,
+    2.55
+   ]
   },
   "FRO": {
    "name": "Faeroe Is.",
@@ -749,8 +1119,13 @@
    "sovereign": "Denmark",
    "iso3": "FRO",
    "adm0": "FRO",
+   "iso2": "FO",
    "fips": "FO",
-   "qid": "Q4628"
+   "qid": "Q4628",
+   "label": [
+    62.19,
+    -7.06
+   ]
   },
   "FSM": {
    "name": "Micronesia",
@@ -759,8 +1134,13 @@
    "sovereign": "Federated States of Micronesia",
    "iso3": "FSM",
    "adm0": "FSM",
+   "iso2": "FM",
    "fips": "FM",
-   "qid": "Q702"
+   "qid": "Q702",
+   "label": [
+    6.89,
+    158.23
+   ]
   },
   "GAB": {
    "name": "Gabon",
@@ -769,8 +1149,13 @@
    "sovereign": "Gabon",
    "iso3": "GAB",
    "adm0": "GAB",
+   "iso2": "GA",
    "fips": "GB",
-   "qid": "Q1000"
+   "qid": "Q1000",
+   "label": [
+    -0.44,
+    11.84
+   ]
   },
   "GBR": {
    "name": "United Kingdom",
@@ -779,8 +1164,13 @@
    "sovereign": "United Kingdom",
    "iso3": "GBR",
    "adm0": "GBR",
+   "iso2": "GB",
    "fips": "UK",
-   "qid": "Q145"
+   "qid": "Q145",
+   "label": [
+    54.4,
+    -2.12
+   ]
   },
   "GEO": {
    "name": "Georgia",
@@ -789,8 +1179,13 @@
    "sovereign": "Georgia",
    "iso3": "GEO",
    "adm0": "GEO",
+   "iso2": "GE",
    "fips": "GG",
-   "qid": "Q230"
+   "qid": "Q230",
+   "label": [
+    41.87,
+    43.74
+   ]
   },
   "GGY": {
    "name": "Guernsey",
@@ -799,8 +1194,13 @@
    "sovereign": "United Kingdom",
    "iso3": "GGY",
    "adm0": "GGY",
+   "iso2": "GG",
    "fips": "GK",
-   "qid": "Q25230"
+   "qid": "Q25230",
+   "label": [
+    49.46,
+    -2.56
+   ]
   },
   "GHA": {
    "name": "Ghana",
@@ -809,8 +1209,13 @@
    "sovereign": "Ghana",
    "iso3": "GHA",
    "adm0": "GHA",
+   "iso2": "GH",
    "fips": "GH",
-   "qid": "Q117"
+   "qid": "Q117",
+   "label": [
+    7.72,
+    -1.04
+   ]
   },
   "GIN": {
    "name": "Guinea",
@@ -819,8 +1224,13 @@
    "sovereign": "Guinea",
    "iso3": "GIN",
    "adm0": "GIN",
+   "iso2": "GN",
    "fips": "GV",
-   "qid": "Q1006"
+   "qid": "Q1006",
+   "label": [
+    10.62,
+    -10.02
+   ]
   },
   "GMB": {
    "name": "Gambia",
@@ -829,8 +1239,13 @@
    "sovereign": "Gambia",
    "iso3": "GMB",
    "adm0": "GMB",
+   "iso2": "GM",
    "fips": "GA",
-   "qid": "Q1005"
+   "qid": "Q1005",
+   "label": [
+    13.64,
+    -15
+   ]
   },
   "GNB": {
    "name": "Guinea-Bissau",
@@ -839,8 +1254,13 @@
    "sovereign": "Guinea-Bissau",
    "iso3": "GNB",
    "adm0": "GNB",
+   "iso2": "GW",
    "fips": "PU",
-   "qid": "Q1007"
+   "qid": "Q1007",
+   "label": [
+    12.16,
+    -14.52
+   ]
   },
   "GNQ": {
    "name": "Eq. Guinea",
@@ -849,8 +1269,13 @@
    "sovereign": "Equatorial Guinea",
    "iso3": "GNQ",
    "adm0": "GNQ",
+   "iso2": "GQ",
    "fips": "EK",
-   "qid": "Q983"
+   "qid": "Q983",
+   "label": [
+    2.33,
+    8.99
+   ]
   },
   "GRC": {
    "name": "Greece",
@@ -859,8 +1284,13 @@
    "sovereign": "Greece",
    "iso3": "GRC",
    "adm0": "GRC",
+   "iso2": "GR",
    "fips": "GR",
-   "qid": "Q41"
+   "qid": "Q41",
+   "label": [
+    39.49,
+    21.73
+   ]
   },
   "GRD": {
    "name": "Grenada",
@@ -869,8 +1299,13 @@
    "sovereign": "Grenada",
    "iso3": "GRD",
    "adm0": "GRD",
+   "iso2": "GD",
    "fips": "GJ",
-   "qid": "Q769"
+   "qid": "Q769",
+   "label": [
+    12.11,
+    -61.68
+   ]
   },
   "GRL": {
    "name": "Greenland",
@@ -879,8 +1314,13 @@
    "sovereign": "Denmark",
    "iso3": "GRL",
    "adm0": "GRL",
+   "iso2": "GL",
    "fips": "GL",
-   "qid": "Q223"
+   "qid": "Q223",
+   "label": [
+    74.32,
+    -39.34
+   ]
   },
   "GTM": {
    "name": "Guatemala",
@@ -889,8 +1329,13 @@
    "sovereign": "Guatemala",
    "iso3": "GTM",
    "adm0": "GTM",
+   "iso2": "GT",
    "fips": "GT",
-   "qid": "Q774"
+   "qid": "Q774",
+   "label": [
+    14.98,
+    -90.5
+   ]
   },
   "GUM": {
    "name": "Guam",
@@ -899,8 +1344,13 @@
    "sovereign": "United States of America",
    "iso3": "GUM",
    "adm0": "GUM",
+   "iso2": "GU",
    "fips": "GQ",
-   "qid": "Q16635"
+   "qid": "Q16635",
+   "label": [
+    13.35,
+    144.7
+   ]
   },
   "GUY": {
    "name": "Guyana",
@@ -909,8 +1359,13 @@
    "sovereign": "Guyana",
    "iso3": "GUY",
    "adm0": "GUY",
+   "iso2": "GY",
    "fips": "GY",
-   "qid": "Q734"
+   "qid": "Q734",
+   "label": [
+    5.12,
+    -58.94
+   ]
   },
   "HKG": {
    "name": "Hong Kong",
@@ -919,8 +1374,13 @@
    "sovereign": "China",
    "iso3": "HKG",
    "adm0": "HKG",
+   "iso2": "HK",
    "fips": "HK",
-   "qid": "Q8646"
+   "qid": "Q8646",
+   "label": [
+    22.45,
+    114.1
+   ]
   },
   "HMD": {
    "name": "Heard I. and McDonald Is.",
@@ -929,8 +1389,13 @@
    "sovereign": "Australia",
    "iso3": "HMD",
    "adm0": "HMD",
+   "iso2": "HM",
    "fips": "HM",
-   "qid": "Q131198"
+   "qid": "Q131198",
+   "label": [
+    -53.1,
+    73.51
+   ]
   },
   "HND": {
    "name": "Honduras",
@@ -939,8 +1404,13 @@
    "sovereign": "Honduras",
    "iso3": "HND",
    "adm0": "HND",
+   "iso2": "HN",
    "fips": "HO",
-   "qid": "Q783"
+   "qid": "Q783",
+   "label": [
+    14.79,
+    -86.89
+   ]
   },
   "HRV": {
    "name": "Croatia",
@@ -949,8 +1419,13 @@
    "sovereign": "Croatia",
    "iso3": "HRV",
    "adm0": "HRV",
+   "iso2": "HR",
    "fips": "HR",
-   "qid": "Q224"
+   "qid": "Q224",
+   "label": [
+    45.81,
+    16.37
+   ]
   },
   "HTI": {
    "name": "Haiti",
@@ -959,8 +1434,13 @@
    "sovereign": "Haiti",
    "iso3": "HTI",
    "adm0": "HTI",
+   "iso2": "HT",
    "fips": "HA",
-   "qid": "Q790"
+   "qid": "Q790",
+   "label": [
+    19.26,
+    -72.22
+   ]
   },
   "HUN": {
    "name": "Hungary",
@@ -969,8 +1449,13 @@
    "sovereign": "Hungary",
    "iso3": "HUN",
    "adm0": "HUN",
+   "iso2": "HU",
    "fips": "HU",
-   "qid": "Q28"
+   "qid": "Q28",
+   "label": [
+    47.09,
+    19.45
+   ]
   },
   "IDN": {
    "name": "Indonesia",
@@ -979,8 +1464,13 @@
    "sovereign": "Indonesia",
    "iso3": "IDN",
    "adm0": "IDN",
+   "iso2": "ID",
    "fips": "ID",
-   "qid": "Q252"
+   "qid": "Q252",
+   "label": [
+    -0.95,
+    101.89
+   ]
   },
   "IMN": {
    "name": "Isle of Man",
@@ -989,8 +1479,13 @@
    "sovereign": "United Kingdom",
    "iso3": "IMN",
    "adm0": "IMN",
+   "iso2": "IM",
    "fips": "IM",
-   "qid": "Q9676"
+   "qid": "Q9676",
+   "label": [
+    54.22,
+    -4.53
+   ]
   },
   "IND": {
    "name": "India",
@@ -999,8 +1494,13 @@
    "sovereign": "India",
    "iso3": "IND",
    "adm0": "IND",
+   "iso2": "IN",
    "fips": "IN",
-   "qid": "Q668"
+   "qid": "Q668",
+   "label": [
+    22.69,
+    79.36
+   ]
   },
   "IOA": {
    "name": "Indian Ocean Ter.",
@@ -1009,8 +1509,13 @@
    "sovereign": "Australia",
    "iso3": null,
    "adm0": "IOA",
+   "iso2": "AU",
    "fips": null,
-   "qid": "Q4824275"
+   "qid": "Q4824275",
+   "label": [
+    -10.49,
+    105.67
+   ]
   },
   "IOT": {
    "name": "Br. Indian Ocean Ter.",
@@ -1019,8 +1524,13 @@
    "sovereign": "United Kingdom",
    "iso3": "IOT",
    "adm0": "IOT",
+   "iso2": "IO",
    "fips": "IO",
-   "qid": "Q43448"
+   "qid": "Q43448",
+   "label": [
+    -6.19,
+    71.35
+   ]
   },
   "IRL": {
    "name": "Ireland",
@@ -1029,8 +1539,13 @@
    "sovereign": "Ireland",
    "iso3": "IRL",
    "adm0": "IRL",
+   "iso2": "IE",
    "fips": "EI",
-   "qid": "Q27"
+   "qid": "Q27",
+   "label": [
+    53.08,
+    -7.8
+   ]
   },
   "IRN": {
    "name": "Iran",
@@ -1039,8 +1554,13 @@
    "sovereign": "Iran",
    "iso3": "IRN",
    "adm0": "IRN",
+   "iso2": "IR",
    "fips": "IR",
-   "qid": "Q794"
+   "qid": "Q794",
+   "label": [
+    32.17,
+    54.93
+   ]
   },
   "IRQ": {
    "name": "Iraq",
@@ -1049,8 +1569,13 @@
    "sovereign": "Iraq",
    "iso3": "IRQ",
    "adm0": "IRQ",
+   "iso2": "IQ",
    "fips": "IZ",
-   "qid": "Q796"
+   "qid": "Q796",
+   "label": [
+    33.09,
+    43.26
+   ]
   },
   "ISL": {
    "name": "Iceland",
@@ -1059,8 +1584,13 @@
    "sovereign": "Iceland",
    "iso3": "ISL",
    "adm0": "ISL",
+   "iso2": "IS",
    "fips": "IC",
-   "qid": "Q189"
+   "qid": "Q189",
+   "label": [
+    64.78,
+    -18.67
+   ]
   },
   "ISR": {
    "name": "Israel",
@@ -1069,8 +1599,13 @@
    "sovereign": "Israel",
    "iso3": "ISR",
    "adm0": "ISR",
+   "iso2": "IL",
    "fips": "IS",
    "qid": "Q801",
+   "label": [
+    30.91,
+    34.85
+   ],
    "override": "FIPS 10-4"
   },
   "ITA": {
@@ -1080,8 +1615,13 @@
    "sovereign": "Italy",
    "iso3": "ITA",
    "adm0": "ITA",
+   "iso2": "IT",
    "fips": "IT",
-   "qid": "Q38"
+   "qid": "Q38",
+   "label": [
+    44.73,
+    11.08
+   ]
   },
   "JAM": {
    "name": "Jamaica",
@@ -1090,8 +1630,13 @@
    "sovereign": "Jamaica",
    "iso3": "JAM",
    "adm0": "JAM",
+   "iso2": "JM",
    "fips": "JM",
-   "qid": "Q766"
+   "qid": "Q766",
+   "label": [
+    18.14,
+    -77.32
+   ]
   },
   "JEY": {
    "name": "Jersey",
@@ -1100,8 +1645,13 @@
    "sovereign": "United Kingdom",
    "iso3": "JEY",
    "adm0": "JEY",
+   "iso2": "JE",
    "fips": "JE",
-   "qid": "Q785"
+   "qid": "Q785",
+   "label": [
+    49.22,
+    -2.09
+   ]
   },
   "JOR": {
    "name": "Jordan",
@@ -1110,8 +1660,13 @@
    "sovereign": "Jordan",
    "iso3": "JOR",
    "adm0": "JOR",
+   "iso2": "JO",
    "fips": "JO",
-   "qid": "Q810"
+   "qid": "Q810",
+   "label": [
+    30.81,
+    36.38
+   ]
   },
   "JPN": {
    "name": "Japan",
@@ -1120,8 +1675,13 @@
    "sovereign": "Japan",
    "iso3": "JPN",
    "adm0": "JPN",
+   "iso2": "JP",
    "fips": "JA",
-   "qid": "Q17"
+   "qid": "Q17",
+   "label": [
+    36.14,
+    138.44
+   ]
   },
   "KAS": {
    "name": "Siachen Glacier",
@@ -1130,8 +1690,13 @@
    "sovereign": "Kashmir",
    "iso3": null,
    "adm0": "KAS",
+   "iso2": null,
    "fips": null,
    "qid": "Q333946",
+   "label": [
+    35.34,
+    77.13
+   ],
    "override": "Disputed area (Siachen Glacier); no FIPS code"
   },
   "KAZ": {
@@ -1141,8 +1706,13 @@
    "sovereign": "Kazakhstan",
    "iso3": "KAZ",
    "adm0": "KAZ",
+   "iso2": "KZ",
    "fips": "KZ",
-   "qid": "Q232"
+   "qid": "Q232",
+   "label": [
+    49.05,
+    68.69
+   ]
   },
   "KEN": {
    "name": "Kenya",
@@ -1151,8 +1721,13 @@
    "sovereign": "Kenya",
    "iso3": "KEN",
    "adm0": "KEN",
+   "iso2": "KE",
    "fips": "KE",
-   "qid": "Q114"
+   "qid": "Q114",
+   "label": [
+    0.55,
+    37.91
+   ]
   },
   "KGZ": {
    "name": "Kyrgyzstan",
@@ -1161,8 +1736,13 @@
    "sovereign": "Kyrgyzstan",
    "iso3": "KGZ",
    "adm0": "KGZ",
+   "iso2": "KG",
    "fips": "KG",
-   "qid": "Q813"
+   "qid": "Q813",
+   "label": [
+    41.67,
+    74.53
+   ]
   },
   "KHM": {
    "name": "Cambodia",
@@ -1171,8 +1751,13 @@
    "sovereign": "Cambodia",
    "iso3": "KHM",
    "adm0": "KHM",
+   "iso2": "KH",
    "fips": "CB",
-   "qid": "Q424"
+   "qid": "Q424",
+   "label": [
+    12.65,
+    104.5
+   ]
   },
   "KIR": {
    "name": "Kiribati",
@@ -1181,8 +1766,13 @@
    "sovereign": "Kiribati",
    "iso3": "KIR",
    "adm0": "KIR",
+   "iso2": "KI",
    "fips": "KR",
-   "qid": "Q710"
+   "qid": "Q710",
+   "label": [
+    1.82,
+    -157.38
+   ]
   },
   "KNA": {
    "name": "St. Kitts and Nevis",
@@ -1191,8 +1781,13 @@
    "sovereign": "Saint Kitts and Nevis",
    "iso3": "KNA",
    "adm0": "KNA",
+   "iso2": "KN",
    "fips": "SC",
-   "qid": "Q763"
+   "qid": "Q763",
+   "label": [
+    17.34,
+    -62.76
+   ]
   },
   "KOR": {
    "name": "South Korea",
@@ -1201,8 +1796,13 @@
    "sovereign": "South Korea",
    "iso3": "KOR",
    "adm0": "KOR",
+   "iso2": "KR",
    "fips": "KS",
-   "qid": "Q884"
+   "qid": "Q884",
+   "label": [
+    36.38,
+    128.13
+   ]
   },
   "KWT": {
    "name": "Kuwait",
@@ -1211,8 +1811,13 @@
    "sovereign": "Kuwait",
    "iso3": "KWT",
    "adm0": "KWT",
+   "iso2": "KW",
    "fips": "KU",
-   "qid": "Q817"
+   "qid": "Q817",
+   "label": [
+    29.41,
+    47.31
+   ]
   },
   "LAO": {
    "name": "Laos",
@@ -1221,8 +1826,13 @@
    "sovereign": "Laos",
    "iso3": "LAO",
    "adm0": "LAO",
+   "iso2": "LA",
    "fips": "LA",
-   "qid": "Q819"
+   "qid": "Q819",
+   "label": [
+    19.43,
+    102.53
+   ]
   },
   "LBN": {
    "name": "Lebanon",
@@ -1231,8 +1841,13 @@
    "sovereign": "Lebanon",
    "iso3": "LBN",
    "adm0": "LBN",
+   "iso2": "LB",
    "fips": "LE",
-   "qid": "Q822"
+   "qid": "Q822",
+   "label": [
+    34.13,
+    35.99
+   ]
   },
   "LBR": {
    "name": "Liberia",
@@ -1241,8 +1856,13 @@
    "sovereign": "Liberia",
    "iso3": "LBR",
    "adm0": "LBR",
+   "iso2": "LR",
    "fips": "LI",
-   "qid": "Q1014"
+   "qid": "Q1014",
+   "label": [
+    6.45,
+    -9.46
+   ]
   },
   "LBY": {
    "name": "Libya",
@@ -1251,8 +1871,13 @@
    "sovereign": "Libya",
    "iso3": "LBY",
    "adm0": "LBY",
+   "iso2": "LY",
    "fips": "LY",
-   "qid": "Q1016"
+   "qid": "Q1016",
+   "label": [
+    26.64,
+    18.01
+   ]
   },
   "LCA": {
    "name": "Saint Lucia",
@@ -1261,8 +1886,13 @@
    "sovereign": "Saint Lucia",
    "iso3": "LCA",
    "adm0": "LCA",
+   "iso2": "LC",
    "fips": "ST",
-   "qid": "Q760"
+   "qid": "Q760",
+   "label": [
+    13.89,
+    -60.98
+   ]
   },
   "LIE": {
    "name": "Liechtenstein",
@@ -1271,8 +1901,13 @@
    "sovereign": "Liechtenstein",
    "iso3": "LIE",
    "adm0": "LIE",
+   "iso2": "LI",
    "fips": "LS",
-   "qid": "Q347"
+   "qid": "Q347",
+   "label": [
+    47.11,
+    9.56
+   ]
   },
   "LKA": {
    "name": "Sri Lanka",
@@ -1281,8 +1916,13 @@
    "sovereign": "Sri Lanka",
    "iso3": "LKA",
    "adm0": "LKA",
+   "iso2": "LK",
    "fips": "CE",
-   "qid": "Q854"
+   "qid": "Q854",
+   "label": [
+    7.58,
+    80.7
+   ]
   },
   "LSO": {
    "name": "Lesotho",
@@ -1291,8 +1931,13 @@
    "sovereign": "Lesotho",
    "iso3": "LSO",
    "adm0": "LSO",
+   "iso2": "LS",
    "fips": "LT",
-   "qid": "Q1013"
+   "qid": "Q1013",
+   "label": [
+    -29.48,
+    28.25
+   ]
   },
   "LTU": {
    "name": "Lithuania",
@@ -1301,8 +1946,13 @@
    "sovereign": "Lithuania",
    "iso3": "LTU",
    "adm0": "LTU",
+   "iso2": "LT",
    "fips": "LH",
-   "qid": "Q37"
+   "qid": "Q37",
+   "label": [
+    55.1,
+    24.09
+   ]
   },
   "LUX": {
    "name": "Luxembourg",
@@ -1311,8 +1961,13 @@
    "sovereign": "Luxembourg",
    "iso3": "LUX",
    "adm0": "LUX",
+   "iso2": "LU",
    "fips": "LU",
-   "qid": "Q32"
+   "qid": "Q32",
+   "label": [
+    49.73,
+    6.08
+   ]
   },
   "LVA": {
    "name": "Latvia",
@@ -1321,8 +1976,13 @@
    "sovereign": "Latvia",
    "iso3": "LVA",
    "adm0": "LVA",
+   "iso2": "LV",
    "fips": "LG",
-   "qid": "Q211"
+   "qid": "Q211",
+   "label": [
+    57.07,
+    25.46
+   ]
   },
   "MAC": {
    "name": "Macao",
@@ -1331,8 +1991,13 @@
    "sovereign": "China",
    "iso3": "MAC",
    "adm0": "MAC",
+   "iso2": "MO",
    "fips": "MC",
-   "qid": "Q14773"
+   "qid": "Q14773",
+   "label": [
+    22.13,
+    113.56
+   ]
   },
   "MAF": {
    "name": "St-Martin",
@@ -1341,8 +2006,13 @@
    "sovereign": "France",
    "iso3": "MAF",
    "adm0": "MAF",
+   "iso2": "MF",
    "fips": "RN",
-   "qid": "Q126125"
+   "qid": "Q126125",
+   "label": [
+    18.08,
+    -63.05
+   ]
   },
   "MAR": {
    "name": "Morocco",
@@ -1351,8 +2021,13 @@
    "sovereign": "Morocco",
    "iso3": "MAR",
    "adm0": "MAR",
+   "iso2": "MA",
    "fips": "MO",
-   "qid": "Q1028"
+   "qid": "Q1028",
+   "label": [
+    31.65,
+    -7.19
+   ]
   },
   "MCO": {
    "name": "Monaco",
@@ -1361,8 +2036,13 @@
    "sovereign": "Monaco",
    "iso3": "MCO",
    "adm0": "MCO",
+   "iso2": "MC",
    "fips": "MN",
-   "qid": "Q235"
+   "qid": "Q235",
+   "label": [
+    43.74,
+    7.4
+   ]
   },
   "MDA": {
    "name": "Moldova",
@@ -1371,8 +2051,13 @@
    "sovereign": "Moldova",
    "iso3": "MDA",
    "adm0": "MDA",
+   "iso2": "MD",
    "fips": "MD",
-   "qid": "Q217"
+   "qid": "Q217",
+   "label": [
+    47.43,
+    28.49
+   ]
   },
   "MDG": {
    "name": "Madagascar",
@@ -1381,8 +2066,13 @@
    "sovereign": "Madagascar",
    "iso3": "MDG",
    "adm0": "MDG",
+   "iso2": "MG",
    "fips": "MA",
-   "qid": "Q1019"
+   "qid": "Q1019",
+   "label": [
+    -18.63,
+    46.7
+   ]
   },
   "MDV": {
    "name": "Maldives",
@@ -1391,8 +2081,13 @@
    "sovereign": "Maldives",
    "iso3": "MDV",
    "adm0": "MDV",
+   "iso2": "MV",
    "fips": "MV",
-   "qid": "Q826"
+   "qid": "Q826",
+   "label": [
+    4.17,
+    73.51
+   ]
   },
   "MEX": {
    "name": "Mexico",
@@ -1401,8 +2096,13 @@
    "sovereign": "Mexico",
    "iso3": "MEX",
    "adm0": "MEX",
+   "iso2": "MX",
    "fips": "MX",
-   "qid": "Q96"
+   "qid": "Q96",
+   "label": [
+    23.92,
+    -102.29
+   ]
   },
   "MHL": {
    "name": "Marshall Is.",
@@ -1411,8 +2111,13 @@
    "sovereign": "Marshall Islands",
    "iso3": "MHL",
    "adm0": "MHL",
+   "iso2": "MH",
    "fips": "RM",
-   "qid": "Q709"
+   "qid": "Q709",
+   "label": [
+    7.08,
+    171.19
+   ]
   },
   "MKD": {
    "name": "North Macedonia",
@@ -1421,8 +2126,13 @@
    "sovereign": "North Macedonia",
    "iso3": "MKD",
    "adm0": "MKD",
+   "iso2": "MK",
    "fips": "MK",
-   "qid": "Q221"
+   "qid": "Q221",
+   "label": [
+    41.56,
+    21.56
+   ]
   },
   "MLI": {
    "name": "Mali",
@@ -1431,8 +2141,13 @@
    "sovereign": "Mali",
    "iso3": "MLI",
    "adm0": "MLI",
+   "iso2": "ML",
    "fips": "ML",
-   "qid": "Q912"
+   "qid": "Q912",
+   "label": [
+    18.69,
+    -2.04
+   ]
   },
   "MLT": {
    "name": "Malta",
@@ -1441,8 +2156,13 @@
    "sovereign": "Malta",
    "iso3": "MLT",
    "adm0": "MLT",
+   "iso2": "MT",
    "fips": "MT",
-   "qid": "Q233"
+   "qid": "Q233",
+   "label": [
+    35.89,
+    14.43
+   ]
   },
   "MMR": {
    "name": "Myanmar",
@@ -1451,8 +2171,13 @@
    "sovereign": "Myanmar",
    "iso3": "MMR",
    "adm0": "MMR",
+   "iso2": "MM",
    "fips": "BM",
-   "qid": "Q836"
+   "qid": "Q836",
+   "label": [
+    21.57,
+    95.8
+   ]
   },
   "MNE": {
    "name": "Montenegro",
@@ -1461,8 +2186,13 @@
    "sovereign": "Montenegro",
    "iso3": "MNE",
    "adm0": "MNE",
+   "iso2": "ME",
    "fips": "MJ",
-   "qid": "Q236"
+   "qid": "Q236",
+   "label": [
+    42.8,
+    19.14
+   ]
   },
   "MNG": {
    "name": "Mongolia",
@@ -1471,8 +2201,13 @@
    "sovereign": "Mongolia",
    "iso3": "MNG",
    "adm0": "MNG",
+   "iso2": "MN",
    "fips": "MG",
-   "qid": "Q711"
+   "qid": "Q711",
+   "label": [
+    46,
+    104.15
+   ]
   },
   "MNP": {
    "name": "N. Mariana Is.",
@@ -1481,8 +2216,13 @@
    "sovereign": "United States of America",
    "iso3": "MNP",
    "adm0": "MNP",
+   "iso2": "MP",
    "fips": "CQ",
-   "qid": "Q16644"
+   "qid": "Q16644",
+   "label": [
+    15.19,
+    145.73
+   ]
   },
   "MOZ": {
    "name": "Mozambique",
@@ -1491,8 +2231,13 @@
    "sovereign": "Mozambique",
    "iso3": "MOZ",
    "adm0": "MOZ",
+   "iso2": "MZ",
    "fips": "MZ",
-   "qid": "Q1029"
+   "qid": "Q1029",
+   "label": [
+    -13.94,
+    37.84
+   ]
   },
   "MRT": {
    "name": "Mauritania",
@@ -1501,8 +2246,13 @@
    "sovereign": "Mauritania",
    "iso3": "MRT",
    "adm0": "MRT",
+   "iso2": "MR",
    "fips": "MR",
-   "qid": "Q1025"
+   "qid": "Q1025",
+   "label": [
+    19.59,
+    -9.74
+   ]
   },
   "MSR": {
    "name": "Montserrat",
@@ -1511,8 +2261,13 @@
    "sovereign": "United Kingdom",
    "iso3": "MSR",
    "adm0": "MSR",
+   "iso2": "MS",
    "fips": "MH",
-   "qid": "Q13353"
+   "qid": "Q13353",
+   "label": [
+    16.74,
+    -62.19
+   ]
   },
   "MUS": {
    "name": "Mauritius",
@@ -1521,8 +2276,13 @@
    "sovereign": "Mauritius",
    "iso3": "MUS",
    "adm0": "MUS",
+   "iso2": "MU",
    "fips": "MP",
-   "qid": "Q1027"
+   "qid": "Q1027",
+   "label": [
+    -20.3,
+    57.57
+   ]
   },
   "MWI": {
    "name": "Malawi",
@@ -1531,8 +2291,13 @@
    "sovereign": "Malawi",
    "iso3": "MWI",
    "adm0": "MWI",
+   "iso2": "MW",
    "fips": "MI",
-   "qid": "Q1020"
+   "qid": "Q1020",
+   "label": [
+    -13.39,
+    33.61
+   ]
   },
   "MYS": {
    "name": "Malaysia",
@@ -1541,8 +2306,13 @@
    "sovereign": "Malaysia",
    "iso3": "MYS",
    "adm0": "MYS",
+   "iso2": "MY",
    "fips": "MY",
-   "qid": "Q833"
+   "qid": "Q833",
+   "label": [
+    2.53,
+    113.84
+   ]
   },
   "NAM": {
    "name": "Namibia",
@@ -1551,8 +2321,13 @@
    "sovereign": "Namibia",
    "iso3": "NAM",
    "adm0": "NAM",
+   "iso2": "NA",
    "fips": "WA",
-   "qid": "Q1030"
+   "qid": "Q1030",
+   "label": [
+    -20.58,
+    17.11
+   ]
   },
   "NCL": {
    "name": "New Caledonia",
@@ -1561,8 +2336,13 @@
    "sovereign": "France",
    "iso3": "NCL",
    "adm0": "NCL",
+   "iso2": "NC",
    "fips": "NC",
-   "qid": "Q33788"
+   "qid": "Q33788",
+   "label": [
+    -21.06,
+    165.08
+   ]
   },
   "NER": {
    "name": "Niger",
@@ -1571,8 +2351,13 @@
    "sovereign": "Niger",
    "iso3": "NER",
    "adm0": "NER",
+   "iso2": "NE",
    "fips": "NG",
-   "qid": "Q1032"
+   "qid": "Q1032",
+   "label": [
+    17.45,
+    9.5
+   ]
   },
   "NFK": {
    "name": "Norfolk Island",
@@ -1581,8 +2366,13 @@
    "sovereign": "Australia",
    "iso3": "NFK",
    "adm0": "NFK",
+   "iso2": "NF",
    "fips": "NF",
-   "qid": "Q31057"
+   "qid": "Q31057",
+   "label": [
+    -29.03,
+    167.95
+   ]
   },
   "NGA": {
    "name": "Nigeria",
@@ -1591,8 +2381,13 @@
    "sovereign": "Nigeria",
    "iso3": "NGA",
    "adm0": "NGA",
+   "iso2": "NG",
    "fips": "NI",
-   "qid": "Q1033"
+   "qid": "Q1033",
+   "label": [
+    9.44,
+    7.5
+   ]
   },
   "NIC": {
    "name": "Nicaragua",
@@ -1601,8 +2396,13 @@
    "sovereign": "Nicaragua",
    "iso3": "NIC",
    "adm0": "NIC",
+   "iso2": "NI",
    "fips": "NU",
-   "qid": "Q811"
+   "qid": "Q811",
+   "label": [
+    12.67,
+    -85.07
+   ]
   },
   "NIU": {
    "name": "Niue",
@@ -1611,8 +2411,13 @@
    "sovereign": "New Zealand",
    "iso3": "NIU",
    "adm0": "NIU",
+   "iso2": "NU",
    "fips": "NE",
-   "qid": "Q34020"
+   "qid": "Q34020",
+   "label": [
+    -19.05,
+    -169.86
+   ]
   },
   "NLD": {
    "name": "Netherlands",
@@ -1621,8 +2426,13 @@
    "sovereign": "Netherlands",
    "iso3": "NLD",
    "adm0": "NLD",
+   "iso2": "NL",
    "fips": "NL",
-   "qid": "Q55"
+   "qid": "Q55",
+   "label": [
+    52.42,
+    5.61
+   ]
   },
   "NOR": {
    "name": "Norway",
@@ -1631,8 +2441,13 @@
    "sovereign": "Norway",
    "iso3": "NOR",
    "adm0": "NOR",
+   "iso2": "NO",
    "fips": "NO",
    "qid": "Q20",
+   "label": [
+    61.36,
+    9.68
+   ],
    "override": "FIPS 10-4"
   },
   "NPL": {
@@ -1642,8 +2457,13 @@
    "sovereign": "Nepal",
    "iso3": "NPL",
    "adm0": "NPL",
+   "iso2": "NP",
    "fips": "NP",
-   "qid": "Q837"
+   "qid": "Q837",
+   "label": [
+    28.3,
+    83.64
+   ]
   },
   "NRU": {
    "name": "Nauru",
@@ -1652,8 +2472,13 @@
    "sovereign": "Nauru",
    "iso3": "NRU",
    "adm0": "NRU",
+   "iso2": "NR",
    "fips": "NR",
-   "qid": "Q697"
+   "qid": "Q697",
+   "label": [
+    -0.52,
+    166.93
+   ]
   },
   "NZL": {
    "name": "New Zealand",
@@ -1662,8 +2487,13 @@
    "sovereign": "New Zealand",
    "iso3": "NZL",
    "adm0": "NZL",
+   "iso2": "NZ",
    "fips": "NZ",
-   "qid": "Q664"
+   "qid": "Q664",
+   "label": [
+    -39.76,
+    172.79
+   ]
   },
   "OMN": {
    "name": "Oman",
@@ -1672,8 +2502,13 @@
    "sovereign": "Oman",
    "iso3": "OMN",
    "adm0": "OMN",
+   "iso2": "OM",
    "fips": "MU",
-   "qid": "Q842"
+   "qid": "Q842",
+   "label": [
+    22.12,
+    57.34
+   ]
   },
   "PAK": {
    "name": "Pakistan",
@@ -1682,8 +2517,13 @@
    "sovereign": "Pakistan",
    "iso3": "PAK",
    "adm0": "PAK",
+   "iso2": "PK",
    "fips": "PK",
-   "qid": "Q843"
+   "qid": "Q843",
+   "label": [
+    29.33,
+    68.55
+   ]
   },
   "PAN": {
    "name": "Panama",
@@ -1692,8 +2532,13 @@
    "sovereign": "Panama",
    "iso3": "PAN",
    "adm0": "PAN",
+   "iso2": "PA",
    "fips": "PM",
-   "qid": "Q804"
+   "qid": "Q804",
+   "label": [
+    8.72,
+    -80.35
+   ]
   },
   "PCN": {
    "name": "Pitcairn Is.",
@@ -1702,8 +2547,13 @@
    "sovereign": "United Kingdom",
    "iso3": "PCN",
    "adm0": "PCN",
+   "iso2": "PN",
    "fips": "PC",
-   "qid": "Q35672"
+   "qid": "Q35672",
+   "label": [
+    -24.36,
+    -128.32
+   ]
   },
   "PER": {
    "name": "Peru",
@@ -1712,8 +2562,13 @@
    "sovereign": "Peru",
    "iso3": "PER",
    "adm0": "PER",
+   "iso2": "PE",
    "fips": "PE",
-   "qid": "Q419"
+   "qid": "Q419",
+   "label": [
+    -12.98,
+    -72.9
+   ]
   },
   "PHL": {
    "name": "Philippines",
@@ -1722,8 +2577,13 @@
    "sovereign": "Philippines",
    "iso3": "PHL",
    "adm0": "PHL",
+   "iso2": "PH",
    "fips": "RP",
-   "qid": "Q928"
+   "qid": "Q928",
+   "label": [
+    11.2,
+    122.47
+   ]
   },
   "PLW": {
    "name": "Palau",
@@ -1732,8 +2592,13 @@
    "sovereign": "Palau",
    "iso3": "PLW",
    "adm0": "PLW",
+   "iso2": "PW",
    "fips": "PS",
-   "qid": "Q695"
+   "qid": "Q695",
+   "label": [
+    7.52,
+    134.58
+   ]
   },
   "PNG": {
    "name": "Papua New Guinea",
@@ -1742,8 +2607,13 @@
    "sovereign": "Papua New Guinea",
    "iso3": "PNG",
    "adm0": "PNG",
+   "iso2": "PG",
    "fips": "PP",
-   "qid": "Q691"
+   "qid": "Q691",
+   "label": [
+    -5.7,
+    143.91
+   ]
   },
   "POL": {
    "name": "Poland",
@@ -1752,8 +2622,13 @@
    "sovereign": "Poland",
    "iso3": "POL",
    "adm0": "POL",
+   "iso2": "PL",
    "fips": "PL",
-   "qid": "Q36"
+   "qid": "Q36",
+   "label": [
+    51.99,
+    19.49
+   ]
   },
   "PRI": {
    "name": "Puerto Rico",
@@ -1762,8 +2637,13 @@
    "sovereign": "United States of America",
    "iso3": "PRI",
    "adm0": "PRI",
+   "iso2": "PR",
    "fips": "RQ",
-   "qid": "Q1183"
+   "qid": "Q1183",
+   "label": [
+    18.23,
+    -66.48
+   ]
   },
   "PRK": {
    "name": "North Korea",
@@ -1772,8 +2652,13 @@
    "sovereign": "North Korea",
    "iso3": "PRK",
    "adm0": "PRK",
+   "iso2": "KP",
    "fips": "KN",
-   "qid": "Q423"
+   "qid": "Q423",
+   "label": [
+    39.89,
+    126.44
+   ]
   },
   "PRT": {
    "name": "Portugal",
@@ -1782,8 +2667,13 @@
    "sovereign": "Portugal",
    "iso3": "PRT",
    "adm0": "PRT",
+   "iso2": "PT",
    "fips": "PO",
-   "qid": "Q45"
+   "qid": "Q45",
+   "label": [
+    39.61,
+    -8.27
+   ]
   },
   "PRY": {
    "name": "Paraguay",
@@ -1792,8 +2682,13 @@
    "sovereign": "Paraguay",
    "iso3": "PRY",
    "adm0": "PRY",
+   "iso2": "PY",
    "fips": "PA",
-   "qid": "Q733"
+   "qid": "Q733",
+   "label": [
+    -21.67,
+    -60.15
+   ]
   },
   "PSE": {
    "name": "Palestine",
@@ -1802,11 +2697,16 @@
    "sovereign": "Israel",
    "iso3": "PSE",
    "adm0": "PSX",
+   "iso2": "PS",
    "fips": "WE",
    "fipsAlt": [
     "GZ"
    ],
    "qid": "Q23792",
+   "label": [
+    32.05,
+    35.29
+   ],
    "override": "FIPS 10-4 West Bank (WE) and Gaza Strip (GZ); confirm against GDELT in M5"
   },
   "PYF": {
@@ -1816,8 +2716,13 @@
    "sovereign": "France",
    "iso3": "PYF",
    "adm0": "PYF",
+   "iso2": "PF",
    "fips": "FP",
-   "qid": "Q30971"
+   "qid": "Q30971",
+   "label": [
+    -17.63,
+    -149.46
+   ]
   },
   "QAT": {
    "name": "Qatar",
@@ -1826,8 +2731,13 @@
    "sovereign": "Qatar",
    "iso3": "QAT",
    "adm0": "QAT",
+   "iso2": "QA",
    "fips": "QA",
-   "qid": "Q846"
+   "qid": "Q846",
+   "label": [
+    25.24,
+    51.14
+   ]
   },
   "ROU": {
    "name": "Romania",
@@ -1836,8 +2746,13 @@
    "sovereign": "Romania",
    "iso3": "ROU",
    "adm0": "ROU",
+   "iso2": "RO",
    "fips": "RO",
-   "qid": "Q218"
+   "qid": "Q218",
+   "label": [
+    45.73,
+    24.97
+   ]
   },
   "RUS": {
    "name": "Russia",
@@ -1846,8 +2761,13 @@
    "sovereign": "Russia",
    "iso3": "RUS",
    "adm0": "RUS",
+   "iso2": "RU",
    "fips": "RS",
-   "qid": "Q159"
+   "qid": "Q159",
+   "label": [
+    58.25,
+    44.69
+   ]
   },
   "RWA": {
    "name": "Rwanda",
@@ -1856,8 +2776,13 @@
    "sovereign": "Rwanda",
    "iso3": "RWA",
    "adm0": "RWA",
+   "iso2": "RW",
    "fips": "RW",
-   "qid": "Q1037"
+   "qid": "Q1037",
+   "label": [
+    -1.9,
+    30.1
+   ]
   },
   "SAU": {
    "name": "Saudi Arabia",
@@ -1866,8 +2791,13 @@
    "sovereign": "Saudi Arabia",
    "iso3": "SAU",
    "adm0": "SAU",
+   "iso2": "SA",
    "fips": "SA",
-   "qid": "Q851"
+   "qid": "Q851",
+   "label": [
+    23.81,
+    44.7
+   ]
   },
   "SDN": {
    "name": "Sudan",
@@ -1876,8 +2806,13 @@
    "sovereign": "Sudan",
    "iso3": "SDN",
    "adm0": "SDN",
+   "iso2": "SD",
    "fips": "SU",
-   "qid": "Q1049"
+   "qid": "Q1049",
+   "label": [
+    16.33,
+    29.26
+   ]
   },
   "SEN": {
    "name": "Senegal",
@@ -1886,8 +2821,13 @@
    "sovereign": "Senegal",
    "iso3": "SEN",
    "adm0": "SEN",
+   "iso2": "SN",
    "fips": "SG",
-   "qid": "Q1041"
+   "qid": "Q1041",
+   "label": [
+    15.14,
+    -14.78
+   ]
   },
   "SGP": {
    "name": "Singapore",
@@ -1896,8 +2836,13 @@
    "sovereign": "Singapore",
    "iso3": "SGP",
    "adm0": "SGP",
+   "iso2": "SG",
    "fips": "SN",
-   "qid": "Q334"
+   "qid": "Q334",
+   "label": [
+    1.37,
+    103.82
+   ]
   },
   "SGS": {
    "name": "S. Geo. and the Is.",
@@ -1906,8 +2851,13 @@
    "sovereign": "United Kingdom",
    "iso3": "SGS",
    "adm0": "SGS",
+   "iso2": "GS",
    "fips": "SX",
-   "qid": "Q35086"
+   "qid": "Q35086",
+   "label": [
+    -55.68,
+    -31.06
+   ]
   },
   "SHN": {
    "name": "Saint Helena",
@@ -1916,8 +2866,13 @@
    "sovereign": "United Kingdom",
    "iso3": "SHN",
    "adm0": "SHN",
+   "iso2": "SH",
    "fips": "SH",
-   "qid": "Q34497"
+   "qid": "Q34497",
+   "label": [
+    -15.95,
+    -5.71
+   ]
   },
   "SLB": {
    "name": "Solomon Is.",
@@ -1926,8 +2881,13 @@
    "sovereign": "Solomon Islands",
    "iso3": "SLB",
    "adm0": "SLB",
+   "iso2": "SB",
    "fips": "BP",
-   "qid": "Q685"
+   "qid": "Q685",
+   "label": [
+    -8.03,
+    159.17
+   ]
   },
   "SLE": {
    "name": "Sierra Leone",
@@ -1936,8 +2896,13 @@
    "sovereign": "Sierra Leone",
    "iso3": "SLE",
    "adm0": "SLE",
+   "iso2": "SL",
    "fips": "SL",
-   "qid": "Q1044"
+   "qid": "Q1044",
+   "label": [
+    8.62,
+    -11.76
+   ]
   },
   "SLV": {
    "name": "El Salvador",
@@ -1946,8 +2911,13 @@
    "sovereign": "El Salvador",
    "iso3": "SLV",
    "adm0": "SLV",
+   "iso2": "SV",
    "fips": "ES",
-   "qid": "Q792"
+   "qid": "Q792",
+   "label": [
+    13.69,
+    -88.89
+   ]
   },
   "SMR": {
    "name": "San Marino",
@@ -1956,8 +2926,13 @@
    "sovereign": "San Marino",
    "iso3": "SMR",
    "adm0": "SMR",
+   "iso2": "SM",
    "fips": "SM",
-   "qid": "Q238"
+   "qid": "Q238",
+   "label": [
+    43.93,
+    12.44
+   ]
   },
   "SOL": {
    "name": "Somaliland",
@@ -1966,8 +2941,13 @@
    "sovereign": "Somaliland",
    "iso3": null,
    "adm0": "SOL",
+   "iso2": null,
    "fips": null,
    "qid": "Q34754",
+   "label": [
+    9.44,
+    46.73
+   ],
    "override": "No FIPS code of its own; GDELT counts it under Somalia (SO)?"
   },
   "SOM": {
@@ -1977,8 +2957,13 @@
    "sovereign": "Somalia",
    "iso3": "SOM",
    "adm0": "SOM",
+   "iso2": "SO",
    "fips": "SO",
-   "qid": "Q1045"
+   "qid": "Q1045",
+   "label": [
+    3.57,
+    45.19
+   ]
   },
   "SPM": {
    "name": "St. Pierre and Miquelon",
@@ -1987,8 +2972,13 @@
    "sovereign": "France",
    "iso3": "SPM",
    "adm0": "SPM",
+   "iso2": "PM",
    "fips": "SB",
-   "qid": "Q34617"
+   "qid": "Q34617",
+   "label": [
+    47.04,
+    -56.33
+   ]
   },
   "SRB": {
    "name": "Serbia",
@@ -1997,8 +2987,13 @@
    "sovereign": "Republic of Serbia",
    "iso3": "SRB",
    "adm0": "SRB",
+   "iso2": "RS",
    "fips": "RI",
-   "qid": "Q403"
+   "qid": "Q403",
+   "label": [
+    44.19,
+    20.79
+   ]
   },
   "SSD": {
    "name": "S. Sudan",
@@ -2007,8 +3002,13 @@
    "sovereign": "South Sudan",
    "iso3": "SSD",
    "adm0": "SDS",
+   "iso2": "SS",
    "fips": "OD",
    "qid": "Q958",
+   "label": [
+    7.23,
+    30.39
+   ],
    "override": "FIPS 10-4 South Sudan; confirm against GDELT in M5"
   },
   "STP": {
@@ -2018,8 +3018,13 @@
    "sovereign": "São Tomé and Principe",
    "iso3": "STP",
    "adm0": "STP",
+   "iso2": "ST",
    "fips": "TP",
-   "qid": "Q1039"
+   "qid": "Q1039",
+   "label": [
+    0.97,
+    7.02
+   ]
   },
   "SUR": {
    "name": "Suriname",
@@ -2028,8 +3033,13 @@
    "sovereign": "Suriname",
    "iso3": "SUR",
    "adm0": "SUR",
+   "iso2": "SR",
    "fips": "NS",
-   "qid": "Q730"
+   "qid": "Q730",
+   "label": [
+    4.14,
+    -55.91
+   ]
   },
   "SVK": {
    "name": "Slovakia",
@@ -2038,8 +3048,13 @@
    "sovereign": "Slovakia",
    "iso3": "SVK",
    "adm0": "SVK",
+   "iso2": "SK",
    "fips": "LO",
-   "qid": "Q214"
+   "qid": "Q214",
+   "label": [
+    48.73,
+    19.05
+   ]
   },
   "SVN": {
    "name": "Slovenia",
@@ -2048,8 +3063,13 @@
    "sovereign": "Slovenia",
    "iso3": "SVN",
    "adm0": "SVN",
+   "iso2": "SI",
    "fips": "SI",
-   "qid": "Q215"
+   "qid": "Q215",
+   "label": [
+    46.06,
+    14.92
+   ]
   },
   "SWE": {
    "name": "Sweden",
@@ -2058,8 +3078,13 @@
    "sovereign": "Sweden",
    "iso3": "SWE",
    "adm0": "SWE",
+   "iso2": "SE",
    "fips": "SW",
-   "qid": "Q34"
+   "qid": "Q34",
+   "label": [
+    65.86,
+    19.02
+   ]
   },
   "SWZ": {
    "name": "eSwatini",
@@ -2068,8 +3093,13 @@
    "sovereign": "eSwatini",
    "iso3": "SWZ",
    "adm0": "SWZ",
+   "iso2": "SZ",
    "fips": "WZ",
-   "qid": "Q1050"
+   "qid": "Q1050",
+   "label": [
+    -26.53,
+    31.47
+   ]
   },
   "SXM": {
    "name": "Sint Maarten",
@@ -2078,8 +3108,13 @@
    "sovereign": "Netherlands",
    "iso3": "SXM",
    "adm0": "SXM",
+   "iso2": "SX",
    "fips": "NT",
-   "qid": "Q26273"
+   "qid": "Q26273",
+   "label": [
+    18.04,
+    -63.07
+   ]
   },
   "SYC": {
    "name": "Seychelles",
@@ -2088,8 +3123,13 @@
    "sovereign": "Seychelles",
    "iso3": "SYC",
    "adm0": "SYC",
+   "iso2": "SC",
    "fips": "SE",
-   "qid": "Q1042"
+   "qid": "Q1042",
+   "label": [
+    -4.68,
+    55.48
+   ]
   },
   "SYR": {
    "name": "Syria",
@@ -2098,8 +3138,13 @@
    "sovereign": "Syria",
    "iso3": "SYR",
    "adm0": "SYR",
+   "iso2": "SY",
    "fips": "SY",
-   "qid": "Q858"
+   "qid": "Q858",
+   "label": [
+    35.01,
+    38.28
+   ]
   },
   "TCA": {
    "name": "Turks and Caicos Is.",
@@ -2108,8 +3153,13 @@
    "sovereign": "United Kingdom",
    "iso3": "TCA",
    "adm0": "TCA",
+   "iso2": "TC",
    "fips": "TK",
-   "qid": "Q18221"
+   "qid": "Q18221",
+   "label": [
+    21.82,
+    -71.75
+   ]
   },
   "TCD": {
    "name": "Chad",
@@ -2118,8 +3168,13 @@
    "sovereign": "Chad",
    "iso3": "TCD",
    "adm0": "TCD",
+   "iso2": "TD",
    "fips": "CD",
-   "qid": "Q657"
+   "qid": "Q657",
+   "label": [
+    15.14,
+    18.65
+   ]
   },
   "TGO": {
    "name": "Togo",
@@ -2128,8 +3183,13 @@
    "sovereign": "Togo",
    "iso3": "TGO",
    "adm0": "TGO",
+   "iso2": "TG",
    "fips": "TO",
-   "qid": "Q945"
+   "qid": "Q945",
+   "label": [
+    8.81,
+    1.06
+   ]
   },
   "THA": {
    "name": "Thailand",
@@ -2138,8 +3198,13 @@
    "sovereign": "Thailand",
    "iso3": "THA",
    "adm0": "THA",
+   "iso2": "TH",
    "fips": "TH",
-   "qid": "Q869"
+   "qid": "Q869",
+   "label": [
+    15.46,
+    101.07
+   ]
   },
   "TJK": {
    "name": "Tajikistan",
@@ -2148,8 +3213,13 @@
    "sovereign": "Tajikistan",
    "iso3": "TJK",
    "adm0": "TJK",
+   "iso2": "TJ",
    "fips": "TI",
-   "qid": "Q863"
+   "qid": "Q863",
+   "label": [
+    38.2,
+    72.59
+   ]
   },
   "TKM": {
    "name": "Turkmenistan",
@@ -2158,8 +3228,13 @@
    "sovereign": "Turkmenistan",
    "iso3": "TKM",
    "adm0": "TKM",
+   "iso2": "TM",
    "fips": "TX",
-   "qid": "Q874"
+   "qid": "Q874",
+   "label": [
+    39.86,
+    58.68
+   ]
   },
   "TLS": {
    "name": "Timor-Leste",
@@ -2168,8 +3243,13 @@
    "sovereign": "East Timor",
    "iso3": "TLS",
    "adm0": "TLS",
+   "iso2": "TL",
    "fips": "TT",
-   "qid": "Q574"
+   "qid": "Q574",
+   "label": [
+    -8.8,
+    125.85
+   ]
   },
   "TON": {
    "name": "Tonga",
@@ -2178,8 +3258,13 @@
    "sovereign": "Tonga",
    "iso3": "TON",
    "adm0": "TON",
+   "iso2": "TO",
    "fips": "TN",
-   "qid": "Q678"
+   "qid": "Q678",
+   "label": [
+    -21.21,
+    -175.16
+   ]
   },
   "TTO": {
    "name": "Trinidad and Tobago",
@@ -2188,8 +3273,13 @@
    "sovereign": "Trinidad and Tobago",
    "iso3": "TTO",
    "adm0": "TTO",
+   "iso2": "TT",
    "fips": "TD",
-   "qid": "Q754"
+   "qid": "Q754",
+   "label": [
+    11,
+    -60.92
+   ]
   },
   "TUN": {
    "name": "Tunisia",
@@ -2198,8 +3288,13 @@
    "sovereign": "Tunisia",
    "iso3": "TUN",
    "adm0": "TUN",
+   "iso2": "TN",
    "fips": "TS",
-   "qid": "Q948"
+   "qid": "Q948",
+   "label": [
+    33.69,
+    9.01
+   ]
   },
   "TUR": {
    "name": "Turkey",
@@ -2208,8 +3303,13 @@
    "sovereign": "Turkey",
    "iso3": "TUR",
    "adm0": "TUR",
+   "iso2": "TR",
    "fips": "TU",
-   "qid": "Q43"
+   "qid": "Q43",
+   "label": [
+    39.35,
+    34.51
+   ]
   },
   "TUV": {
    "name": "Tuvalu",
@@ -2218,8 +3318,13 @@
    "sovereign": "Tuvalu",
    "iso3": "TUV",
    "adm0": "TUV",
+   "iso2": "TV",
    "fips": "TV",
-   "qid": "Q672"
+   "qid": "Q672",
+   "label": [
+    -8.51,
+    179.21
+   ]
   },
   "TWN": {
    "name": "Taiwan",
@@ -2228,8 +3333,13 @@
    "sovereign": "Taiwan",
    "iso3": "TWN",
    "adm0": "TWN",
+   "iso2": "TW",
    "fips": "TW",
-   "qid": "Q865"
+   "qid": "Q865",
+   "label": [
+    23.65,
+    120.87
+   ]
   },
   "TZA": {
    "name": "Tanzania",
@@ -2238,8 +3348,13 @@
    "sovereign": "United Republic of Tanzania",
    "iso3": "TZA",
    "adm0": "TZA",
+   "iso2": "TZ",
    "fips": "TZ",
-   "qid": "Q924"
+   "qid": "Q924",
+   "label": [
+    -6.05,
+    34.96
+   ]
   },
   "UGA": {
    "name": "Uganda",
@@ -2248,8 +3363,13 @@
    "sovereign": "Uganda",
    "iso3": "UGA",
    "adm0": "UGA",
+   "iso2": "UG",
    "fips": "UG",
-   "qid": "Q1036"
+   "qid": "Q1036",
+   "label": [
+    1.97,
+    32.95
+   ]
   },
   "UKR": {
    "name": "Ukraine",
@@ -2258,8 +3378,13 @@
    "sovereign": "Ukraine",
    "iso3": "UKR",
    "adm0": "UKR",
+   "iso2": "UA",
    "fips": "UP",
-   "qid": "Q212"
+   "qid": "Q212",
+   "label": [
+    49.72,
+    32.14
+   ]
   },
   "URY": {
    "name": "Uruguay",
@@ -2268,8 +3393,13 @@
    "sovereign": "Uruguay",
    "iso3": "URY",
    "adm0": "URY",
+   "iso2": "UY",
    "fips": "UY",
-   "qid": "Q77"
+   "qid": "Q77",
+   "label": [
+    -32.96,
+    -55.97
+   ]
   },
   "USA": {
    "name": "United States of America",
@@ -2278,8 +3408,13 @@
    "sovereign": "United States of America",
    "iso3": "USA",
    "adm0": "USA",
+   "iso2": "US",
    "fips": "US",
-   "qid": "Q30"
+   "qid": "Q30",
+   "label": [
+    39.54,
+    -97.48
+   ]
   },
   "UZB": {
    "name": "Uzbekistan",
@@ -2288,8 +3423,13 @@
    "sovereign": "Uzbekistan",
    "iso3": "UZB",
    "adm0": "UZB",
+   "iso2": "UZ",
    "fips": "UZ",
-   "qid": "Q265"
+   "qid": "Q265",
+   "label": [
+    41.69,
+    64.01
+   ]
   },
   "VAT": {
    "name": "Vatican",
@@ -2298,8 +3438,13 @@
    "sovereign": "Vatican",
    "iso3": "VAT",
    "adm0": "VAT",
+   "iso2": "VA",
    "fips": "VT",
-   "qid": "Q237"
+   "qid": "Q237",
+   "label": [
+    41.9,
+    12.45
+   ]
   },
   "VCT": {
    "name": "St. Vin. and Gren.",
@@ -2308,8 +3453,13 @@
    "sovereign": "Saint Vincent and the Grenadines",
    "iso3": "VCT",
    "adm0": "VCT",
+   "iso2": "VC",
    "fips": "VC",
-   "qid": "Q757"
+   "qid": "Q757",
+   "label": [
+    13.09,
+    -61.34
+   ]
   },
   "VEN": {
    "name": "Venezuela",
@@ -2318,8 +3468,13 @@
    "sovereign": "Venezuela",
    "iso3": "VEN",
    "adm0": "VEN",
+   "iso2": "VE",
    "fips": "VE",
-   "qid": "Q717"
+   "qid": "Q717",
+   "label": [
+    7.18,
+    -64.6
+   ]
   },
   "VGB": {
    "name": "British Virgin Is.",
@@ -2328,8 +3483,13 @@
    "sovereign": "United Kingdom",
    "iso3": "VGB",
    "adm0": "VGB",
+   "iso2": "VG",
    "fips": "VI",
-   "qid": "Q25305"
+   "qid": "Q25305",
+   "label": [
+    18.43,
+    -64.64
+   ]
   },
   "VIR": {
    "name": "U.S. Virgin Is.",
@@ -2338,8 +3498,13 @@
    "sovereign": "United States of America",
    "iso3": "VIR",
    "adm0": "VIR",
+   "iso2": "VI",
    "fips": "VQ",
-   "qid": "Q11703"
+   "qid": "Q11703",
+   "label": [
+    17.75,
+    -64.78
+   ]
   },
   "VNM": {
    "name": "Vietnam",
@@ -2348,8 +3513,13 @@
    "sovereign": "Vietnam",
    "iso3": "VNM",
    "adm0": "VNM",
+   "iso2": "VN",
    "fips": "VM",
-   "qid": "Q881"
+   "qid": "Q881",
+   "label": [
+    21.72,
+    105.39
+   ]
   },
   "VUT": {
    "name": "Vanuatu",
@@ -2358,8 +3528,13 @@
    "sovereign": "Vanuatu",
    "iso3": "VUT",
    "adm0": "VUT",
+   "iso2": "VU",
    "fips": "NH",
-   "qid": "Q686"
+   "qid": "Q686",
+   "label": [
+    -15.37,
+    166.91
+   ]
   },
   "WLF": {
    "name": "Wallis and Futuna Is.",
@@ -2368,8 +3543,13 @@
    "sovereign": "France",
    "iso3": "WLF",
    "adm0": "WLF",
+   "iso2": "WF",
    "fips": "WF",
-   "qid": "Q35555"
+   "qid": "Q35555",
+   "label": [
+    -14.29,
+    -178.14
+   ]
   },
   "WSM": {
    "name": "Samoa",
@@ -2378,8 +3558,13 @@
    "sovereign": "Samoa",
    "iso3": "WSM",
    "adm0": "WSM",
+   "iso2": "WS",
    "fips": "WS",
-   "qid": "Q683"
+   "qid": "Q683",
+   "label": [
+    -13.64,
+    -172.44
+   ]
   },
   "XKX": {
    "name": "Kosovo",
@@ -2388,8 +3573,13 @@
    "sovereign": "Kosovo",
    "iso3": "XKX",
    "adm0": "KOS",
+   "iso2": "XK",
    "fips": "KV",
    "qid": "Q1246",
+   "label": [
+    42.59,
+    20.86
+   ],
    "override": "World Bank / EU user-assigned code; ISO has none"
   },
   "YEM": {
@@ -2399,8 +3589,13 @@
    "sovereign": "Yemen",
    "iso3": "YEM",
    "adm0": "YEM",
+   "iso2": "YE",
    "fips": "YM",
-   "qid": "Q805"
+   "qid": "Q805",
+   "label": [
+    15.33,
+    45.87
+   ]
   },
   "ZAF": {
    "name": "South Africa",
@@ -2409,8 +3604,13 @@
    "sovereign": "South Africa",
    "iso3": "ZAF",
    "adm0": "ZAF",
+   "iso2": "ZA",
    "fips": "SF",
-   "qid": "Q258"
+   "qid": "Q258",
+   "label": [
+    -29.71,
+    23.67
+   ]
   },
   "ZMB": {
    "name": "Zambia",
@@ -2419,8 +3619,13 @@
    "sovereign": "Zambia",
    "iso3": "ZMB",
    "adm0": "ZMB",
+   "iso2": "ZM",
    "fips": "ZA",
-   "qid": "Q953"
+   "qid": "Q953",
+   "label": [
+    -14.66,
+    26.4
+   ]
   },
   "ZWE": {
    "name": "Zimbabwe",
@@ -2429,8 +3634,13 @@
    "sovereign": "Zimbabwe",
    "iso3": "ZWE",
    "adm0": "ZWE",
+   "iso2": "ZW",
    "fips": "ZI",
-   "qid": "Q954"
+   "qid": "Q954",
+   "label": [
+    -18.91,
+    29.93
+   ]
   }
  }
 }
