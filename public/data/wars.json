@@ -1280,6 +1280,30 @@
    ]
   },
   {
+   "id": "arab_israeli_1948",
+   "name": "1948 Arab–Israeli War",
+   "start": 1948,
+   "end": 1949,
+   "ongoing": false,
+   "approx": [],
+   "lat": 31.5,
+   "lon": 34.8,
+   "belligerents": [
+    "Israel",
+    "Egypt and Jordan and Syria and Iraq and Lebanon"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/1948_Arab%E2%80%93Israeli_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/1948_Arab%E2%80%93Israeli_War"
+    }
+   ]
+  },
+  {
    "id": "korean_war",
    "name": "Korean War",
    "start": 1950,
@@ -1352,6 +1376,30 @@
    ]
   },
   {
+   "id": "six_day_war",
+   "name": "Six-Day War",
+   "start": 1967,
+   "end": 1967,
+   "ongoing": false,
+   "approx": [],
+   "lat": 30.5,
+   "lon": 33.5,
+   "belligerents": [
+    "Israel",
+    "Egypt and Jordan and Syria"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Six-Day_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Six-Day_War"
+    }
+   ]
+  },
+  {
    "id": "nigerian_civil_war",
    "name": "Nigerian Civil War",
    "start": 1967,
@@ -1372,6 +1420,30 @@
     {
      "label": "Wikidata",
      "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Nigerian_Civil_War"
+    }
+   ]
+  },
+  {
+   "id": "yom_kippur_war",
+   "name": "Yom Kippur War",
+   "start": 1973,
+   "end": 1973,
+   "ongoing": false,
+   "approx": [],
+   "lat": 30.3,
+   "lon": 32.4,
+   "belligerents": [
+    "Israel",
+    "Egypt and Syria"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yom_Kippur_War"
+    },
+    {
+     "label": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Yom_Kippur_War"
     }
    ]
   },
