@@ -1,0 +1,27 @@
+# One-off, read-only count of wars and armed conflicts in Wikidata (PLAN.md M3b notes).
+# Run by hand: Actions, Count conflicts in Wikidata, Run workflow. The report appears in
+# the run's summary. It never commits, never opens a pull request and never runs on pushes.
+name: Count conflicts in Wikidata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  count:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Count
+        run: node scripts/count-conflicts.mjs
