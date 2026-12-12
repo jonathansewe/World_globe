@@ -241,6 +241,23 @@ Researched 2026-12-12. This container can't reach `gibs.earthdata.nasa.gov`, so 
 - **Data use 📄:** the Earthdata data use policy says NASA-led mission data are CC0 unless marked otherwise, and asks users to cite the data. GIBS asks for the acknowledgement "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)." The About page carries it.
 - **Known limit:** globe.gl hides the base sphere while its tile engine is on, so a tile that fails mid-session leaves a dark square. The site checks one tile before switching and falls back to the single image when GIBS can't be reached.
 
+## 11. Live TV (M8): how an entry is verified
+
+Written 2026-12-12. The site plays live TV only from `data-src/tv-embeds.json`, and only entries the owner has checked by hand reach `public/data/tv-embeds.json` (`scripts/build-tv-embeds.mjs` drops the rest and lists why). On 2026-12-12 the file has **0 entries**: none has been checked yet.
+
+**Facts behind the design:**
+- **YouTube video embeds 📄** are YouTube's documented way to embed. An embed by channel id (`embed/live_stream?channel=UC…`) is widely used but **undocumented by YouTube and reported as unreliable** ⚠️, so a video id is preferred and a channel id is a fallback only.
+- **Privacy-enhanced mode 📄:** `youtube-nocookie.com` is YouTube's privacy-enhanced embed domain. It reduces tracking but doesn't mean "no cookies" at all, so the player is created only when the visitor presses Play.
+- **Streams ⚠️:** legality depends on each stream. iptv-org's lists have carried unauthorized streams (a Warner Bros. takedown in 2024–2025 was reported), so iptv-org is never the proof; the broadcaster's own page is.
+- **Weekly check:** `scripts/check-tv-embeds.mjs` (in `tv-links.yml`) requests each proof page, asks YouTube's oEmbed endpoint whether each video is still public and embeddable, and requests each stream; problems open an issue.
+
+**How the owner adds one (about 5 minutes each):**
+1. On the broadcaster's **own website**, find the page that links to its YouTube channel or live stream. That page's address is `proofUrl`.
+2. Tier 2: open the live video on YouTube from that link and copy the 11 characters after `watch?v=` into `youtubeVideoId`. (Live video ids change when a stream restarts; the weekly check flags dead ones.)
+3. Tier 3: copy the stream address the broadcaster publishes into `streamUrl` (https only).
+4. Set `country` (join key, e.g. `FRA`), `name`, `id` (lower case, dashes), `tier`, and `verifiedByHand` to today's date (YYYY-MM-DD).
+5. Run `node scripts/build-tv-embeds.mjs`, then `npm run validate`, and commit both files.
+
 ---
 
 ## Attribution the site must display

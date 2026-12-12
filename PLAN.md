@@ -184,7 +184,7 @@ Added 2026-11-27 at the user's request. Built only after M3 is done, because it 
 
 **Acceptance checks**
 - [x] `tv.json` contains zero NSFW, blocklisted or closed channels, and zero `http://` links (the validator checks each). *(2026-12-09: `npm run validate` passes. 1675 channels in 216 countries, 142 KB.)*
-- [x] No `<video>`/`<iframe>`/hls player exists in the codebase (grep check in CI). *(2026-12-09: the validator blocks them, and a grep of `public/index.html` and `public/src` finds none.)*
+- [x] *(Changed 2026-12-12 for M8, was: "No `<video>`/`<iframe>`/hls player exists in the codebase (grep check in CI).")* Players exist only in `public/src/player.js` and only for owner-verified entries (validator). *(2026-12-09: the validator blocks them, and a grep of `public/index.html` and `public/src` finds none.)*
 - [ ] ≥ 50 countries have at least one allowlisted public broadcaster, each verified by hand with the date recorded. *(**Not met.** 57 countries have an allowlisted broadcaster, but `verifiedByHand` is null for all of them. Only a person can open each link and record the date, so Jonathan needs to do that.)*
 - [ ] The link check runs green, or the issues it opens are triaged. *(Pending: `tv-links.yml` first runs on `main`.)*
 - [x] The About page lists every source with its license and the required attributions (World Bank, GDELT, GPL notice). *(2026-12-09: smoke test.)*
@@ -230,7 +230,11 @@ Owner decision 2026-12-12: no Google Photorealistic 3D tiles (they need a paid k
 
 ## M8: Live TV (links, official embeds, verified streams)
 
-Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.** It changes a rule set in M6 (links only, no player), so the M6 check and RULES E61/E68 change with it.
+Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.**
+
+> **Status (2026-12-12): built, 0 entries verified; 6 of 8 checks pass.** Open: the owner's hand checks (at least 10 YouTube entries), and the weekly check's first run on `main`.
+
+It changes a rule set in M6 (links only, no player), so the M6 check and RULES E61/E68 change with it.
 
 **Three tiers, in this order:**
 1. **Links out (kept from M6).** Every channel keeps its link to the official website.
@@ -246,14 +250,14 @@ Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.*
 - About explains the three tiers and that the site hosts no video.
 
 **Acceptance checks**
-- [ ] Every embed and stream in `tv.json` has a proof URL on the broadcaster's own site and an owner `verifiedByHand` date (validator).
-- [ ] No `<iframe>` points anywhere except `youtube-nocookie.com/embed/`, and no stream URL appears that isn't in `tv-embeds.json` (validator).
-- [ ] Nothing plays or loads from YouTube or a stream host until the visitor presses Play (network log in the smoke test).
+- [x] Every embed and stream in `tv.json` has a proof URL on the broadcaster's own site and an owner `verifiedByHand` date (validator). *(2026-12-12: entries live in `public/data/tv-embeds.json`, not `tv.json`, to keep `tv.json` under its budget. The validator rebuilds it and fails on any entry without both.)*
+- [x] No `<iframe>` points anywhere except `youtube-nocookie.com/embed/`, and no stream URL appears that isn't in `tv-embeds.json` (validator). *(2026-12-12: players may exist only in `public/src/player.js`, which may only embed `https://www.youtube-nocookie.com/embed/`; streams come only from the data file.)*
+- [x] Nothing plays or loads from YouTube or a stream host until the visitor presses Play (network log in the smoke test). *(2026-12-12: smoke test with fixture entries, 0 requests before Play; the player code itself loads only for countries with entries.)*
 - [ ] At least 10 tier-2 embeds are verified by the owner, with dates.
-- [ ] Dead embeds and streams are listed by the weekly check and hidden from the panel.
-- [ ] Keyboard and screen readers can reach and use the Play and Stop controls; video has no autoplay.
-- [ ] Initial page weight is unchanged (≤ 1.5 MB gzipped).
-- [ ] M6's check "No `<video>`/`<iframe>`/hls player exists" is marked *Changed 2026-12-12 for M8, was: "No `<video>`/`<iframe>`/hls player exists in the codebase (grep check in CI)"* in the same pull request that builds M8.
+- [ ] Dead embeds and streams are listed by the weekly check and hidden from the panel. *(Partly: `check-tv-embeds.mjs` lists them and opens an issue; hiding is done by the owner removing the entry, not automatically. First run pending on `main`.)*
+- [x] Keyboard and screen readers can reach and use the Play and Stop controls; video has no autoplay. *(2026-12-12: smoke test plays and stops with Enter; buttons are labelled "Watch <name> live" / "Stop <name>"; the validator fails on `autoplay` in `player.js`.)*
+- [x] Initial page weight is unchanged (≤ 1.5 MB gzipped). *(2026-12-12: validator 0.69 MB; `player.js` loads on demand.)*
+- [x] M6's check "No `<video>`/`<iframe>`/hls player exists" is marked *Changed 2026-12-12 for M8, was: "No `<video>`/`<iframe>`/hls player exists in the codebase (grep check in CI)"* in the same pull request that builds M8.
 
 ---
 

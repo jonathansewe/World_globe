@@ -195,3 +195,10 @@ footer { bottom: auto; top: 10px; }
   #hover-label { top: 40px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); }
   #viewbar label { display: none; }
 }
+
+/* M8: live TV */
+#panel-tv-live { list-style: none; padding: 0; margin: 0 0 10px; }
+#panel-tv-live li { margin-bottom: 10px; }
+.live-btn { margin-top: 4px; min-height: 36px; padding: 4px 12px; border: 1px solid #34465c; border-radius: 6px; background: #1a2636; color: inherit; cursor: pointer; }
+.live-btn:focus-visible { outline: 2px solid #ffb45a; outline-offset: 2px; }
+.live-player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin-top: 6px; background: #000; }

@@ -1,0 +1,5 @@
+{
+ "source": "data-src/tv-embeds.json, entries verified by hand by the site owner",
+ "rule": "Tier 2: official YouTube live stream. Tier 3: free stream published by the broadcaster itself. Each has a proof page on the broadcaster's own site.",
+ "countries": {}
+}

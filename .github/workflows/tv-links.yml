@@ -42,3 +42,19 @@ jobs:
           else
             gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="${TITLE}" -F body=@tv-link-report.md --jq '"Opened issue #\(.number)"'
           fi
+      - name: Check verified live TV entries (PLAN M8)
+        id: live
+        run: node scripts/check-tv-embeds.mjs
+      - name: Open or update the live TV issue
+        if: steps.live.outputs.dead != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Live TV check: entries to fix"
+          NUM=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&per_page=100" --jq ".[] | select(.title == \"${TITLE}\") | .number" | head -1)
+          if [ -n "$NUM" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/${NUM}" -F body=@tv-embeds-report.md >/dev/null
+            echo "Updated issue #${NUM}"
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="${TITLE}" -F body=@tv-embeds-report.md --jq '"Opened issue #\(.number)"'
+          fi

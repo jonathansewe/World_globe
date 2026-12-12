@@ -491,6 +491,7 @@ async function start() {
 
   const closePanel = () => {
     $('panel').hidden = true;
+    $('panel-tv-live').replaceChildren(); // removes any live player, which stops it
     selected = null;
     openWar = null;
     focusedKey = null;
@@ -772,6 +773,7 @@ async function start() {
 
   // ---- M6: TV channels, links only ------------------------------------------------
   let tvData; // Promise of data/tv.json, loaded the first time a panel opens
+  let liveData; // Promise of data/tv-embeds.json (M8), loaded with it
   let tvTicket = 0;
   async function renderTv(key, name) {
     const ticket = ++tvTicket;
@@ -781,8 +783,25 @@ async function start() {
     $('panel-tv').hidden = false;
     note.textContent = 'Loading channels…';
     tvData ??= getJSON('data/tv.json').catch(() => null);
-    const tv = await tvData;
+    liveData ??= getJSON('data/tv-embeds.json').catch(() => null); // M8, verified live TV
+    const [tv, live] = await Promise.all([tvData, liveData]);
     if (ticket !== tvTicket) return;
+    // M8: verified live channels first. The player module loads only if there are any.
+    const liveList = $('panel-tv-live');
+    liveList.replaceChildren();
+    const lives = live?.countries?.[key] ?? [];
+    liveList.hidden = !lives.length;
+    if (lives.length) {
+      const { liveControls } = await import('./player.js');
+      if (ticket !== tvTicket) return;
+      for (const e of lives) {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = e.n;
+        li.append(strong, liveControls(e));
+        liveList.append(li);
+      }
+    }
     const channels = tv?.countries?.[key] ?? [];
     if (!tv) { note.textContent = 'The channel list is unavailable right now.'; return; }
     if (!channels.length) { note.textContent = `No channel with an https website is listed for ${name}.`; return; }

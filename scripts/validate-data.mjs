@@ -203,15 +203,36 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   console.log(`TV: ${entries} channels in ${Object.keys(tv.countries).length} countries, ${(bytes / 1024).toFixed(0)} KB; public broadcasters in ${new Set(allow.map((a) => a.country)).size} countries, verified by hand in ${verified.size} (PLAN M6 asks for 50).`);
 }
 
-// M6: no video player anywhere in the site or the scripts (links out only).
+// M6/M8: players exist only in public/src/player.js, and only for verified entries.
+// (Changed 2026-12-12 for M8, was: "no video player anywhere in the site or the scripts".)
 {
-  const files = [...uiFiles, ...codeFiles];
+  const files = [...uiFiles, ...codeFiles].filter((f) => f !== 'public/src/player.js');
   const playerHits = [];
   for (const f of new Set(files)) {
     const t = await readFile(f, 'utf8');
     if (/<\s*(video|iframe)\b|createElement\(\s*['"](video|iframe)['"]|\bhls(\.min)?\.js\b|\bHls\s*\(|\.m3u8\b/i.test(t)) playerHits.push(f);
   }
-  check(playerHits.length === 0, `A video/iframe/HLS player appears in: ${playerHits.join(', ')}`);
+  check(playerHits.length === 0, `A video/iframe/HLS player appears outside public/src/player.js: ${playerHits.join(', ')}`);
+  const player = await readFile('public/src/player.js', 'utf8');
+  const iframeOrigins = [...player.matchAll(/https:\/\/[a-z0-9.-]+\/[a-z]*/gi)].map((m) => m[0]);
+  check(iframeOrigins.every((u) => u === 'https://www.youtube-nocookie.com/embed'), `player.js may only embed https://www.youtube-nocookie.com/embed/, found: ${iframeOrigins.join(', ')}`);
+  check(!/\bhls(\.min)?\.js\b|\bHls\s*\(|<script/i.test(player), 'player.js must not load a player library (PLAN M8: pin, vendor and license-check one first)');
+  check(!/autoplay/i.test(player), 'player.js must not autoplay');
+}
+
+// M8: tv-embeds.json is exactly a fresh build of data-src/tv-embeds.json, and every entry
+// on the site has a proof page and an owner verification date.
+{
+  const { build } = await import('./build-tv-embeds.mjs');
+  const src = JSON.parse(await readFile('data-src/tv-embeds.json', 'utf8'));
+  const idx = JSON.parse(await readFile('public/data/country-index.json', 'utf8'));
+  const { data, dropped } = build(src, new Set(Object.keys(idx.countries)));
+  const shipped = await readFile('public/data/tv-embeds.json', 'utf8');
+  check(shipped === `${JSON.stringify(data, null, 1)}\n`, 'public/data/tv-embeds.json does not match a fresh build: run node scripts/build-tv-embeds.mjs');
+  const all = Object.values(JSON.parse(shipped).countries).flat();
+  check(all.every((e) => /^https:/.test(e.proof) && /^\d{4}-\d{2}-\d{2}$/.test(e.verified)), 'tv-embeds.json has an entry without a proof page or verification date');
+  const t2 = all.filter((e) => e.tier === 2).length;
+  console.log(`Live TV: ${all.length} verified entries (${t2} YouTube, ${all.length - t2} streams), ${dropped.length} dropped as unverified or invalid (PLAN M8 asks for 10 YouTube).`);
 }
 
 // Cloudflare _headers: "*" matches "/" too, and overlapping rules join Cache-Control values
