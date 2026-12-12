@@ -230,6 +230,8 @@ try {
     const marker = wp.locator('.war-marker[aria-label^="War: Korean War"]');
     check('M3b: markers are buttons with a screen-reader label', await marker.count() === 1 && await marker.evaluate((b) => b.tagName === 'BUTTON'), await marker.getAttribute('aria-label'));
     await marker.click();
+    // Resume the loop: the sweep below compares frames with the globe rendering, as before.
+    await wp.evaluate(() => window.__worldGlobe.globe.resumeAnimation());
     const title = await wp.locator('#panel-name').textContent();
     const srcLinks = await wp.locator('#panel-codes a').evaluateAll((as) => as.map((a) => [a.href, a.rel]));
     check('M3b: clicking a marker opens the war with its sources', title === 'Korean War' && srcLinks.length === 2 && srcLinks.some(([h]) => h.startsWith('https://en.wikipedia.org/wiki/Korean_War')) && srcLinks.some(([h]) => h.startsWith('https://www.wikidata.org/')) && srcLinks.every(([, r]) => r.includes('noopener')), `${title} ${srcLinks.map((l) => l[0]).join(' ')}`);
