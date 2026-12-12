@@ -176,6 +176,47 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   console.log(`Wars: ${wars.length} wars, ${(gz / 1024).toFixed(1)} KB gzipped (limit 100).`);
 }
 
+// M9: all recorded wars from Wikidata, in century files. Optional until the first refresh
+// has run; once the folder exists, every rule below applies.
+{
+  const dir = 'public/data/conflicts';
+  let names = null;
+  try { names = await readdir(dir); } catch { /* no data yet */ }
+  if (names) {
+    const index = JSON.parse(await readFile(`${dir}/index.json`, 'utf8'));
+    check(index.license === 'CC0-1.0', 'conflicts/index.json: license must be CC0-1.0 (Wikidata)');
+    check(Array.isArray(index.fields) && index.fields.join() === 'qid,title,start,end,lat,lon,kind,links', 'conflicts/index.json: unexpected field list');
+    const ids = new Set();
+    let gzTotal = 0;
+    let maxGz = 0;
+    for (const [c, n] of Object.entries(index.centuries)) {
+      const text = await readFile(`${dir}/${c}.json`, 'utf8');
+      const file = JSON.parse(text);
+      const gz = gzipSync(text).length;
+      gzTotal += gz;
+      maxGz = Math.max(maxGz, gz);
+      check(file.century === Number(c), `conflicts/${c}.json: century mismatch`);
+      check(file.wars.length === n, `conflicts/${c}.json: ${file.wars.length} wars, index says ${n}`);
+      check(gz <= 40 * 1024, `conflicts/${c}.json is ${(gz / 1024).toFixed(1)} KB gzipped (limit 40)`);
+      for (const [qid, title, start, end, lat, lon, kind, links] of file.wars) {
+        const at = `conflicts/${c}.json Q${qid}`;
+        check(Number.isInteger(qid) && qid > 0 && typeof title === 'string' && title.length > 0, `${at}: bad id or title`);
+        check(Number.isInteger(start) && start >= 600 && start <= new Date().getUTCFullYear() + 1, `${at}: bad start year ${start}`);
+        check(end === null || (Number.isInteger(end) && end >= start), `${at}: end ${end} before start ${start}`);
+        check(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, `${at}: point outside valid range`);
+        check(kind === 0 || kind === 1, `${at}: kind must be 0 or 1`);
+        check(Number.isInteger(links) && links >= 0, `${at}: bad sitelink count`);
+        const last = end ?? start;
+        check(Math.floor(start / 100) * 100 <= Number(c) && Number(c) <= Math.floor(last / 100) * 100, `${at}: sits in the wrong century file`);
+      }
+      for (const w of file.wars) ids.add(w[0]);
+    }
+    check(ids.size === index.total, `conflicts: ${ids.size} distinct wars, index says ${index.total}`);
+    check(gzTotal <= 400 * 1024, `conflicts: ${(gzTotal / 1024).toFixed(0)} KB gzipped in all (limit 400)`);
+    console.log(`Conflicts: ${index.total} wars in ${Object.keys(index.centuries).length} century files, ${(gzTotal / 1024).toFixed(0)} KB gzipped in all, largest file ${(maxGz / 1024).toFixed(1)} KB.`);
+  }
+}
+
 // M6: TV channels. Links only; the site never plays video.
 {
   const tv = JSON.parse(await readFile('public/data/tv.json', 'utf8'));

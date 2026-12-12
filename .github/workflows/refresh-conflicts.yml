@@ -1,0 +1,90 @@
+# Refreshes public/data/conflicts/ (all recorded wars, from Wikidata; PLAN.md M9).
+#
+# Runs only on main, by hand (Actions, Refresh conflicts, Run workflow) and then weekly.
+# Any change goes to the branch data/conflicts-refresh and a pull request is opened, so a
+# person reviews the diff before it ships. Wikidata is open to edits, so this guards
+# against vandalism (same gate as the leaders refresh, PLAN.md M4).
+#
+# Opening the pull request needs the repository setting
+#   Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
+# Without it the job still pushes the branch and prints a link; the run does not fail.
+name: Refresh conflicts (Wikidata)
+
+on:
+  schedule:
+    - cron: '23 5 * * 4' # Thursdays 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-conflicts-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dev dependencies (no browsers needed here)
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Unit test the transform
+        run: node --test tests/conflicts-data.test.mjs
+      - name: Fetch wars from Wikidata
+        run: node scripts/fetch-conflicts.mjs | tee fetch-log.txt
+      - name: Validate all data
+        run: node scripts/validate-data.mjs | tee validate-log.txt
+      - name: Commit or open a review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s public/data/conflicts/index.json || { echo "::error::conflicts/index.json was not created"; exit 1; }
+          if [ -z "$(git status --porcelain -- public/data/conflicts)" ]; then
+            echo "No change; nothing to do."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/conflicts
+
+          BRANCH=data/conflicts-refresh
+          git checkout -B "$BRANCH"
+          git commit -m "Refresh recorded wars from Wikidata ($(date -u +%F))"
+          git push --force origin "$BRANCH"
+          OPEN=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq 'length')
+          if [ "$OPEN" != "0" ]; then
+            echo "Review pull request already open; its branch was updated."
+            exit 0
+          fi
+          {
+            echo "Automated refresh of the recorded wars from Wikidata (PLAN.md M9)."
+            echo
+            echo "**Review the diff before merging**: Wikidata is open to edits. Check that the number of wars did not drop or jump, and spot-check a few new titles."
+            echo
+            echo '```'
+            cat fetch-log.txt
+            echo
+            grep -E '^Conflicts:' validate-log.txt || true
+            echo '```'
+          } > body.md
+          if ! gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Refresh recorded wars from Wikidata ($(date -u +%F))" \
+               -f head="$BRANCH" -f base=main -F body=@body.md; then
+            LINK="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCH}"
+            echo "::warning::Could not open the pull request. Enable 'Allow GitHub Actions to create and approve pull requests' in the repository's Actions settings, or open it by hand: ${LINK}"
+            echo "### Review branch pushed, pull request not opened" >> "$GITHUB_STEP_SUMMARY"
+            echo "Open it by hand: ${LINK}" >> "$GITHUB_STEP_SUMMARY"
+          fi
