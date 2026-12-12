@@ -68,3 +68,22 @@ test('re-check finds channels that became NSFW, blocklisted, closed or disappear
   const problems = dataProblems(tv, channels, [{ channel: 'b.de' }]);
   assert.deepEqual(problems, ['DEU a.de: nsfw', 'DEU b.de: blocklist', 'DEU c.de: closed', 'DEU gone.de: no longer in the iptv-org database']);
 });
+
+test('the shipped tv.json links to none of the owner-excluded channels, and the exclusion list has no duplicates', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const allow = JSON.parse(await readFile(new URL('../data-src/tv-allowlist.json', import.meta.url), 'utf8'));
+  const tv = JSON.parse(await readFile(new URL('../public/data/tv.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(allow.excludeChannels).size, allow.excludeChannels.length, 'duplicate ids in excludeChannels');
+  const excluded = new Set(allow.excludeChannels);
+  const leaked = Object.values(tv.countries).flat().filter((c) => excluded.has(c.id)).map((c) => c.id);
+  assert.deepEqual(leaked, []);
+});
+
+test('an allowlisted channel that is also owner-excluded is reported, not linked', () => {
+  const { data, report } = buildTv({
+    channels: [ch('a.de', 'DE')], blocklist: [], countries,
+    allowlist: [{ country: 'DE', channel: 'a.de', url: 'https://a.de/' }], exclude: ['a.de'],
+  });
+  assert.deepEqual(data.countries, {});
+  assert.equal(report.allowlistProblems.length, 1);
+});
