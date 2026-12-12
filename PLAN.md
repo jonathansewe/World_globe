@@ -202,7 +202,11 @@ Not a milestone: fixes the owner asked for after looking at the site.
 
 ## M7: Zoomable satellite imagery (NASA GIBS)
 
-Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.** Owner decision 2026-12-12: no Google Photorealistic 3D tiles (they need a paid key, which the no-keys rule forbids).
+Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.**
+
+> **Status (2026-12-12): built; 5 of 8 checks pass. Open: the three-zoom screenshots need the CI artifacts, and the real-phone check needs the owner.** The date check doesn't apply to the chosen layer (see below).
+
+Owner decision 2026-12-12: no Google Photorealistic 3D tiles (they need a paid key, which the no-keys rule forbids).
 
 **Why:** the satellite style added on 2026-12-11 is one 4096 px image, so it blurs when you zoom in. NASA's Global Imagery Browse Services (GIBS) serve satellite imagery as map tiles at many zoom levels, with no key, so the globe can load sharper tiles as you zoom.
 
@@ -215,13 +219,13 @@ Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.*
 - The legend and About credit NASA GIBS and name the layer and the imagery date.
 
 **Acceptance checks**
-- [ ] DATA_SOURCES.md has the GIBS section with the layer, tile matrix set, date rule, license, credit and CORS result, every item tagged.
-- [ ] No key, token or account is used for GIBS (grep check, RULES G1).
+- [x] DATA_SOURCES.md has the GIBS section with the layer, tile matrix set, date rule, license, credit and CORS result, every item tagged. *(2026-12-12: section 10, facts from `scripts/check-gibs.mjs` in CI.)*
+- [x] No key, token or account is used for GIBS (grep check, RULES G1). *(2026-12-12: the tile URL in `config.js` has no key; CI got HTTP 200 without one.)*
 - [ ] Zooming from the whole globe down to a city loads sharper tiles than the 4096 px image (screenshots at three zoom levels in the pull request).
-- [ ] Picking another style stops tile requests (network log shows no GIBS requests after switching away).
-- [ ] With GIBS blocked (mocked failure in the smoke test), the globe falls back to the single image and shows a short message; no page errors.
-- [ ] Initial page weight is unchanged (≤ 1.5 MB gzipped): nothing from GIBS loads until the style is picked.
-- [ ] The imagery date shown to the visitor matches the date in the tile URL.
+- [x] Picking another style stops tile requests (network log shows no GIBS requests after switching away). *(2026-12-12: smoke test "switching away stops GIBS requests", 0 new requests.)*
+- [x] With GIBS blocked (mocked failure in the smoke test), the globe falls back to the single image and shows a short message; no page errors. *(2026-12-12: smoke test.)*
+- [x] Initial page weight is unchanged (≤ 1.5 MB gzipped): nothing from GIBS loads until the style is picked. *(2026-12-12: validator 0.69 MB; smoke test "no GIBS request until the style is picked".)*
+- [ ] The imagery date shown to the visitor matches the date in the tile URL. *(Doesn't apply as built, proposed change: the chosen layer has no date, so the legend says "a fixed mosaic, not a single day". If a dated layer is added later, this check applies to it. Needs the owner's OK.)*
 - [ ] Checked on a real phone by the owner for smoothness, with the date recorded.
 
 ## M8: Live TV (links, official embeds, verified streams)

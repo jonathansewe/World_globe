@@ -2,7 +2,7 @@
 // the historical borders time slider (M3), current leaders (M4) and news headlines (M5).
 // globe.gl is loaded as a classic script before this module and exposes window.Globe.
 
-import { SITE_NAME } from './config.js';
+import { SITE_NAME, GIBS_WMTS_ROOT, GIBS_LAYER, GIBS_TILE_MATRIX_SET, GIBS_MAX_LEVEL } from './config.js';
 
 const COLORS = {
   ocean: '#0b2545',
@@ -26,6 +26,19 @@ const SAT = {
   fillAlpha: 0.55,
 };
 // Phones get the 2048 px image (about 0.3 MB), wider screens the 4096 px one (about 1.1 MB).
+// M7: one GIBS tile URL. globe.gl's tile engine asks for (x, y, level) in Web Mercator.
+const gibsTile = (x, y, level) => `${GIBS_WMTS_ROOT}/${GIBS_LAYER}/default/default/${GIBS_TILE_MATRIX_SET}/${level}/${y}/${x}.jpg`;
+// Loads one tile the way WebGL will (cross-origin), to learn whether GIBS can be used at all.
+function probeGibs(timeoutMs = 15000) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    const timer = setTimeout(() => { img.src = ''; resolve(false); }, timeoutMs);
+    img.onload = () => { clearTimeout(timer); resolve(true); };
+    img.onerror = () => { clearTimeout(timer); resolve(false); };
+    img.src = gibsTile(0, 0, 0);
+  });
+}
 const textureUrl = () => (Math.min(screen.width, screen.height) <= 600
   ? 'textures/earth-blue-marble-2048.jpg' : 'textures/earth-blue-marble-4096.jpg');
 // '#rrggbb' or 'hsla(h, s, l, a)' with a new alpha.
@@ -265,7 +278,7 @@ async function start() {
 
   let mode = 'present'; // or a snapshot year (number)
   let colorBy = 'none';
-  let view = 'flat'; // or 'satellite'
+  let view = 'flat'; // 'satellite' (one NASA image) or 'gibs' (NASA GIBS tiles, M7)
   let viewTicket = 0;
   let breaks = null;
   let hovered = null;
@@ -287,12 +300,12 @@ async function start() {
   };
   const baseColor = (f) => {
     const c = flatColor(f);
-    if (view !== 'satellite') return c;
+    if (view === 'flat') return c;
     if (c === COLORS.land) return SAT.land;
     if (c === COLORS.noData) return SAT.noData;
     return withAlpha(c, SAT.fillAlpha);
   };
-  const pal = () => (view === 'satellite' ? SAT : COLORS);
+  const pal = () => (view === 'flat' ? COLORS : SAT);
   const capColor = (f) => (f === selected ? pal().selected : f === hovered ? pal().hover : baseColor(f));
   const altitude = (f) => (f === selected || f === hovered ? 0.012 : 0.006);
   // Approximate historical borders get a fainter edge than borders set by treaty.
@@ -507,7 +520,7 @@ async function start() {
   }
   function renderLegend() {
     const legend = $('legend');
-    const sat = view === 'satellite';
+    const sat = view !== 'flat';
     const parts = [];
     if (mode !== 'present') {
       parts.push(legendText('small', `Borders of ${mode}`));
@@ -536,7 +549,8 @@ async function start() {
     if (wars.length && toggle.checked) {
       parts.push(legendRow('Red dot: a major war in the chosen year', { background: '#ff6b5a', border: '2px solid #fff', borderRadius: '50%' }));
     }
-    if (sat) parts.push(legendText('small muted', 'Satellite image: NASA Blue Marble (credit: NASA). A still image, not a live view.'));
+    if (view === 'satellite') parts.push(legendText('small muted', 'Satellite image: NASA Blue Marble (credit: NASA). A still image, not a live view.'));
+    if (view === 'gibs') parts.push(legendText('small muted', 'Zoomable imagery: NASA GIBS, "Blue Marble, shaded relief and bathymetry". A fixed mosaic, not a single day and not live. Zoom in for more detail (up to about 600 m per pixel).'));
     legend.replaceChildren(...parts);
     legend.hidden = false;
   }
@@ -555,11 +569,10 @@ async function start() {
 
   // ---- Map style: flat colours or the NASA satellite image ----------------------------
   // The image is fetched only when the satellite style is first picked.
-  function setView(value) {
-    view = value === 'satellite' ? 'satellite' : 'flat';
-    $('view').value = view;
-    const mat = globe.globeMaterial();
+  function setView(value, note = '') {
+    const want = ['satellite', 'gibs'].includes(value) ? value : 'flat';
     const ticket = ++viewTicket;
+    const mat = globe.globeMaterial();
     // globe.gl swaps the texture and the material colour asynchronously (it sets
     // mat.color to null while an image is shown), so wait a few frames for its result.
     const waitFor = (test, done, frames = 600) => {
@@ -568,11 +581,33 @@ async function start() {
       else if (frames > 0) requestAnimationFrame(() => waitFor(test, done, frames - 1));
       else done(true);
     };
-    if (view === 'satellite') {
-      status('Loading the satellite image…');
-      const before = mat.map;
-      globe.globeImageUrl(textureUrl());
-      waitFor(() => mat.map && mat.map !== before, (timedOut) => status(timedOut ? 'The satellite image is taking long to load…' : ''));
+    // Leaving the tile view: stop the tile engine so no more GIBS requests are made.
+    if (view === 'gibs' && want !== 'gibs') {
+      globe.globeTileEngineUrl(null);
+      globe.globeTileEngineClearCache();
+    }
+    view = want;
+    $('view').value = view;
+    if (view === 'gibs') {
+      status('Checking NASA GIBS…');
+      probeGibs().then((ok) => {
+        if (ticket !== viewTicket) return;
+        if (!ok) {
+          setView('satellite', 'NASA GIBS can\'t be reached right now, so the single satellite image is shown instead.');
+          return;
+        }
+        status('');
+        globe.globeTileEngineMaxLevel(GIBS_MAX_LEVEL).globeTileEngineUrl(gibsTile);
+      });
+    } else if (view === 'satellite') {
+      if (globe.globeImageUrl() === textureUrl() && mat.map) {
+        status(note); // already loaded earlier in this visit
+      } else {
+        status('Loading the satellite image…');
+        const before = mat.map;
+        globe.globeImageUrl(textureUrl());
+        waitFor(() => mat.map && mat.map !== before, (timedOut) => status(timedOut ? 'The satellite image is taking long to load…' : note));
+      }
     } else {
       status('');
       globe.globeImageUrl(null);
@@ -827,14 +862,15 @@ async function start() {
     if (focusedKey && !$('panel').hidden) p.set('country', focusedKey);
     const y = Number(slider.value);
     if (y < PRESENT) p.set('year', String(y));
-    if (view === 'satellite') p.set('view', 'satellite');
+    if (view !== 'flat') p.set('view', view);
     const h = p.toString();
     // window.history: inside start(), "history" is the borders index.
     if (h !== location.hash.slice(1)) window.history.replaceState(null, '', h ? `#${h}` : `${location.pathname}${location.search}`);
   }
   async function applyHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    if (p.get('view') === 'satellite' && view !== 'satellite') setView('satellite');
+    const v = p.get('view');
+    if ((v === 'satellite' || v === 'gibs') && v !== view) setView(v);
     if (!p.has('country') && !p.has('year')) return;
     applyingHash = true;
     try {

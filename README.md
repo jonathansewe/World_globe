@@ -87,4 +87,4 @@ Third-party data keeps its own license, and the site credits each one: World Ban
 
 ## Attribution
 
-World Bank, World Development Indicators (CC BY 4.0) · The GDELT Project · Wikidata · Natural Earth · historical-basemaps by André Ourednik and contributors (GPL-3.0) · iptv-org · globe.gl by Vasco Asturiano · NASA Blue Marble (satellite style).
+World Bank, World Development Indicators (CC BY 4.0) · The GDELT Project · Wikidata · Natural Earth · historical-basemaps by André Ourednik and contributors (GPL-3.0) · iptv-org · globe.gl by Vasco Asturiano · NASA Blue Marble (satellite style) · NASA GIBS, part of NASA ESDIS (zoomable satellite style).
