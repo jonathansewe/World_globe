@@ -650,6 +650,7 @@ async function start() {
     const target = snapshotFor(y);
     const label = target === 'present' ? 'Present day' : String(y);
     $('year-label').textContent = label;
+    if (document.activeElement !== $('year-input')) $('year-input').value = String(y);
     slider.setAttribute('aria-valuetext', target === 'present' ? 'Present day' : `Year ${y}, showing borders of ${target}`);
     $('snapshot-note').textContent = target === 'present'
       ? 'Borders: Natural Earth (2022)'
@@ -684,19 +685,42 @@ async function start() {
   }
 
   slider.addEventListener('input', () => setYear(Number(slider.value)));
-  // Arrow keys step one snapshot, Home/End jump to the first map and the present.
+  // Keys: arrows step one year, Shift+arrow and PageUp/PageDown ten years, Home/End jump to
+  // the first map and the present. The "Map" buttons jump to the previous or next border map.
+  const clampYear = (y) => Math.max(Number(slider.min), Math.min(PRESENT, y));
   slider.addEventListener('keydown', (e) => {
-    const s = stops();
     const cur = Number(slider.value);
+    const step = e.shiftKey ? 10 : 1;
     let next = null;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = s.find((y) => y > cur) ?? PRESENT;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = [...s].reverse().find((y) => y < cur) ?? s[0];
-    else if (e.key === 'Home') next = s[0];
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = cur + step;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = cur - step;
+    else if (e.key === 'PageUp') next = cur + 10;
+    else if (e.key === 'PageDown') next = cur - 10;
+    else if (e.key === 'Home') next = Number(slider.min);
     else if (e.key === 'End') next = PRESENT;
     if (next === null) return;
     e.preventDefault();
-    setYear(next);
+    setYear(clampYear(next));
   });
+  const jumpMap = (dir) => {
+    const cur = Number(slider.value);
+    const s = stops();
+    setYear(dir > 0 ? (s.find((y) => y > cur) ?? PRESENT) : ([...s].reverse().find((y) => y < cur) ?? s[0]));
+  };
+  $('prev-map').addEventListener('click', () => jumpMap(-1));
+  $('next-map').addEventListener('click', () => jumpMap(1));
+  $('year-minus').addEventListener('click', () => setYear(clampYear(Number(slider.value) - 1)));
+  $('year-plus').addEventListener('click', () => setYear(clampYear(Number(slider.value) + 1)));
+  const yearInput = $('year-input');
+  yearInput.min = slider.min;
+  yearInput.max = String(PRESENT);
+  const goToTypedYear = () => {
+    const n = Math.round(Number(yearInput.value));
+    if (!yearInput.value || !Number.isFinite(n)) { yearInput.value = slider.value; return; }
+    setYear(clampYear(n));
+  };
+  yearInput.addEventListener('change', goToTypedYear);
+  yearInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goToTypedYear(); } });
 
   // ---- M3b: major wars as markers at the slider year ----------------------------------
   // A war shows while the slider's year (not the snapshot's) is within its years.

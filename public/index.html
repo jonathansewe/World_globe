@@ -67,6 +67,14 @@
              aria-label="Year of the borders shown" aria-valuetext="Present day">
       <output id="year-label" for="year">Present day</output>
     </div>
+    <div id="yearsteps" class="small">
+      <button type="button" id="prev-map" aria-label="Previous border map" title="Previous border map">&#9664;&#9664; Map</button>
+      <button type="button" id="year-minus" aria-label="One year earlier" title="One year earlier">&minus;1</button>
+      <label for="year-input" class="muted">Go to year</label>
+      <input id="year-input" type="number" inputmode="numeric" min="600" max="2026" step="1" value="2026">
+      <button type="button" id="year-plus" aria-label="One year later" title="One year later">+1</button>
+      <button type="button" id="next-map" aria-label="Next border map" title="Next border map">Map &#9654;&#9654;</button>
+    </div>
     <p id="snapshot-note" class="small muted" aria-live="polite">Borders: Natural Earth (2022)</p>
     <div id="warsbar">
       <label class="small"><input id="wars-toggle" type="checkbox" checked

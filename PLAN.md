@@ -200,6 +200,8 @@ Not a milestone: fixes the owner asked for after looking at the site.
 - **Colour legend in every mode.** "What the colours mean" explains the default colours, the statistics classes, the historical colours and edge strengths, the hover and selected colours and the war markers. It starts folded on small screens. *(Smoke tests "Legend explains …" pass.)*
 - **Satellite map style.** A "Map style" choice adds NASA Blue Marble imagery under the borders, loaded only when picked; the address bar keeps `view=satellite`. Google Earth imagery is ruled out because it needs an API key (DATA_SOURCES.md section 9). *(Smoke tests "Satellite image is not loaded until picked", "Satellite style shows …" and "Flat style restores …" pass.)* Open: the exact NASA record of the image (⚠️ in DATA_SOURCES.md section 9), and a look on a real phone.
 
+- **Year slider steps (2026-12-12, owner report: "the years skip").** The arrow keys used to jump between the 32 border maps (for example 1900 to 1914). *Changed 2026-12-12. Was: "Arrow keys step one snapshot" (M3).* Now arrows step one year, Shift+arrow and PageUp/PageDown ten years, and Home and End jump to the ends. New buttons jump to the previous or next border map and step one year, and a "Go to year" box takes a typed year (clamped to the slider's range). Dragging on a phone still moves about four years per pixel, which is why the −1/+1 buttons and the box exist. *(Smoke tests "Slider keys", "Year buttons", "Typing a year" and "A typed year past the end".)*
+
 ## M7: Zoomable satellite imagery (NASA GIBS)
 
 Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.**
