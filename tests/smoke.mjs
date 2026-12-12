@@ -439,6 +439,8 @@ try {
     await bp.selectOption('#view', 'gibs');
     await bp.waitForFunction(() => window.__worldGlobe.current().view === 'satellite', null, { timeout: 30000 });
     await bp.waitForFunction(() => window.__worldGlobe.globe.globeMaterial().map?.image, null, { timeout: 60000 });
+    // The message replaces "Loading…" on the frame after the image arrives: wait for it.
+    await bp.waitForFunction(() => document.getElementById('status').textContent.includes("can't be reached"), null, { timeout: 15000 }).catch(() => {});
     const msg = await bp.locator('#status').textContent();
     check('M7: with GIBS blocked, the single image is shown with a message', msg.includes("can't be reached"), msg);
     await bp.close();
