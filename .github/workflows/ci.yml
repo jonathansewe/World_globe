@@ -61,3 +61,6 @@ jobs:
       - name: Re-check TV channels against iptv-org (report only)
         continue-on-error: true
         run: node scripts/check-tv.mjs data
+      - name: Check NASA GIBS layers and CORS (report only, PLAN M7)
+        continue-on-error: true
+        run: node scripts/check-gibs.mjs

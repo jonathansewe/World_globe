@@ -17,3 +17,6 @@ export const GDELT_DOC_ENDPOINT = 'https://api.gdeltproject.org/api/v2/doc/doc';
 
 // User-Agent for build-time requests. Wikimedia asks for a descriptive one with contact info.
 export const BOT_USER_AGENT = `${SITE_NAME} data refresh (${SOURCE_URL})`;
+
+// NASA GIBS WMTS root for Web Mercator tiles (DATA_SOURCES.md, section 10; PLAN.md M7).
+export const GIBS_WMTS_ROOT = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
