@@ -68,6 +68,13 @@ try {
     const legend = await page.locator('#legend').textContent();
     check('M2: choropleth legend shows real-value classes and No data', /\d/.test(legend) && legend.includes('No data'), legend.slice(0, 120));
     await page.selectOption('#color-by', 'none');
+    // Hover card: name plus population, birth rate and leaders, built as text.
+    await page.evaluate(() => window.__worldGlobe.hover('DEU'));
+    const card = await page.locator('#hover-label').innerText();
+    check('Hover card shows name, population and birth rate', !(await page.locator('#hover-label').isHidden())
+      && card.includes('Germany') && /Population\s+\d{1,3}(,\d{3})+ \(\d{4}\)/.test(card) && card.includes('Birth rate'), card.replace(/\n+/g, ' | ').slice(0, 160));
+    await page.evaluate(() => window.__worldGlobe.hover(null));
+    check('Hover card hides when the pointer leaves a country', await page.locator('#hover-label').isHidden());
   } else {
     check('M2: countries.json present', false, 'not created yet by the refresh Action; M2 UI checks skipped');
   }
@@ -366,6 +373,26 @@ try {
 
   await page.screenshot({ path: 'test-results/desktop.png' });
   check('No console errors (desktop)', errors.length === 0, errors.join(' | '));
+
+  // Legend: always explains the colours, present day and historical maps alike.
+  await page.evaluate(() => window.__worldGlobe.setYear(new Date().getFullYear()));
+  const legendNow = await page.locator('#legend').textContent();
+  check('Legend explains the default colours', legendNow.includes('no statistic chosen') && legendNow.includes('Ocean'), legendNow.slice(0, 100));
+  await page.evaluate(() => window.__worldGlobe.setYear(1914));
+  await page.waitForFunction(() => window.__worldGlobe.current().mode === 1914, null, { timeout: 30000 });
+  const legendOld = await page.locator('#legend').textContent();
+  check('Legend explains historical colours and edges', legendOld.includes('one ruling power') && legendOld.includes('approximate border'), legendOld.slice(0, 100));
+  await page.evaluate(() => window.__worldGlobe.setYear(new Date().getFullYear()));
+
+  // Satellite style: the NASA image loads only when picked, and flat colours come back.
+  const texBefore = await page.evaluate(() => performance.getEntriesByType('resource').some((r) => r.name.includes('/textures/')));
+  check('Satellite image is not loaded until picked', !texBefore);
+  await page.selectOption('#view', 'satellite');
+  await page.waitForFunction(() => window.__worldGlobe.globe.globeMaterial().map?.image, null, { timeout: 60000 });
+  check('Satellite style shows the NASA image and records it in the address', (await page.evaluate(() => location.hash)).includes('view=satellite'));
+  await page.selectOption('#view', 'flat');
+  await page.waitForFunction(() => window.__worldGlobe.globe.globeMaterial().color?.getHexString() === '0b2545', null, { timeout: 30000 });
+  check('Flat style restores the ocean colour and drops the image', await page.evaluate(() => !window.__worldGlobe.globe.globeMaterial().map));
 
   // Phone (390 px wide)
   const phone = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
