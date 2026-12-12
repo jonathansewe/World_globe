@@ -200,6 +200,57 @@ Not a milestone: fixes the owner asked for after looking at the site.
 - **Colour legend in every mode.** "What the colours mean" explains the default colours, the statistics classes, the historical colours and edge strengths, the hover and selected colours and the war markers. It starts folded on small screens. *(Smoke tests "Legend explains …" pass.)*
 - **Satellite map style.** A "Map style" choice adds NASA Blue Marble imagery under the borders, loaded only when picked; the address bar keeps `view=satellite`. Google Earth imagery is ruled out because it needs an API key (DATA_SOURCES.md section 9). *(Smoke tests "Satellite image is not loaded until picked", "Satellite style shows …" and "Flat style restores …" pass.)* Open: the exact NASA record of the image (⚠️ in DATA_SOURCES.md section 9), and a look on a real phone.
 
+## M7: Zoomable satellite imagery (NASA GIBS)
+
+Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.** Owner decision 2026-12-12: no Google Photorealistic 3D tiles (they need a paid key, which the no-keys rule forbids).
+
+**Why:** the satellite style added on 2026-12-11 is one 4096 px image, so it blurs when you zoom in. NASA's Global Imagery Browse Services (GIBS) serve satellite imagery as map tiles at many zoom levels, with no key, so the globe can load sharper tiles as you zoom.
+
+**Scope**
+- **Step 1, source check (no code):** add a GIBS section to `DATA_SOURCES.md`: the exact layer chosen, its tile matrix set (zoom limit), its date handling, its license and credit, and whether the tile host sends CORS headers (WebGL can't use a cross-origin image without them). Every fact gets a ✅ / 📄 / ⚠️ tag. If the tiles have no CORS header, stop and report: the tiles can't be drawn on the globe.
+- Use globe.gl's built-in tile engine (`globeTileEngineUrl`, in the vendored 2.46.2), so no new library is added.
+- The tile URL template and layer name live as constants in `public/src/config.js` (like `WDQS_ENDPOINT`).
+- "Map style" gets a third choice, "Satellite, zoomable (NASA GIBS)". The current single-image style stays as the fallback, because it works offline from our own files.
+- Tiles load only when the style is picked and only for what is on screen. A failed tile shows the single-image style underneath, not a black hole.
+- The legend and About credit NASA GIBS and name the layer and the imagery date.
+
+**Acceptance checks**
+- [ ] DATA_SOURCES.md has the GIBS section with the layer, tile matrix set, date rule, license, credit and CORS result, every item tagged.
+- [ ] No key, token or account is used for GIBS (grep check, RULES G1).
+- [ ] Zooming from the whole globe down to a city loads sharper tiles than the 4096 px image (screenshots at three zoom levels in the pull request).
+- [ ] Picking another style stops tile requests (network log shows no GIBS requests after switching away).
+- [ ] With GIBS blocked (mocked failure in the smoke test), the globe falls back to the single image and shows a short message; no page errors.
+- [ ] Initial page weight is unchanged (≤ 1.5 MB gzipped): nothing from GIBS loads until the style is picked.
+- [ ] The imagery date shown to the visitor matches the date in the tile URL.
+- [ ] Checked on a real phone by the owner for smoothness, with the date recorded.
+
+## M8: Live TV (links, official embeds, verified streams)
+
+Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.** It changes a rule set in M6 (links only, no player), so the M6 check and RULES E61/E68 change with it.
+
+**Three tiers, in this order:**
+1. **Links out (kept from M6).** Every channel keeps its link to the official website.
+2. **Official YouTube live embeds.** About 10 public broadcasters that run an official live stream on their own verified YouTube channel. Embedded with `youtube-nocookie.com` (YouTube's privacy-enhanced embed domain), loaded only when the visitor presses Play (no autoplay, nothing loaded on panel open).
+3. **iptv-org streams, only where legal.** A stream is shown only when the broadcaster itself publishes that free stream (the stream URL is linked from the broadcaster's own website or official page). iptv-org's list is a starting point, never the proof: it has carried unauthorized streams before. Each stream is verified by hand by the owner, with the page that proves it and the date.
+
+**Scope**
+- `data-src/tv-embeds.json`: one entry per embed or stream with channel, country, tier (2 or 3), the YouTube channel or stream URL, the **proof URL** (the broadcaster's own page that publishes it), `verifiedByHand` (date, owner only) and `lastChecked`.
+- A build step merges it into `public/data/tv.json`. An entry with no proof URL or no `verifiedByHand` date is dropped and listed.
+- The panel shows a Play button only for verified entries. Tier 3 plays with the browser's own video support where it works; where it needs a player library, that library is pinned, vendored, and its license recorded (GPL-3.0 compatible) before use.
+- The validator's player check changes from "no player anywhere" to "players only for verified entries": `<iframe>` only with `https://www.youtube-nocookie.com/embed/`, and stream URLs only from `tv-embeds.json`.
+- The weekly link check also checks every embed and stream and opens an issue for dead ones; a dead entry is hidden until fixed.
+- About explains the three tiers and that the site hosts no video.
+
+**Acceptance checks**
+- [ ] Every embed and stream in `tv.json` has a proof URL on the broadcaster's own site and an owner `verifiedByHand` date (validator).
+- [ ] No `<iframe>` points anywhere except `youtube-nocookie.com/embed/`, and no stream URL appears that isn't in `tv-embeds.json` (validator).
+- [ ] Nothing plays or loads from YouTube or a stream host until the visitor presses Play (network log in the smoke test).
+- [ ] At least 10 tier-2 embeds are verified by the owner, with dates.
+- [ ] Dead embeds and streams are listed by the weekly check and hidden from the panel.
+- [ ] Keyboard and screen readers can reach and use the Play and Stop controls; video has no autoplay.
+- [ ] Initial page weight is unchanged (≤ 1.5 MB gzipped).
+- [ ] M6's check "No `<video>`/`<iframe>`/hls player exists" is marked *Changed 2026-12-12 for M8, was: "No `<video>`/`<iframe>`/hls player exists in the codebase (grep check in CI)"* in the same pull request that builds M8.
+
 ---
 
 ## Risk register
