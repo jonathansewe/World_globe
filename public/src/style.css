@@ -131,6 +131,9 @@ footer {
 }
 #timebar { display: flex; align-items: center; gap: 10px; }
 #timebar input { flex: 1; min-width: 0; accent-color: #ffb45a; }
+#yearsteps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+#yearsteps button { background: #2a3d55; color: inherit; border: 1px solid #34465c; border-radius: 6px; padding: 4px 10px; font: inherit; cursor: pointer; min-height: 36px; min-width: 44px; }
+#yearsteps input { width: 5.5em; min-height: 36px; font-variant-numeric: tabular-nums; }
 #year-label { min-width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 #snapshot-note { margin: 4px 0 6px; }
 #search { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }

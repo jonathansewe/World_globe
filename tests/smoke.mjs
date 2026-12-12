@@ -360,11 +360,37 @@ try {
   await page.keyboard.press('Home');
   await page.keyboard.press('ArrowRight');
   const afterRight = await page.inputValue('#year');
+  await page.keyboard.press('Shift+ArrowRight');
+  const afterShift = await page.inputValue('#year');
+  await page.keyboard.press('PageDown');
+  const afterPageDown = await page.inputValue('#year');
   await page.keyboard.press('End');
   const afterEnd = await page.inputValue('#year');
   await page.keyboard.press('Home');
   const afterHome = await page.inputValue('#year');
-  check('M3: keyboard Home / ArrowRight / End step snapshots', afterRight === '700' && afterEnd === String(new Date().getFullYear()) && afterHome === '600', `${afterRight}, ${afterEnd}, ${afterHome}`);
+  check('Slider keys: Right = +1 year, Shift+Right = +10, PageDown = -10, Home and End jump to the ends',
+    afterRight === '601' && afterShift === '611' && afterPageDown === '601' && afterEnd === String(new Date().getFullYear()) && afterHome === '600',
+    `${afterRight}, ${afterShift}, ${afterPageDown}, ${afterEnd}, ${afterHome}`);
+  await page.click('#next-map');
+  const afterNextMap = await page.inputValue('#year');
+  await page.click('#year-plus');
+  const afterPlus = await page.inputValue('#year');
+  await page.click('#year-minus');
+  await page.click('#prev-map');
+  const afterPrevMap = await page.inputValue('#year');
+  check('Year buttons: next map jumps 600 to 700, +1 gives 701, previous map returns to 600',
+    afterNextMap === '700' && afterPlus === '701' && afterPrevMap === '600', `${afterNextMap}, ${afterPlus}, ${afterPrevMap}`);
+  await page.fill('#year-input', '1914');
+  await page.press('#year-input', 'Enter');
+  await page.waitForFunction(() => /1914/.test(document.querySelector('#snapshot-note').textContent), null, { timeout: 15000 }).catch(() => {});
+  const typed = await page.evaluate(() => [document.querySelector('#year').value, document.querySelector('#snapshot-note').textContent]);
+  check('Typing a year in the box moves the slider and the map (1914)', typed[0] === '1914' && /1914/.test(typed[1]), typed.join(' | '));
+  await page.fill('#year-input', '99999');
+  await page.press('#year-input', 'Enter');
+  const clamped = await page.inputValue('#year');
+  check('A typed year past the end is clamped to the present', clamped === String(new Date().getFullYear()), clamped);
+  await page.focus('#year');
+  await page.keyboard.press('Home');
   const aria = await page.evaluate(() => [document.querySelector('#year').getAttribute('aria-label'), document.querySelector('#year').getAttribute('aria-valuetext')]);
   check('M3: slider has an ARIA label and the current year', Boolean(aria[0]) && /600/.test(aria[1]), aria.join(' | '));
 
