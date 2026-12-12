@@ -15,7 +15,7 @@ It is a **static site**: HTML, CSS and JavaScript on **Cloudflare Pages** at **h
 | File | What's in it |
 |---|---|
 | [DATA_SOURCES.md](DATA_SOURCES.md) | The data sources, each with URL, license, update frequency, CORS, limits and verified gotchas |
-| [PLAN.md](PLAN.md) | Architecture decisions, hosting setup, milestones M1–M6 with acceptance checks, and the risk register |
+| [PLAN.md](PLAN.md) | Architecture decisions, hosting setup, milestones M1–M8 with acceptance checks (M7–M8 planned), and the risk register |
 | [CLAUDE.md](CLAUDE.md) | Hard rules for AI assistants working in this repo |
 | [RULES.md](RULES.md) | The full rulebook: 342 numbered rules, each with a way to check it |
 | [LICENSE](LICENSE) | GPL-3.0 |

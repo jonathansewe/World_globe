@@ -6,7 +6,7 @@ The rulebook for this repository. Every AI coding agent (and every human) workin
 
 **Where facts live.** This file says *how to work*. The plan and the acceptance checks are in [PLAN.md](PLAN.md). Facts about data sources and how well each was verified are in [DATA_SOURCES.md](DATA_SOURCES.md). When this file and PLAN.md disagree about a milestone's scope, PLAN.md wins and the conflict is reported to the owner.
 
-Written 2026-12-11 from the repository as it stood at commit `ac89e38` on `main`.
+Written 2026-12-11 from the repository as it stood at commit `ac89e38` on `main`. Changes since then are marked in place with their date.
 
 ---
 
@@ -205,14 +205,14 @@ Total: 342 rules.
 
 ### E-TV. TV channels
 
-- **E61.** The site only links out to channels' own websites. No `<video>`, `<iframe>` or HLS player exists anywhere. **Check:** the validator blocks them and CI greps `public/`.
+- **E61.** The site only links out to channels' own websites. No `<video>`, `<iframe>` or HLS player exists anywhere. **Check:** the validator blocks them and CI greps `public/`. *(Changed 2026-12-12, owner decision: once M8 is approved and built, verified embeds and streams listed in `data-src/tv-embeds.json` are the only exception, with `<iframe>` limited to `youtube-nocookie.com/embed/`. Until then this rule stands as written.)*
 - **E62.** `tv.json` has zero NSFW, blocklisted or closed channels and zero `http://` links. **Check:** `npm run validate`.
 - **E63.** `tv.json` stays ≤ 300 KB. **Check:** the validator prints its size.
 - **E64.** Public broadcasters come from `data-src/tv-allowlist.json` and are listed first. **Check:** smoke test "public broadcasters first" passes.
 - **E65.** A broadcaster is marked verified only after the owner opens the link and records the date in `verifiedByHand`. **Check:** see C14.
 - **E66.** Links are checked weekly with `HEAD` requests and dead ones open an issue. **Check:** `.github/workflows/tv-links.yml` runs `scripts/check-tv.mjs` weekly.
 - **E67.** Stream URLs (`.m3u8` and similar) from iptv-org are never shipped in `public/`. **Check:** the validator's player check flags `.m3u8` in page and script files; `fetch-tv.mjs` writes only website URLs (`u`) to `tv.json`, which review confirms.
-- **E68.** Embedding any live stream needs a written owner decision, a license check per channel and a PLAN.md change first, because PLAN M6 rules out players today. **Check:** no player code is merged without that PLAN.md change.
+- **E68.** Embedding any live stream needs a written owner decision, a license check per channel and a PLAN.md change first, because PLAN M6 rules out players today. **Check:** no player code is merged without that PLAN.md change. *(Changed 2026-12-12: the owner decided to add embeds and verified streams; PLAN.md M8 is the required plan change. This rule now means: nothing is built until the owner approves M8, and every entry needs a proof URL on the broadcaster's own site.)*
 
 ### E-NE. Natural Earth and the join table
 
@@ -229,7 +229,7 @@ Total: 342 rules.
 - **E76.** The image files are loaded only when the satellite style is picked. **Check:** smoke test "Satellite image is not loaded until picked" passes.
 - **E77.** The exact NASA record of the shipped image is still ⚠️ in DATA_SOURCES.md section 9. Close it by downloading from NASA Visible Earth and recording the record URL. Never claim it is closed before that. **Check:** section 9's tag changes only with a record URL.
 - **E78.** Replacing an image means new file names (they are cached as immutable). **Check:** no commit modifies an existing file under `public/textures/`.
-- **E79.** No imagery that needs an API key (Google Earth or Google 3D tiles, Mapbox, Cesium ion) is used, because the project has no keys by design. **Check:** grep for `key=`, `access_token` and these hosts in `public/` finds nothing.
+- **E79.** No imagery that needs an API key (Google Earth or Google 3D tiles, Mapbox, Cesium ion) is used, because the project has no keys by design. **Check:** grep for `key=`, `access_token` and these hosts in `public/` finds nothing. *(2026-12-12: the owner considered a Google key for Photorealistic 3D tiles and decided against it. Zoomable imagery comes from keyless NASA GIBS instead, PLAN.md M7.)*
 - **E80.** The interface never calls the satellite image live or current. **Check:** the legend says "A still image, not a live view".
 
 ## F. Code quality

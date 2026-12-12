@@ -220,6 +220,19 @@ Added 2026-12-11.
 - **License 📄:** NASA's Visible Earth image-use policy says the only mandatory credit is NASA, and NASA material isn't protected by copyright unless noted. Public-domain material can ship in a GPL-3.0 project. The About page and the legend credit NASA.
 - **Why not Google Earth:** Google's photorealistic 3D tiles need an API key and come with Google's terms of service. This project has no keys by design (CLAUDE.md), so they are ruled out.
 
+## 10. NASA GIBS (planned for M7)
+
+Researched 2026-12-12 by web search only; this container can't reach `gibs.earthdata.nasa.gov`. Nothing here is used yet.
+
+- **What it is 📄:** NASA's Global Imagery Browse Services: over 1,000 satellite imagery products for the whole world, most updated daily, served as map tiles (OGC WMTS) for web clients.
+- **Tile URL for Web Mercator (EPSG:3857) 📄:** `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{Layer}/default/{Time}/{TileMatrixSet}/{z}/{y}/{x}.{ext}`, from the GIBS API docs. A published example uses `GoogleMapsCompatible_Level9` for a MODIS corrected-reflectance layer.
+- **Layer and zoom limit ⚠️:** not chosen. The true-colour layer `MODIS_Terra_CorrectedReflectance_TrueColor` is documented at 250 m for EPSG:4326; its EPSG:3857 tile matrix set must be read from the WMTS GetCapabilities file in M7 step 1.
+- **Dates 📄:** a request without a date returns the current UTC date, and many of today's tiles are empty because the satellites are still passing over. M7 must use a fixed past date or a layer without a date.
+- **Key 📄:** none found in the docs; to be confirmed in M7 step 1.
+- **CORS ⚠️:** unknown. WebGL needs it. This decides whether M7 can ship.
+- **License and credit ⚠️:** NASA imagery generally requires only a NASA credit (see section 9); the GIBS-specific data use policy must be read and recorded in M7 step 1.
+- **Known issue 📄:** a 2023 Earthdata forum thread reports MODIS true-colour tiles coming back black for some dates. M7 needs the fallback described in PLAN.md.
+
 ---
 
 ## Attribution the site must display
