@@ -1,0 +1,17 @@
+{
+  "about": "Live TV that the site may play (PLAN.md M8). Tier 2: an official live stream on the broadcaster's own YouTube channel. Tier 3: a free stream the broadcaster itself publishes. Every entry needs proofUrl (a page on the broadcaster's own site that links to that stream or channel) and verifiedByHand (YYYY-MM-DD, set only by the site owner after opening both). Entries without both are dropped from the site by scripts/build-tv-embeds.mjs. How to add one: DATA_SOURCES.md section 11.",
+  "fields": {
+    "id": "stable id, lower case, unique",
+    "country": "join key from public/data/country-index.json (e.g. FRA, DEU)",
+    "name": "channel name as the broadcaster writes it",
+    "channel": "iptv-org channel id if the channel is in tv.json (optional)",
+    "tier": "2 (YouTube) or 3 (stream)",
+    "youtubeVideoId": "tier 2: 11-character id of the live video (preferred: YouTube documents video embeds)",
+    "youtubeChannelId": "tier 2: UC… channel id, used only when no video id is given (undocumented by YouTube, may not work)",
+    "streamUrl": "tier 3: https URL of the stream",
+    "proofUrl": "https page on the broadcaster's own site that publishes the stream or links to the YouTube channel",
+    "verifiedByHand": "YYYY-MM-DD, owner only",
+    "lastChecked": "YYYY-MM-DD of the last automated check (optional)"
+  },
+  "entries": []
+}

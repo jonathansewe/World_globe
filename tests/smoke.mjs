@@ -470,6 +470,47 @@ try {
     }
   }
 
+  // M8: live TV. Fixture entries (served by a route mock): real entries need the owner's check.
+  {
+    const lp = await newPage({ viewport: { width: 1280, height: 800 } });
+    const lErrors = [];
+    lp.on('pageerror', (e) => lErrors.push(e.message));
+    const fixture = { source: 'fixture', rule: 'fixture', countries: { DEU: [
+      { id: 'fixture-yt', n: 'Fixture TV', tier: 2, proof: 'https://example.org/live', verified: '2026-12-12', yv: 'aaaaaaaaaaa' },
+      { id: 'fixture-hls', n: 'Fixture Stream', tier: 3, proof: 'https://example.org/stream', verified: '2026-12-12', stream: 'https://example.invalid/live.m3u8' },
+    ] } };
+    await lp.route('**/data/tv-embeds.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
+    const external = [];
+    await lp.route(/youtube-nocookie\.com|youtube\.com|example\.invalid/, (r) => { external.push(r.request().url()); r.fulfill({ status: 200, contentType: 'text/html', body: '<p>fixture player</p>' }); });
+    await lp.goto(URL);
+    await lp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+    await lp.evaluate(() => window.__worldGlobe.select('DEU'));
+    await lp.waitForSelector('#panel-tv-live .live-btn', { timeout: 15000 });
+    const btns = lp.locator('#panel-tv-live .live-btn');
+    check('M8 (fixture): verified live channels listed first, with a labelled Play button and proof link',
+      await btns.count() === 2 && (await btns.first().getAttribute('aria-label')) === 'Watch Fixture TV live'
+      && (await lp.locator('#panel-tv-live a').first().getAttribute('href')) === 'https://example.org/live');
+    check('M8 (fixture): nothing loads from YouTube or a stream host before Play', external.length === 0
+      && await lp.evaluate(() => document.querySelectorAll('iframe, video').length) === 0, external.join(' '));
+    await btns.first().focus();
+    await lp.keyboard.press('Enter');
+    const src = await lp.locator('#panel-tv-live iframe').getAttribute('src');
+    check('M8 (fixture): Play (by keyboard) opens YouTube\'s privacy-enhanced embed, no autoplay',
+      src === 'https://www.youtube-nocookie.com/embed/aaaaaaaaaaa' && !/autoplay/.test(src), src);
+    await lp.keyboard.press('Enter');
+    check('M8 (fixture): Stop removes the player', await lp.locator('#panel-tv-live iframe').count() === 0);
+    await btns.nth(1).click();
+    const note = await lp.locator('#panel-tv-live li').nth(1).textContent();
+    const hlsNative = await lp.evaluate(() => Boolean(document.createElement('video').canPlayType('application/vnd.apple.mpegurl')));
+    check('M8 (fixture): a stream this browser can\'t play says so and links to the broadcaster',
+      hlsNative ? await lp.locator('#panel-tv-live video').count() === 1 : note.includes("can't play this stream here"), hlsNative ? 'native HLS' : note.slice(0, 90));
+    await btns.first().click();
+    await lp.click('#panel-close');
+    check('M8 (fixture): closing the panel removes any player', await lp.evaluate(() => document.querySelectorAll('iframe, video').length) === 0);
+    check('M8: no page errors', lErrors.length === 0, lErrors.join(' | '));
+    await lp.close();
+  }
+
   // Phone (390 px wide)
   const phone = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await phone.goto(URL);

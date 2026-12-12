@@ -36,9 +36,10 @@
     </section>
     <section id="panel-tv" hidden aria-labelledby="panel-tv-title">
       <h3 id="panel-tv-title">TV channels</h3>
+      <ul id="panel-tv-live" hidden aria-label="Live TV checked by hand"></ul>
       <ul id="panel-tv-list"></ul>
       <p id="panel-tv-state" class="small" role="status"></p>
-      <p class="muted small">Links go to each channel's own website; this site never plays video. Public broadcasters first. List: <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener noreferrer">iptv-org</a> (public domain).</p>
+      <p class="muted small">Links go to each channel's own website. "Watch live" appears only for streams the broadcaster itself publishes, checked by hand; nothing plays until you press it, and this site hosts no video. Public broadcasters first. List: <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener noreferrer">iptv-org</a> (public domain).</p>
     </section>
     <dl id="panel-codes"></dl>
     <p id="panel-credit" class="muted small"></p>
@@ -111,7 +112,7 @@
       <li>Major wars: a list curated for this site (<a href="https://github.com/jonathansewe/World_globe/blob/main/data-src/wars.csv">wars.csv</a>, with its selection rule), facts only and no casualty figures. Each war links to
         <a href="https://en.wikipedia.org/">English Wikipedia</a> (CC BY-SA 4.0) and <a href="https://www.wikidata.org/">Wikidata</a> (CC0), whose years are cross-checked weekly.</li>
       <li>News data: <a href="https://www.gdeltproject.org/">The GDELT Project</a>. Headlines from the DOC 2.0 API, collected every 6 hours from outlets based in each country.</li>
-      <li>TV channels: the <a href="https://github.com/iptv-org/database">iptv-org database</a> (public domain, Unlicense), refreshed weekly; public broadcasters chosen by hand. Links only: this site never plays or embeds video.</li>
+      <li>TV channels: the <a href="https://github.com/iptv-org/database">iptv-org database</a> (public domain, Unlicense), refreshed weekly; public broadcasters chosen by hand. Live TV comes in three tiers: (1) links to each channel's own website; (2) official live streams on a broadcaster's own YouTube channel, shown in YouTube's privacy-enhanced player; (3) free streams the broadcaster itself publishes. Tiers 2 and 3 appear only after the site owner checks the broadcaster's own page and records the date. Nothing plays until you press "Watch live", and this site hosts no video.</li>
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
       <li>Satellite view: NASA Blue Marble imagery. NASA material is not protected by copyright unless noted; credit: NASA. Loaded only when you pick the satellite style.</li>
       <li>Zoomable satellite view: imagery from NASA's <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, part of NASA's Earth Science Data and Information System (ESDIS), layer "Blue Marble, shaded relief and bathymetry". Loaded tile by tile from NASA only when you pick this style.</li>
