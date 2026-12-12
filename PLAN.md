@@ -202,7 +202,7 @@ Not a milestone: fixes the owner asked for after looking at the site.
 
 ## M7: Zoomable satellite imagery (NASA GIBS)
 
-Added 2026-12-12 at the owner's request. **Plan only: not started until the owner approves this section.** Owner decision 2026-12-12: no Google Photorealistic 3D tiles (they need a paid key, which the no-keys rule forbids).
+Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.** Owner decision 2026-12-12: no Google Photorealistic 3D tiles (they need a paid key, which the no-keys rule forbids).
 
 **Why:** the satellite style added on 2026-12-11 is one 4096 px image, so it blurs when you zoom in. NASA's Global Imagery Browse Services (GIBS) serve satellite imagery as map tiles at many zoom levels, with no key, so the globe can load sharper tiles as you zoom.
 
@@ -226,7 +226,7 @@ Added 2026-12-12 at the owner's request. **Plan only: not started until the owne
 
 ## M8: Live TV (links, official embeds, verified streams)
 
-Added 2026-12-12 at the owner's request. **Plan only: not started until the owner approves this section.** It changes a rule set in M6 (links only, no player), so the M6 check and RULES E61/E68 change with it.
+Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.** It changes a rule set in M6 (links only, no player), so the M6 check and RULES E61/E68 change with it.
 
 **Three tiers, in this order:**
 1. **Links out (kept from M6).** Every channel keeps its link to the official website.
