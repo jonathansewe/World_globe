@@ -448,12 +448,20 @@ try {
       await lp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
       await lp.selectOption('#view', 'gibs');
       await lp.waitForFunction(() => typeof window.__worldGlobe.globe.globeTileEngineUrl() === 'function', null, { timeout: 30000 });
-      for (const [name, alt] of [['globe', 2.5], ['region', 0.6], ['city', 0.05]]) {
-        await lp.evaluate((a) => { const g = window.__worldGlobe.globe; g.resumeAnimation(); g.pointOfView({ lat: 48.86, lng: 2.35, altitude: a }, 0); }, alt);
-        await lp.waitForTimeout(8000);
-        await lp.screenshot({ path: `test-results/m7-gibs-${name}.png` });
+      // Report only: a slow or unreachable NASA server must not fail CI (RULES K9).
+      // Software WebGL is too slow to screenshot while the globe renders, so it is
+      // paused after the tiles have had time to load.
+      try {
+        for (const [name, alt] of [['globe', 2.5], ['region', 0.6], ['city', 0.05]]) {
+          await lp.evaluate((a) => { const g = window.__worldGlobe.globe; g.resumeAnimation(); g.pointOfView({ lat: 48.86, lng: 2.35, altitude: a }, 0); }, alt);
+          await lp.waitForTimeout(10000);
+          await lp.evaluate(() => window.__worldGlobe.globe.pauseAnimation());
+          await lp.screenshot({ path: `test-results/m7-gibs-${name}.png`, timeout: 60000 });
+        }
+        console.log('NOTE  M7: real GIBS screenshots saved in test-results/ (CI artifact "screenshots")');
+      } catch (err) {
+        console.log(`NOTE  M7: real GIBS screenshots not taken: ${err.message.split('\n')[0]}`);
       }
-      check('M7: real GIBS screenshots taken at three zoom levels (see CI artifacts)', true);
       await lp.close();
     }
   }
