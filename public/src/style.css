@@ -17,16 +17,24 @@ a { color: #8cc4ff; }
 
 #globe { position: fixed; inset: 0; cursor: grab; }
 
+/* Hover card: follows the pointer on desktop (placed by main.js). */
 #hover-label {
   position: fixed;
   top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6);
+  left: 12px;
+  z-index: 5;
+  max-width: 300px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(8, 14, 24, 0.94);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
+#hover-name { margin: 0 0 4px; font-weight: 600; font-size: 15px; }
+#hover-rows { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 13px; }
+#hover-rows dt { color: #9fb0c3; }
+#hover-rows dd { margin: 0; }
+#hover-hint { margin: 6px 0 0; }
 
 #panel {
   position: fixed;
@@ -143,9 +151,13 @@ footer {
   background: #ff6b5a; border: 2px solid #fff; box-shadow: 0 0 0 3px rgba(255, 107, 90, 0.35);
 }
 .war-marker:hover, .war-marker:focus-visible { background: #ffd0c8; outline: 2px solid #ffb45a; outline-offset: 2px; }
+#viewbar { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#viewbar select { background: #1a2636; color: inherit; border: 1px solid #34465c; border-radius: 6px; padding: 4px 6px; }
 #colorbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 #colorbar select { background: #1a2636; color: inherit; border: 1px solid #34465c; border-radius: 6px; padding: 4px 6px; }
-#legend { flex-basis: 100%; }
+#legend-box { flex-basis: 100%; }
+#legend-box summary { cursor: pointer; color: #8cc4ff; }
+#legend { max-height: 30vh; overflow-y: auto; }
 #legend p { margin: 4px 0; }
 .legend-row { display: flex; align-items: center; gap: 8px; }
 .swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; }
@@ -180,5 +192,6 @@ footer { bottom: auto; top: 10px; }
   #controls { bottom: 8px; padding: 8px 10px; }
   #colorbar label { display: none; }
   footer { bottom: auto; top: 10px; }
-  #hover-label { top: 40px; }
+  #hover-label { top: 40px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); }
+  #viewbar label { display: none; }
 }

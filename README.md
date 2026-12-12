@@ -16,7 +16,8 @@ It is a **static site**: HTML, CSS and JavaScript on **Cloudflare Pages** at **h
 |---|---|
 | [DATA_SOURCES.md](DATA_SOURCES.md) | The data sources, each with URL, license, update frequency, CORS, limits and verified gotchas |
 | [PLAN.md](PLAN.md) | Architecture decisions, hosting setup, milestones M1–M6 with acceptance checks, and the risk register |
-| [CLAUDE.md](CLAUDE.md) | Rules for AI assistants working in this repo |
+| [CLAUDE.md](CLAUDE.md) | Hard rules for AI assistants working in this repo |
+| [RULES.md](RULES.md) | The full rulebook: 342 numbered rules, each with a way to check it |
 | [LICENSE](LICENSE) | GPL-3.0 |
 
 ## How it works
@@ -82,8 +83,8 @@ This project is free software under the **GNU General Public License v3.0**; see
 
 **Why GPL-3.0:** the historical borders dataset (`aourednik/historical-basemaps`) is GPL-3.0. The simplified copies we ship are a modified version of it, so they have to stay GPL-3.0 anyway. Licensing the whole repo the same way avoids a split license that every contributor would need to understand. In practice it means anyone who distributes a modified version of this site must also publish its source under GPL-3.0.
 
-Third-party data keeps its own license, and the site credits each one: World Bank CC BY 4.0 (attribution required), GDELT (citation and link required), Wikidata CC0, Natural Earth public domain, iptv-org public domain, globe.gl MIT. All of these can be combined with a GPL-3.0 project.
+Third-party data keeps its own license, and the site credits each one: World Bank CC BY 4.0 (attribution required), GDELT (citation and link required), Wikidata CC0, Natural Earth public domain, iptv-org public domain, globe.gl MIT, NASA Blue Marble imagery (credit to NASA, see DATA_SOURCES.md section 9). All of these can be combined with a GPL-3.0 project.
 
 ## Attribution
 
-World Bank, World Development Indicators (CC BY 4.0) · The GDELT Project · Wikidata · Natural Earth · historical-basemaps by André Ourednik and contributors (GPL-3.0) · iptv-org · globe.gl by Vasco Asturiano.
+World Bank, World Development Indicators (CC BY 4.0) · The GDELT Project · Wikidata · Natural Earth · historical-basemaps by André Ourednik and contributors (GPL-3.0) · iptv-org · globe.gl by Vasco Asturiano · NASA Blue Marble (satellite style).

@@ -11,7 +11,11 @@
 <body>
   <div id="globe" aria-label="Interactive globe of the world's countries"></div>
 
-  <div id="hover-label" aria-hidden="true"></div>
+  <div id="hover-label" aria-hidden="true" hidden>
+    <p id="hover-name"></p>
+    <dl id="hover-rows"></dl>
+    <p id="hover-hint" class="small muted"></p>
+  </div>
 
   <aside id="panel" hidden aria-live="polite">
     <button id="panel-close" type="button" aria-label="Close panel">×</button>
@@ -68,6 +72,13 @@
              aria-label="Show major wars on the globe" aria-describedby="wars-note"> Major wars</label>
       <span id="wars-note" class="small muted" aria-live="polite"></span>
     </div>
+    <div id="viewbar">
+      <label for="view" class="small muted">Map style</label>
+      <select id="view" aria-label="Map style">
+        <option value="flat">Flat colours</option>
+        <option value="satellite">Satellite (NASA Blue Marble)</option>
+      </select>
+    </div>
     <div id="colorbar">
       <label for="color-by" class="small muted">Colour by</label>
       <select id="color-by" aria-label="Colour countries by">
@@ -75,7 +86,10 @@
         <option value="pop">Population</option>
         <option value="cbr">Birth rate</option>
       </select>
-      <div id="legend" hidden></div>
+      <details id="legend-box" open>
+        <summary class="small">What the colours mean</summary>
+        <div id="legend" hidden></div>
+      </details>
     </div>
   </div>
 
@@ -98,6 +112,7 @@
       <li>News data: <a href="https://www.gdeltproject.org/">The GDELT Project</a>. Headlines from the DOC 2.0 API, collected every 6 hours from outlets based in each country.</li>
       <li>TV channels: the <a href="https://github.com/iptv-org/database">iptv-org database</a> (public domain, Unlicense), refreshed weekly; public broadcasters chosen by hand. Links only: this site never plays or embeds video.</li>
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
+      <li>Satellite view: NASA Blue Marble imagery. NASA material is not protected by copyright unless noted; credit: NASA. Loaded only when you pick the satellite style.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
     </ul>
     <form method="dialog"><button type="submit">Close</button></form>

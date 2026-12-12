@@ -210,6 +210,16 @@ Researched 2026-12-08, by web search only: this container can't reach wikidata.o
 
 **How it was built (2026-12-09):** `data-src/wars.csv` holds 65 wars from 602 to today, with the selection rule written at the top. `scripts/build-wars.mjs` turns it into `public/data/wars.json` without network access (4.7 KB gzipped). Each war gets two links built from its Wikipedia title: the article, and Wikidata's `Special:ItemByTitle/enwiki/…` lookup, which redirects to the item. ⚠️ **Links not yet checked from here:** this container can't reach Wikipedia or Wikidata. `scripts/check-wars.mjs` checks that every link answers HTTP 200 in GitHub Actions, and its first result is in the M3b pull request.
 
+## 9. Satellite imagery (map style "Satellite")
+
+Added 2026-12-11.
+
+- **What ships:** `public/textures/earth-blue-marble-4096.jpg` (desktop) and `earth-blue-marble-2048.jpg` (phones), re-encoded at JPEG quality 82. They load only when a visitor picks the satellite style, so they don't count toward the initial page weight.
+- **Where the file came from ✅:** downloaded on 2026-12-11 from the example images of globe.gl's companion library, `https://raw.githubusercontent.com/vasturiano/three-globe/master/example/img/earth-blue-marble.jpg` (4096 × 2048, SHA-256 of the original `228deba2e4b600146bdcb6cfa359b8ead6aacc2b1c13550a29cd82824cfa1c01`).
+- **What it is ⚠️:** the file name and look match NASA's Blue Marble, but the exact NASA record (which Blue Marble release, with or without clouds) **isn't confirmed**. This container can't reach nasa.gov. To close this item: download the same view directly from NASA Visible Earth (`https://visibleearth.nasa.gov/collection/1484/blue-marble`), replace both files, and record the record URL here.
+- **License 📄:** NASA's Visible Earth image-use policy says the only mandatory credit is NASA, and NASA material isn't protected by copyright unless noted. Public-domain material can ship in a GPL-3.0 project. The About page and the legend credit NASA.
+- **Why not Google Earth:** Google's photorealistic 3D tiles need an API key and come with Google's terms of service. This project has no keys by design (CLAUDE.md), so they are ruled out.
+
 ---
 
 ## Attribution the site must display
@@ -220,6 +230,7 @@ Show this on the About page and in the footer:
 - GDELT: "News data: The GDELT Project" plus a link to gdeltproject.org.
 - historical-basemaps: "Historical borders © André Ourednik and contributors, GPL-3.0" plus a link.
 - Wars layer: the war list is this project's own (facts only, GPL-3.0 like the repo). It links to English Wikipedia (CC BY-SA 4.0) and Wikidata (CC0) and copies no text from them, so a credit is a courtesy; the About page names both.
+- NASA (satellite style): "NASA Blue Marble" with NASA named, in the About page and in the legend while the satellite style is on. NASA asks for this credit.
 - Wikidata (CC0), Natural Earth (public domain), iptv-org (public domain) and globe.gl (MIT): credited as a courtesy, not as a legal requirement.
 
 ## Open verification items (closed in M1)

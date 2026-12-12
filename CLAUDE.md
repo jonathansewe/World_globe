@@ -17,6 +17,8 @@ Instructions for Claude (and any AI assistant) working in this repository.
 
 ## How to work
 
+- **Follow [RULES.md](RULES.md).** It holds the full rulebook (342 numbered rules, each with a check). Read it at the start of every session. If it conflicts with the hard rules above, the hard rules win.
+
 - **Work milestone by milestone, following [PLAN.md](PLAN.md).** Start a milestone only when the user asks. Finish one before starting the next.
 - A milestone is done only when **every acceptance check** in PLAN.md passes. Report each check as passed or failed with evidence, and never mark an unchecked box as done.
 - If a check turns out to be wrong or impossible, say so and propose a change to PLAN.md. Don't silently weaken it.

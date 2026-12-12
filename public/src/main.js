@@ -14,6 +14,28 @@ const COLORS = {
   noData: 'rgba(90, 90, 90, 0.85)',
   unnamed: 'rgba(110, 110, 110, 0.7)',
 };
+// Satellite style: the NASA image shows through, so fills are faint or empty and the
+// outlines carry the borders.
+const SAT = {
+  land: 'rgba(0, 0, 0, 0)',
+  hover: 'rgba(255, 200, 90, 0.45)',
+  selected: 'rgba(255, 140, 60, 0.5)',
+  side: 'rgba(0, 0, 0, 0)',
+  stroke: 'rgba(255, 255, 255, 0.55)',
+  noData: 'rgba(90, 90, 90, 0.5)',
+  fillAlpha: 0.55,
+};
+// Phones get the 2048 px image (about 0.3 MB), wider screens the 4096 px one (about 1.1 MB).
+const textureUrl = () => (Math.min(screen.width, screen.height) <= 600
+  ? 'textures/earth-blue-marble-2048.jpg' : 'textures/earth-blue-marble-4096.jpg');
+// '#rrggbb' or 'hsla(h, s, l, a)' with a new alpha.
+function withAlpha(color, a) {
+  if (color.startsWith('#')) {
+    const n = parseInt(color.slice(1), 16);
+    return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  }
+  return color.replace(/,\s*[\d.]+\)$/, `, ${a})`);
+}
 // Viridis, 5 classes: readable with the common forms of colour blindness.
 const SCALE = ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'];
 const PRESENT = new Date().getFullYear();
@@ -243,14 +265,17 @@ async function start() {
 
   let mode = 'present'; // or a snapshot year (number)
   let colorBy = 'none';
+  let view = 'flat'; // or 'satellite'
+  let viewTicket = 0;
   let breaks = null;
   let hovered = null;
   let selected = null;
   let openWar = null; // the war whose panel is open (M3b)
+  let legendReady = false; // renderLegend() needs the wars list, set up further down
   let focusedKey = null; // present-day country in the address bar (M6 deep links)
 
   const statsFor = (f) => wb?.countries?.[countries[f.properties.key]?.iso3] ?? null;
-  const baseColor = (f) => {
+  const flatColor = (f) => {
     if (mode !== 'present') {
       const p = f.properties;
       const owner = p.SUBJECTO || p.NAME;
@@ -260,15 +285,24 @@ async function start() {
     const v = statsFor(f)?.[colorBy]?.value;
     return v === undefined ? COLORS.noData : SCALE[classOf(v, breaks)];
   };
-  const capColor = (f) => (f === selected ? COLORS.selected : f === hovered ? COLORS.hover : baseColor(f));
+  const baseColor = (f) => {
+    const c = flatColor(f);
+    if (view !== 'satellite') return c;
+    if (c === COLORS.land) return SAT.land;
+    if (c === COLORS.noData) return SAT.noData;
+    return withAlpha(c, SAT.fillAlpha);
+  };
+  const pal = () => (view === 'satellite' ? SAT : COLORS);
+  const capColor = (f) => (f === selected ? pal().selected : f === hovered ? pal().hover : baseColor(f));
   const altitude = (f) => (f === selected || f === hovered ? 0.012 : 0.006);
   // Approximate historical borders get a fainter edge than borders set by treaty.
   const strokeColor = (f) => {
-    if (mode === 'present') return COLORS.stroke;
+    if (mode === 'present') return pal().stroke;
     const p = f.properties.BORDERPRECISION;
     return p === 3 ? 'rgba(10, 15, 15, 0.9)' : p === 2 ? 'rgba(10, 15, 15, 0.55)' : 'rgba(10, 15, 15, 0.25)';
   };
-  const refresh = () => globe.polygonCapColor(capColor).polygonAltitude(altitude).polygonStrokeColor(strokeColor);
+  const refresh = () => globe.polygonCapColor(capColor).polygonAltitude(altitude).polygonStrokeColor(strokeColor)
+    .polygonSideColor(() => pal().side);
 
   const historyName = (p) => p.NAME || 'Unnamed / unknown polity';
   const labelFor = (f) => {
@@ -276,6 +310,59 @@ async function start() {
     const p = f.properties;
     return p.SUBJECTO && p.SUBJECTO !== p.NAME ? `${historyName(p)} · under ${p.SUBJECTO}` : historyName(p);
   };
+
+  // ---- Hover card: name plus the key facts, next to the pointer --------------------------
+  // Built with textContent only. Touch screens have no hover, so a tap opens the panel instead.
+  const holderNames = (list) => (list?.length ? list.map((h) => h.name).join(', ') : 'Not listed');
+  function hoverRows(f) {
+    if (mode !== 'present') {
+      const p = f.properties;
+      return [
+        ['Controlled by', p.SUBJECTO || 'Unknown'],
+        ['Border precision', PRECISION[p.BORDERPRECISION] || 'Unknown'],
+        ['Map year', String(mode)],
+      ];
+    }
+    const s = statsFor(f);
+    const rows = [];
+    if (wb) {
+      rows.push(['Population', s?.pop ? `${fmtInt.format(s.pop.value)} (${s.pop.year})` : 'No data']);
+      rows.push(['Birth rate', s?.cbr ? `${s.cbr.value.toFixed(1)} per 1,000 (${s.cbr.year})` : 'No data']);
+    }
+    const l = leaders?.countries?.[f.properties.key];
+    if (leaders) {
+      rows.push(['Head of state', holderNames(l?.hos)]);
+      rows.push(['Head of government', holderNames(l?.hog)]);
+    }
+    const iso = countries[f.properties.key]?.iso3;
+    if (iso) rows.push(['ISO code', iso]);
+    return rows;
+  }
+  let pointer = { x: 0, y: 0, touch: false };
+  function placeHover() {
+    const card = $('hover-label');
+    if (card.hidden || window.innerWidth <= 600) return; // phones: fixed at the top (CSS)
+    const pad = 16;
+    const w = card.offsetWidth;
+    const h = card.offsetHeight;
+    let x = pointer.x + pad;
+    let y = pointer.y + pad;
+    if (x + w > window.innerWidth - 8) x = pointer.x - w - pad;
+    if (y + h > window.innerHeight - 8) y = pointer.y - h - pad;
+    card.style.left = `${Math.max(8, x)}px`;
+    card.style.top = `${Math.max(8, y)}px`;
+  }
+  function showHover(f) {
+    const card = $('hover-label');
+    if (!f || pointer.touch) { card.hidden = true; return; }
+    $('hover-name').textContent = labelFor(f);
+    fillRows($('hover-rows'), hoverRows(f));
+    $('hover-hint').textContent = mode === 'present'
+      ? 'Click for leaders, news and TV channels'
+      : 'Click for details · present-day data is hidden on historical maps';
+    card.hidden = false;
+    placeHover();
+  }
 
   function showPresentPanel(f) {
     const key = f.properties.key;
@@ -357,14 +444,18 @@ async function start() {
     .onPolygonHover((f) => {
       hovered = f;
       el.style.cursor = f ? 'pointer' : 'grab';
-      const label = $('hover-label');
-      label.textContent = f ? labelFor(f) : '';
-      label.hidden = !f;
+      showHover(f);
       refresh();
     })
     .onPolygonClick((f) => handleClick(f));
 
   globe.globeMaterial().color.set(COLORS.ocean);
+  el.addEventListener('pointermove', (e) => {
+    pointer = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
+    placeHover();
+  });
+  el.addEventListener('pointerdown', (e) => { pointer.touch = e.pointerType === 'touch'; });
+  el.addEventListener('pointerleave', () => { $('hover-label').hidden = true; });
   globe.controls().autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   globe.controls().autoRotateSpeed = 0.3;
   el.addEventListener('pointerdown', () => { globe.controls().autoRotate = false; }, { once: true });
@@ -396,44 +487,103 @@ async function start() {
   $('panel-close').addEventListener('click', closePanel);
 
   // ---- M2: colour countries by a statistic -------------------------------------------
+  // The legend explains every colour on screen, in every mode, so it is always shown.
+  function legendText(cls, text) {
+    const p = document.createElement('p');
+    p.className = cls;
+    p.textContent = text;
+    return p;
+  }
+  function legendRow(text, swatchStyle) {
+    const row = document.createElement('div');
+    row.className = 'legend-row small';
+    const sw = document.createElement('span');
+    sw.className = 'swatch';
+    Object.assign(sw.style, swatchStyle);
+    const t = document.createElement('span');
+    t.textContent = text;
+    row.append(sw, t);
+    return row;
+  }
+  function renderLegend() {
+    const legend = $('legend');
+    const sat = view === 'satellite';
+    const parts = [];
+    if (mode !== 'present') {
+      parts.push(legendText('small', `Borders of ${mode}`));
+      parts.push(legendText('small muted', 'Each colour is one ruling power. Land it controls, colonies included, shares its colour. Colours are picked from the ruler\'s name: they mean "same ruler", nothing else.'));
+      parts.push(legendRow('Unnamed or unknown polity', { background: COLORS.unnamed }));
+      parts.push(legendRow('Solid edge: border set by international law', { background: 'transparent', border: '2px solid rgba(230, 235, 240, 0.95)' }));
+      parts.push(legendRow('Lighter edge: moderately precise border', { background: 'transparent', border: '2px solid rgba(230, 235, 240, 0.55)' }));
+      parts.push(legendRow('Faint edge: approximate border', { background: 'transparent', border: '2px dashed rgba(230, 235, 240, 0.3)' }));
+    } else if (colorBy === 'none' || !breaks) {
+      parts.push(sat
+        ? legendRow('Country: outline only, over the satellite image', { background: 'transparent', border: `2px solid ${SAT.stroke}` })
+        : legendRow('Country (same colour for all: no statistic chosen)', { background: COLORS.land }));
+      if (!sat) parts.push(legendRow('Ocean', { background: COLORS.ocean, border: '1px solid #34465c' }));
+      parts.push(legendText('small muted', 'Pick "Colour by" to shade countries by population or birth rate.'));
+    } else {
+      const values = Object.values(wb.countries).map((c) => c[colorBy]?.value).filter((v) => v !== undefined);
+      const fmt = colorBy === 'pop' ? (v) => fmtShort.format(v) : (v) => v.toFixed(1);
+      const bounds = [Math.min(...values), ...breaks, Math.max(...values)];
+      parts.push(legendText('small', colorBy === 'pop' ? 'Population' : 'Births per 1,000 people'));
+      SCALE.forEach((c, i) => parts.push(legendRow(`${fmt(bounds[i])} – ${fmt(bounds[i + 1])}`, { background: sat ? withAlpha(c, SAT.fillAlpha) : c })));
+      parts.push(legendRow('No data', { background: sat ? SAT.noData : COLORS.noData }));
+      parts.push(legendText('small muted', 'Five groups with about the same number of countries each. World Bank, WDI (CC BY 4.0). Most recent year per country.'));
+    }
+    parts.push(legendRow('Country under your pointer', { background: pal().hover }));
+    parts.push(legendRow('Selected country', { background: pal().selected }));
+    if (wars.length && toggle.checked) {
+      parts.push(legendRow('Red dot: a major war in the chosen year', { background: '#ff6b5a', border: '2px solid #fff', borderRadius: '50%' }));
+    }
+    if (sat) parts.push(legendText('small muted', 'Satellite image: NASA Blue Marble (credit: NASA). A still image, not a live view.'));
+    legend.replaceChildren(...parts);
+    legend.hidden = false;
+  }
+
   function setColorBy(value) {
     colorBy = value;
-    const legend = $('legend');
     if (value === 'none' || !wb) {
       breaks = null;
-      legend.hidden = true;
-      refresh();
-      return;
+    } else {
+      const values = Object.values(wb.countries).map((c) => c[value]?.value).filter((v) => v !== undefined);
+      breaks = quintiles(values);
     }
-    const values = Object.values(wb.countries).map((c) => c[value]?.value).filter((v) => v !== undefined);
-    breaks = quintiles(values);
-    const fmt = value === 'pop' ? (v) => fmtShort.format(v) : (v) => v.toFixed(1);
-    const bounds = [Math.min(...values), ...breaks, Math.max(...values)];
-    legend.replaceChildren();
-    const title = document.createElement('p');
-    title.className = 'small';
-    title.textContent = value === 'pop' ? 'Population' : 'Births per 1,000 people';
-    legend.append(title);
-    const rows = SCALE.map((c, i) => [c, `${fmt(bounds[i])} – ${fmt(bounds[i + 1])}`]);
-    rows.push([COLORS.noData, 'No data']);
-    for (const [color, text] of rows) {
-      const row = document.createElement('div');
-      row.className = 'legend-row small';
-      const sw = document.createElement('span');
-      sw.className = 'swatch';
-      sw.style.background = color;
-      const t = document.createElement('span');
-      t.textContent = text;
-      row.append(sw, t);
-      legend.append(row);
-    }
-    const credit = document.createElement('p');
-    credit.className = 'small muted';
-    credit.textContent = 'World Bank, WDI (CC BY 4.0). Most recent year per country.';
-    legend.append(credit);
-    legend.hidden = false;
+    renderLegend();
     refresh();
   }
+
+  // ---- Map style: flat colours or the NASA satellite image ----------------------------
+  // The image is fetched only when the satellite style is first picked.
+  function setView(value) {
+    view = value === 'satellite' ? 'satellite' : 'flat';
+    $('view').value = view;
+    const mat = globe.globeMaterial();
+    const ticket = ++viewTicket;
+    // globe.gl swaps the texture and the material colour asynchronously (it sets
+    // mat.color to null while an image is shown), so wait a few frames for its result.
+    const waitFor = (test, done, frames = 600) => {
+      if (ticket !== viewTicket) return;
+      if (test()) done();
+      else if (frames > 0) requestAnimationFrame(() => waitFor(test, done, frames - 1));
+      else done(true);
+    };
+    if (view === 'satellite') {
+      status('Loading the satellite image…');
+      const before = mat.map;
+      globe.globeImageUrl(textureUrl());
+      waitFor(() => mat.map && mat.map !== before, (timedOut) => status(timedOut ? 'The satellite image is taking long to load…' : ''));
+    } else {
+      status('');
+      globe.globeImageUrl(null);
+      if (mat.map) { mat.map.dispose(); mat.map = null; mat.needsUpdate = true; }
+      waitFor(() => mat.color, () => mat.color?.set(COLORS.ocean));
+    }
+    renderLegend();
+    refresh();
+    writeHash();
+  }
+  $('view').addEventListener('change', () => setView($('view').value));
   const colorSelect = $('color-by');
   colorSelect.disabled = !wb;
   if (!wb) colorSelect.title = 'Statistics are not loaded yet';
@@ -492,7 +642,7 @@ async function start() {
     hovered = null;
     closePanel();
     colorSelect.disabled = mode !== 'present' || !wb;
-    $('legend').hidden = mode !== 'present' || colorBy === 'none';
+    renderLegend();
     globe.polygonsData(features);
     refresh();
   }
@@ -546,6 +696,7 @@ async function start() {
     $('wars-note').textContent = !on ? 'Wars hidden'
       : active.length ? `Wars ${label}: ${active.map((w) => w.name).join(', ')}` : `No listed war ${label}`;
     if (openWar && !active.includes(openWar)) closePanel();
+    if (legendReady) renderLegend();
   }
 
   function showWarPanel(w) {
@@ -676,12 +827,14 @@ async function start() {
     if (focusedKey && !$('panel').hidden) p.set('country', focusedKey);
     const y = Number(slider.value);
     if (y < PRESENT) p.set('year', String(y));
+    if (view === 'satellite') p.set('view', 'satellite');
     const h = p.toString();
     // window.history: inside start(), "history" is the borders index.
     if (h !== location.hash.slice(1)) window.history.replaceState(null, '', h ? `#${h}` : `${location.pathname}${location.search}`);
   }
   async function applyHash() {
     const p = new URLSearchParams(location.hash.slice(1));
+    if (p.get('view') === 'satellite' && view !== 'satellite') setView('satellite');
     if (!p.has('country') && !p.has('year')) return;
     applyingHash = true;
     try {
@@ -715,9 +868,22 @@ async function start() {
     setYear,
     focusCountry,
     findCountry,
-    current: () => ({ mode, features: globe.polygonsData() }),
+    current: () => ({ mode, view, features: globe.polygonsData() }),
+    setView,
+    // Runs the same code as a real pointer hover, for the smoke test.
+    hover: (key) => {
+      const f = key ? globe.polygonsData().find((x) => (x.properties.key ?? x.properties.NAME) === key) : null;
+      hovered = f;
+      showHover(f);
+      refresh();
+      return Boolean(f);
+    },
   };
 
+  // Small screens: the legend starts folded so the globe keeps its space; one tap opens it.
+  if (window.innerWidth <= 600 || window.innerHeight < 900) $('legend-box').open = false;
+  legendReady = true;
+  renderLegend();
   status('');
   await applyHash();
 }

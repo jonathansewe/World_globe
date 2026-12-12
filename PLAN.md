@@ -192,6 +192,14 @@ Added 2026-11-27 at the user's request. Built only after M3 is done, because it 
 - [x] Deep link `#country=DEU&year=1914` opens on Germany in 1914. *(2026-12-09: smoke test.)*
 - [x] README describes how to run the site, the architecture and the licenses as they are at launch. *(2026-12-09: README rewritten.)*
 
+## Fixes after launch (2026-12-11, owner request)
+
+Not a milestone: fixes the owner asked for after looking at the site.
+
+- **Hover card.** Hovering a country shows its name, population and birth rate (each with its year), heads of state and government, and ISO code, next to the pointer. On historical maps it shows the polity, its ruler and border precision. Touch screens skip it (no hover there) and a tap opens the panel. *(Smoke tests "Hover card shows name, population and birth rate" and "Hover card hides …" pass.)*
+- **Colour legend in every mode.** "What the colours mean" explains the default colours, the statistics classes, the historical colours and edge strengths, the hover and selected colours and the war markers. It starts folded on small screens. *(Smoke tests "Legend explains …" pass.)*
+- **Satellite map style.** A "Map style" choice adds NASA Blue Marble imagery under the borders, loaded only when picked; the address bar keeps `view=satellite`. Google Earth imagery is ruled out because it needs an API key (DATA_SOURCES.md section 9). *(Smoke tests "Satellite image is not loaded until picked", "Satellite style shows …" and "Flat style restores …" pass.)* Open: the exact NASA record of the image (⚠️ in DATA_SOURCES.md section 9), and a look on a real phone.
+
 ---
 
 ## Risk register
