@@ -224,9 +224,14 @@ try {
     // HTML markers are placed on render, and newPage() pauses the render loop: resume it here.
     await wp.evaluate(() => { const g = window.__worldGlobe.globe; g.controls().autoRotate = false; g.resumeAnimation(); g.pointOfView({ lat: 38.3, lng: 127, altitude: 2 }, 0); });
     await wp.waitForTimeout(500);
+    // Pause again once the markers are placed: a marker that moves by a sub-pixel each
+    // frame never counts as "stable" for Playwright, which made this click flaky in CI.
+    await wp.evaluate(() => window.__worldGlobe.globe.pauseAnimation());
     const marker = wp.locator('.war-marker[aria-label^="War: Korean War"]');
     check('M3b: markers are buttons with a screen-reader label', await marker.count() === 1 && await marker.evaluate((b) => b.tagName === 'BUTTON'), await marker.getAttribute('aria-label'));
     await marker.click();
+    // Resume the loop: the sweep below compares frames with the globe rendering, as before.
+    await wp.evaluate(() => window.__worldGlobe.globe.resumeAnimation());
     const title = await wp.locator('#panel-name').textContent();
     const srcLinks = await wp.locator('#panel-codes a').evaluateAll((as) => as.map((a) => [a.href, a.rel]));
     check('M3b: clicking a marker opens the war with its sources', title === 'Korean War' && srcLinks.length === 2 && srcLinks.some(([h]) => h.startsWith('https://en.wikipedia.org/wiki/Korean_War')) && srcLinks.some(([h]) => h.startsWith('https://www.wikidata.org/')) && srcLinks.every(([, r]) => r.includes('noopener')), `${title} ${srcLinks.map((l) => l[0]).join(' ')}`);
@@ -393,6 +398,77 @@ try {
   await page.selectOption('#view', 'flat');
   await page.waitForFunction(() => window.__worldGlobe.globe.globeMaterial().color?.getHexString() === '0b2545', null, { timeout: 30000 });
   check('Flat style restores the ocean colour and drops the image', await page.evaluate(() => !window.__worldGlobe.globe.globeMaterial().map));
+
+  // M7: zoomable NASA GIBS tiles. Mocked here, so the test runs without internet.
+  {
+    const gp = await newPage({ viewport: { width: 1280, height: 800 } });
+    const gErrors = [];
+    gp.on('pageerror', (e) => gErrors.push(e.message));
+    const tile = readFileSync('public/textures/earth-blue-marble-2048.jpg');
+    let gibsRequests = 0;
+    await gp.route('https://gibs.earthdata.nasa.gov/**', (r) => {
+      gibsRequests++;
+      r.fulfill({ status: 200, contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' }, body: tile });
+    });
+    await gp.goto(URL);
+    await gp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+    check('M7: no GIBS request until the style is picked', gibsRequests === 0, `${gibsRequests} requests`);
+    await gp.selectOption('#view', 'gibs');
+    await gp.waitForFunction(() => typeof window.__worldGlobe.globe.globeTileEngineUrl() === 'function', null, { timeout: 30000 });
+    await gp.evaluate(() => window.__worldGlobe.globe.resumeAnimation());
+    await gp.waitForTimeout(3000);
+    await gp.evaluate(() => window.__worldGlobe.globe.pauseAnimation());
+    const legendG = await gp.locator('#legend').textContent();
+    check('M7: GIBS style loads tiles, credits NASA GIBS and goes into the address', gibsRequests > 0 && legendG.includes('NASA GIBS')
+      && (await gp.evaluate(() => location.hash)).includes('view=gibs'), `${gibsRequests} tile requests`);
+    await gp.selectOption('#view', 'flat');
+    const before = gibsRequests;
+    await gp.evaluate(() => window.__worldGlobe.globe.resumeAnimation());
+    await gp.waitForTimeout(2000);
+    await gp.evaluate(() => window.__worldGlobe.globe.pauseAnimation());
+    check('M7: switching away stops GIBS requests', gibsRequests === before && !(await gp.evaluate(() => window.__worldGlobe.globe.globeTileEngineUrl())),
+      `${gibsRequests - before} new requests after switching`);
+    check('M7: no page errors', gErrors.length === 0, gErrors.join(' | '));
+    await gp.close();
+
+    // GIBS unreachable: the single NASA image is shown instead, with a short message.
+    const bp = await newPage({ viewport: { width: 1280, height: 800 } });
+    await bp.route('https://gibs.earthdata.nasa.gov/**', (r) => r.abort());
+    await bp.goto(URL);
+    await bp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+    await bp.selectOption('#view', 'gibs');
+    await bp.waitForFunction(() => window.__worldGlobe.current().view === 'satellite', null, { timeout: 30000 });
+    await bp.waitForFunction(() => window.__worldGlobe.globe.globeMaterial().map?.image, null, { timeout: 60000 });
+    // The message replaces "Loading…" on the frame after the image arrives: wait for it.
+    await bp.waitForFunction(() => document.getElementById('status').textContent.includes("can't be reached"), null, { timeout: 15000 }).catch(() => {});
+    const msg = await bp.locator('#status').textContent();
+    check('M7: with GIBS blocked, the single image is shown with a message', msg.includes("can't be reached"), msg);
+    await bp.close();
+
+    // Real tiles, only where the internet is reachable (CI): screenshots at three zoom levels.
+    if (process.env.GIBS_LIVE === '1') {
+      const lp = await newPage({ viewport: { width: 1280, height: 800 } });
+      await lp.goto(URL);
+      await lp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+      await lp.selectOption('#view', 'gibs');
+      await lp.waitForFunction(() => typeof window.__worldGlobe.globe.globeTileEngineUrl() === 'function', null, { timeout: 30000 });
+      // Report only: a slow or unreachable NASA server must not fail CI (RULES K9).
+      // Software WebGL is too slow to screenshot while the globe renders, so it is
+      // paused after the tiles have had time to load.
+      try {
+        for (const [name, alt] of [['globe', 2.5], ['region', 0.6], ['city', 0.05]]) {
+          await lp.evaluate((a) => { const g = window.__worldGlobe.globe; g.resumeAnimation(); g.pointOfView({ lat: 48.86, lng: 2.35, altitude: a }, 0); }, alt);
+          await lp.waitForTimeout(10000);
+          await lp.evaluate(() => window.__worldGlobe.globe.pauseAnimation());
+          await lp.screenshot({ path: `test-results/m7-gibs-${name}.png`, timeout: 60000 });
+        }
+        console.log('NOTE  M7: real GIBS screenshots saved in test-results/ (CI artifact "screenshots")');
+      } catch (err) {
+        console.log(`NOTE  M7: real GIBS screenshots not taken: ${err.message.split('\n')[0]}`);
+      }
+      await lp.close();
+    }
+  }
 
   // Phone (390 px wide)
   const phone = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

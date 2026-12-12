@@ -33,6 +33,8 @@ jobs:
       - name: Install Chromium for the smoke test
         run: npx playwright install --with-deps chromium
       - name: Browser smoke test
+        env:
+          GIBS_LIVE: '1' # CI has internet: also screenshot real NASA GIBS tiles (PLAN M7)
         run: mkdir -p test-results && node tests/smoke.mjs
       - name: Keep screenshots
         if: always()
@@ -61,3 +63,6 @@ jobs:
       - name: Re-check TV channels against iptv-org (report only)
         continue-on-error: true
         run: node scripts/check-tv.mjs data
+      - name: Check NASA GIBS layers and CORS (report only, PLAN M7)
+        continue-on-error: true
+        run: node scripts/check-gibs.mjs

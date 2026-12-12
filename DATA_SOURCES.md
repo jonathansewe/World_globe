@@ -220,18 +220,26 @@ Added 2026-12-11.
 - **License 📄:** NASA's Visible Earth image-use policy says the only mandatory credit is NASA, and NASA material isn't protected by copyright unless noted. Public-domain material can ship in a GPL-3.0 project. The About page and the legend credit NASA.
 - **Why not Google Earth:** Google's photorealistic 3D tiles need an API key and come with Google's terms of service. This project has no keys by design (CLAUDE.md), so they are ruled out.
 
-## 10. NASA GIBS (planned for M7)
+## 10. NASA GIBS (zoomable satellite style, M7)
 
-Researched 2026-12-12 by web search only; this container can't reach `gibs.earthdata.nasa.gov`. Nothing here is used yet.
+Researched 2026-12-12. This container can't reach `gibs.earthdata.nasa.gov`, so the ✅ facts come from `scripts/check-gibs.mjs`, which runs in the pull request's CI job (`wars-links`) and reports through GitHub annotations.
 
-- **What it is 📄:** NASA's Global Imagery Browse Services: over 1,000 satellite imagery products for the whole world, most updated daily, served as map tiles (OGC WMTS) for web clients.
-- **Tile URL for Web Mercator (EPSG:3857) 📄:** `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{Layer}/default/{Time}/{TileMatrixSet}/{z}/{y}/{x}.{ext}`, from the GIBS API docs. A published example uses `GoogleMapsCompatible_Level9` for a MODIS corrected-reflectance layer.
-- **Layer and zoom limit ⚠️:** not chosen. The true-colour layer `MODIS_Terra_CorrectedReflectance_TrueColor` is documented at 250 m for EPSG:4326; its EPSG:3857 tile matrix set must be read from the WMTS GetCapabilities file in M7 step 1.
-- **Dates 📄:** a request without a date returns the current UTC date, and many of today's tiles are empty because the satellites are still passing over. M7 must use a fixed past date or a layer without a date.
-- **Key 📄:** none found in the docs; to be confirmed in M7 step 1.
-- **CORS ⚠️:** unknown. WebGL needs it. This decides whether M7 can ship.
-- **License and credit ⚠️:** NASA imagery generally requires only a NASA credit (see section 9); the GIBS-specific data use policy must be read and recorded in M7 step 1.
-- **Known issue 📄:** a 2023 Earthdata forum thread reports MODIS true-colour tiles coming back black for some dates. M7 needs the fallback described in PLAN.md.
+- **What it is 📄:** NASA's Global Imagery Browse Services: over 1,000 satellite imagery products for the whole world, served as map tiles (OGC WMTS).
+- **Tile URL ✅:** `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{Layer}/default/{Time}/{TileMatrixSet}/{z}/{y}/{x}.jpg`. A layer with no date takes `default` for `{Time}`; a z2 tile answered HTTP 200 that way.
+- **Layers checked ✅ (CI, 2026-12-12):**
+
+| Layer | Tile matrix set | Date dimension | z2 tile | CORS | Cache-Control |
+|---|---|---|---|---|---|
+| `BlueMarble_ShadedRelief_Bathymetry` **(chosen)** | `GoogleMapsCompatible_Level8` | none | 200, JPEG | `*` | `public, max-age=259200` |
+| `BlueMarble_NextGeneration` | `GoogleMapsCompatible_Level8` | none | 200, JPEG | `*` | `no-store` |
+| `VIIRS_SNPP_CorrectedReflectance_TrueColor` | `GoogleMapsCompatible_Level9` | yes, default 2026-11-02 | 200, JPEG | `*` | `no-store` |
+| `MODIS_Terra_CorrectedReflectance_TrueColor` | `GoogleMapsCompatible_Level9` | yes, default 2026-12-02 | 200, JPEG (1,665 bytes) | `*` | `no-store` |
+
+- **Why that layer:** it has no date, so it never shows half-empty "today" tiles (GIBS docs, 📄) or a black day; its tiles may be cached for 3 days; level 8 is roughly 16 times sharper than the 4096 px single image. The daily true-colour layers go one level deeper but carry clouds and gaps.
+- **Key ✅:** none. The CI requests sent no key and got HTTP 200.
+- **CORS ✅:** `Access-Control-Allow-Origin: *` on every tile checked, so WebGL can draw them.
+- **Data use 📄:** the Earthdata data use policy says NASA-led mission data are CC0 unless marked otherwise, and asks users to cite the data. GIBS asks for the acknowledgement "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)." The About page carries it.
+- **Known limit:** globe.gl hides the base sphere while its tile engine is on, so a tile that fails mid-session leaves a dark square. The site checks one tile before switching and falls back to the single image when GIBS can't be reached.
 
 ---
 

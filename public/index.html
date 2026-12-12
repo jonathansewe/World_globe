@@ -76,7 +76,8 @@
       <label for="view" class="small muted">Map style</label>
       <select id="view" aria-label="Map style">
         <option value="flat">Flat colours</option>
-        <option value="satellite">Satellite (NASA Blue Marble)</option>
+        <option value="satellite">Satellite, single image (NASA Blue Marble)</option>
+        <option value="gibs">Satellite, zoomable (NASA GIBS)</option>
       </select>
     </div>
     <div id="colorbar">
@@ -113,6 +114,7 @@
       <li>TV channels: the <a href="https://github.com/iptv-org/database">iptv-org database</a> (public domain, Unlicense), refreshed weekly; public broadcasters chosen by hand. Links only: this site never plays or embeds video.</li>
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
       <li>Satellite view: NASA Blue Marble imagery. NASA material is not protected by copyright unless noted; credit: NASA. Loaded only when you pick the satellite style.</li>
+      <li>Zoomable satellite view: imagery from NASA's <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, part of NASA's Earth Science Data and Information System (ESDIS), layer "Blue Marble, shaded relief and bathymetry". Loaded tile by tile from NASA only when you pick this style.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
     </ul>
     <form method="dialog"><button type="submit">Close</button></form>
