@@ -217,7 +217,9 @@ async function renderNews(key, name) {
   newsIndex ??= getJSON('data/news/index.json').catch(() => null);
   const index = await newsIndex;
   if (ticket !== newsTicket) return;
-  if (!index) return newsState('Headlines are unavailable right now. Try again later.', 'warn');
+  // No news index at all (the refresh Action hasn't produced data yet, or can't be reached):
+  // hide the whole block instead of showing an error on every country.
+  if (!index) { $('panel-news').hidden = true; return; }
   if (index.noCode?.[key]) return newsState(`No headlines: ${index.noCode[key]}, so its outlets can't be told apart from its neighbours'.`);
   if (!newsCache.has(key)) {
     newsCache.set(key, fetch(`data/news/${encodeURIComponent(key)}.json`).then((r) => {
