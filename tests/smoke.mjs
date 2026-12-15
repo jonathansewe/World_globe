@@ -119,7 +119,9 @@ try {
     np.on('pageerror', (e) => newsErrors.push(e.message));
     const requests = [];
     np.on('request', (r) => requests.push(r.url()));
-    const realNews = existsSync('public/data/news/index.json');
+    // Always use fixtures: the real news data is partial (the Action fills it a few countries per run),
+    // so tests that need a headline for a given country can't rely on it.
+    const realNews = false;
     const index = JSON.parse(readFileSync('public/data/country-index.json', 'utf8'));
     const all = Object.entries(index.countries ?? index);
     if (!realNews) {
