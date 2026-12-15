@@ -6,7 +6,7 @@
 import { appendFile } from 'node:fs/promises';
 import { WDQS_ENDPOINT, BOT_USER_AGENT } from '../public/src/config.js';
 
-export const NAMES = ['Gaza war', 'Gaza–Israel conflict', 'Israel–Hamas war', 'First Intifada', 'Second Intifada', 'Israeli–Palestinian conflict', 'Russo-Ukrainian War', 'Syrian civil war', 'Yemeni civil war', 'Sudanese civil war (2023–present)'];
+export const NAMES = ['Gaza war', 'Gaza–Israel conflict', '2023 Israel–Hamas war', 'Gaza War 2008', 'Operation Cast Lead', 'First Intifada', 'Second Intifada', 'Israeli–Palestinian conflict', 'Russo-Ukrainian War', 'Syrian civil war', 'Yemeni civil war', 'Sudanese civil war (2023–present)'];
 
 async function sparql(query) {
   for (let attempt = 1; ; attempt++) {
@@ -27,14 +27,14 @@ async function sparql(query) {
 }
 const v = (row, k) => row[k]?.value ?? '';
 const out = [];
-const say = (s = '') => { out.push(s); console.log(s); };
+const say = (...s) => { for (const l of s) { out.push(l); console.log(l); } };
 
 async function main() {
   say('# Conflict rule diagnosis', '');
   for (const name of NAMES) {
     try {
       const rows = await sparql(`SELECT ?w (SAMPLE(?cl) AS ?class) (MIN(?s) AS ?start) (MAX(?e) AS ?end) (COUNT(DISTINCT ?co) AS ?coords) (COUNT(DISTINCT ?pl) AS ?places) (SAMPLE(?links) AS ?links) (SAMPLE(?art) AS ?art) (MAX(?isWar) AS ?isWar) (MAX(?isAC) AS ?isAC) WHERE {
-        ?w rdfs:label "${name}"@en .
+        SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch" ; wikibase:endpoint "www.wikidata.org" ; mwapi:search "${name}" ; mwapi:language "en" . ?w wikibase:apiOutputItem mwapi:item . }
         OPTIONAL { ?w wdt:P31 ?t . ?t rdfs:label ?cl FILTER(LANG(?cl)="en") }
         OPTIONAL { ?w wdt:P580 ?s } OPTIONAL { ?w wdt:P582 ?e } OPTIONAL { ?w wdt:P625 ?co } OPTIONAL { ?w wdt:P276|wdt:P17 ?pl }
         OPTIONAL { ?w wikibase:sitelinks ?links }
