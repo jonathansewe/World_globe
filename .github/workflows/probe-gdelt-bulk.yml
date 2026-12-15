@@ -1,0 +1,26 @@
+# One-off, read-only probe of GDELT's 15-minute bulk files. Run by hand; the report appears in
+# the run summary. It never commits and never runs on pushes.
+name: Probe GDELT bulk files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe
+        run: node scripts/probe-gdelt-bulk.mjs
