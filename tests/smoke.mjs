@@ -198,6 +198,18 @@ try {
     await np.evaluate(() => window.__worldGlobe.setYear(1914));
     await np.evaluate(() => window.__worldGlobe.select(window.__worldGlobe.current().features[0].properties.NAME ?? ''));
     check('M5: headlines are hidden on a historical map', await np.locator('#panel-news').isHidden());
+    // No news data at all: the whole News block stays hidden, with no error text.
+    {
+      const mp = await newPage({ viewport: { width: 1280, height: 800 } });
+      await mp.route('**/data/news/*.json', (route) => route.fulfill({ status: 404, body: 'Not Found' }));
+      await mp.goto(URL);
+      await mp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+      await mp.evaluate(() => window.__worldGlobe.select('DEU'));
+      await mp.waitForFunction(() => document.querySelector('#panel-name')?.textContent === 'Germany', null, { timeout: 15000 });
+      await mp.waitForTimeout(1500);
+      check('News block is hidden when there is no news data (no error text on every country)', await mp.locator('#panel-news').isHidden(), '');
+      await mp.close();
+    }
     check('M5: no page errors on the news page', newsErrors.length === 0, newsErrors.join(' | '));
     await np.close();
   }

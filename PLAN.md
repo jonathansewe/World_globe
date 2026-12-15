@@ -202,6 +202,8 @@ Not a milestone: fixes the owner asked for after looking at the site.
 
 - **Year slider steps (2026-12-12, owner report: "the years skip").** The arrow keys used to jump between the 32 border maps (for example 1900 to 1914). *Changed 2026-12-12. Was: "Arrow keys step one snapshot" (M3).* Now arrows step one year, Shift+arrow and PageUp/PageDown ten years, and Home and End jump to the ends. New buttons jump to the previous or next border map and step one year, and a "Go to year" box takes a typed year (clamped to the slider's range). Dragging on a phone still moves about four years per pixel, which is why the −1/+1 buttons and the box exist. *(Smoke tests "Slider keys", "Year buttons", "Typing a year" and "A typed year past the end".)*
 
+- **News block hidden until news data exists (2026-12-14, owner request: "hide it").** Until the news Action first succeeds on `main`, `data/news/index.json` is missing and every country showed "Headlines are unavailable right now". *Changed 2026-12-14. Was: M5 "Clear states for loading, no recent articles, no GDELT code, and unavailable".* Now a missing news index hides the whole News block. The "unavailable" message stays for a single country whose file fails to load while the index exists. *(Smoke test "News block is hidden when there is no news data".)*
+
 ## M7: Zoomable satellite imagery (NASA GIBS)
 
 Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.**
