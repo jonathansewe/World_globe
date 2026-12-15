@@ -33,6 +33,10 @@ export const CENTURY = 100;
 // 190 of them at 30, 343 at 20 and 881 at 10. The Intifadas have 54 and 50.
 // (No # comments inside the query: it is sent on one line, so a comment would swallow the rest.)
 export const MIN_LINKS_OTHER = 30;
+// Classes that are not wars even when Wikidata files them under "armed conflict" (owner choice
+// 2026-12-15, option 3: filter by type): battle, military operation, military campaign, coup
+// d'état, protest, terrorist attack.
+export const EXCLUDED_CLASSES = ['Q178561', 'Q645883', 'Q831663', 'Q45382', 'Q273120', 'Q2223653'];
 
 // One row per war. Coordinates and place coordinates are joined with "|" so a war with several
 // places is still one row. The window keeps each query well inside WDQS's 60-second limit.
@@ -56,7 +60,7 @@ export const warsQuery = (fromYear, toYear) => select(fromYear, toYear, '?w wdt:
 
 export const otherConflictsQuery = (fromYear, toYear) => select(fromYear, toYear, `?w wdt:P31 ?t . ?t wdt:P279* wd:Q350604 .
   FILTER NOT EXISTS { ?w wdt:P31 ?tw . ?tw wdt:P279* wd:Q198 }
-  FILTER NOT EXISTS { ?w wdt:P31 ?tb . ?tb wdt:P279* wd:Q178561 }
+  FILTER NOT EXISTS { ?w wdt:P31 ?tb . ?tb wdt:P279* ?bad . VALUES ?bad { ${EXCLUDED_CLASSES.map((c) => `wd:${c}`).join(' ')} } }
   ?w wikibase:sitelinks ?lk . FILTER(?lk >= ${MIN_LINKS_OTHER})`);
 
 // "Point(lon lat)" -> { lat, lon } or null.
