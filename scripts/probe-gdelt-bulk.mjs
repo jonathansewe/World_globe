@@ -6,7 +6,7 @@ import { writeFileSync, appendFileSync } from 'node:fs';
 
 const UA = 'WorldGlobeBot/1.0 (+https://github.com/jonathansewe/World_globe)';
 const out = [];
-const say = (s = '') => { out.push(s); console.log(s); };
+const say = (...s) => { for (const l of s.length ? s : ['']) { out.push(l); console.log(l); } };
 const get = async (url) => {
   const res = await fetch(url, { headers: { 'User-Agent': UA } });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
@@ -18,11 +18,22 @@ async function main() {
   say('# GDELT bulk probe', '', '```', last.trim(), '```', '');
   const gkgUrl = last.split('\n').map((l) => l.trim().split(/\s+/)[2]).find((u) => u?.endsWith('.gkg.csv.zip'));
   if (!gkgUrl) throw new Error('no gkg url in lastupdate.txt');
-  const zip = await get(gkgUrl);
-  writeFileSync('/tmp/gkg.zip', zip);
-  const text = execFileSync('unzip', ['-p', '/tmp/gkg.zip'], { maxBuffer: 512 * 1024 * 1024 }).toString('utf8');
-  const rows = text.split('\n').filter(Boolean).map((l) => l.split('\t'));
-  say(`File ${gkgUrl.split('/').pop()}: ${(zip.length / 1024).toFixed(0)} KB zipped, ${rows.length} rows, columns per row: ${[...new Set(rows.map((r) => r.length))].join(', ')}`, '');
+  // The newest file plus the 11 before it (3 hours): one file alone is too small to judge coverage.
+  const stamp = /(\d{14})\.gkg/.exec(gkgUrl)[1];
+  const t0 = Date.UTC(+stamp.slice(0, 4), +stamp.slice(4, 6) - 1, +stamp.slice(6, 8), +stamp.slice(8, 10), +stamp.slice(10, 12));
+  const rows = []; let kb = 0; let files = 0;
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(t0 - i * 15 * 60_000);
+    const s = d.toISOString().replace(/[-:T]/g, '').slice(0, 14);
+    try {
+      const zip = await get(`http://data.gdeltproject.org/gdeltv2/${s}.gkg.csv.zip`);
+      writeFileSync('/tmp/gkg.zip', zip);
+      const text = execFileSync('unzip', ['-p', '/tmp/gkg.zip'], { maxBuffer: 512 * 1024 * 1024 }).toString('utf8');
+      rows.push(...text.split('\n').filter(Boolean).map((l) => l.split('\t')));
+      kb += zip.length / 1024; files++;
+    } catch (e) { say(`skipped ${s}: ${String(e.message).slice(0, 100)}`); }
+  }
+  say(`${files} files (3 hours): ${kb.toFixed(0)} KB zipped, ${rows.length} rows, columns per row: ${[...new Set(rows.map((r) => r.length))].join(', ')}`, '');
   const titleOf = (r) => /<PAGE_TITLE>([^<]*)<\/PAGE_TITLE>/.exec(r[26] ?? '')?.[1] ?? '';
   const withTitle = rows.filter((r) => titleOf(r)).length;
   say(`Rows with a PAGE_TITLE in the extras field (column 27): ${withTitle} (${((100 * withTitle) / rows.length).toFixed(0)}%)`, '');
