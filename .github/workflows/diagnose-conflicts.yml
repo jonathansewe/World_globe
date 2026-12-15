@@ -1,0 +1,26 @@
+# One-off, read-only diagnosis of why some conflicts fail the wars-layer rule. Run by hand;
+# the report appears in the run summary. It never commits and never runs on pushes.
+name: Diagnose conflicts in Wikidata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  count:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Diagnose
+        run: node scripts/diagnose-conflicts.mjs
