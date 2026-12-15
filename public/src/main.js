@@ -221,6 +221,8 @@ async function renderNews(key, name) {
   // hide the whole block instead of showing an error on every country.
   if (!index) { $('panel-news').hidden = true; return; }
   if (index.noCode?.[key]) return newsState(`No headlines: ${index.noCode[key]}, so its outlets can't be told apart from its neighbours'.`);
+  // The index lists every country that has a file. Asking for one that isn't listed only earns a 404.
+  if (index.counts && !(key in index.counts)) return newsState(`Headlines for ${name} haven't been collected yet. Check back later.`);
   if (!newsCache.has(key)) {
     newsCache.set(key, fetch(`data/news/${encodeURIComponent(key)}.json`).then((r) => {
       if (r.status === 404) return null;
