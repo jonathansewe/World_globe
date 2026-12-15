@@ -147,12 +147,16 @@ footer {
 .tag.pub { background: #3b2f12; color: #ffcf7a; }
 #warsbar { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
 #warsbar input { accent-color: #ff6b5a; vertical-align: -2px; }
+#allwarsbar { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+#allwarsbar input { accent-color: #b48cff; vertical-align: -2px; }
+#allwars-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 #wars-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .war-marker {
   pointer-events: auto; cursor: pointer;
   width: 14px; height: 14px; padding: 0; border-radius: 50%;
   background: #ff6b5a; border: 2px solid #fff; box-shadow: 0 0 0 3px rgba(255, 107, 90, 0.35);
 }
+.war-marker.wiki { width: 10px; height: 10px; background: #b48cff; box-shadow: 0 0 0 3px rgba(180, 140, 255, 0.35); }
 .war-marker:hover, .war-marker:focus-visible { background: #ffd0c8; outline: 2px solid #ffb45a; outline-offset: 2px; }
 #viewbar { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 #viewbar select { background: #1a2636; color: inherit; border: 1px solid #34465c; border-radius: 6px; padding: 4px 6px; }

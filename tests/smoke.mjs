@@ -294,6 +294,63 @@ try {
     await wp.close();
   }
 
+  // M9: all recorded wars (Wikidata), off by default.
+  {
+    const rp = await newPage({ viewport: { width: 1280, height: 800 } });
+    const errs = [];
+    rp.on('pageerror', (e) => errs.push(e.message));
+    const requests = [];
+    rp.on('request', (r) => requests.push(r.url()));
+    await rp.goto(URL);
+    await rp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+    const aria = await rp.locator('#allwars-toggle').getAttribute('aria-label');
+    check('M9: the recorded-wars layer is off by default, has an ARIA label, and nothing from data/conflicts loads',
+      !(await rp.locator('#allwars-toggle').isChecked()) && Boolean(aria) && !requests.some((u) => /\/data\/conflicts\//.test(u)), `${aria} | ${requests.filter((u) => /conflicts/.test(u)).join(' ')}`);
+    await rp.evaluate(() => window.__worldGlobe.setYear(1914));
+    await rp.locator('#allwars-toggle').check();
+    // HTML markers are placed on render and newPage() pauses the render loop: resume it (as above).
+    await rp.evaluate(() => { const g = window.__worldGlobe.globe; g.controls().autoRotate = false; g.resumeAnimation(); g.pointOfView({ lat: 48, lng: 15, altitude: 2 }, 0); });
+    await rp.waitForFunction(() => document.querySelectorAll('.war-marker.wiki').length > 0, null, { timeout: 90000 }).catch(() => {});
+    await rp.evaluate(() => window.__worldGlobe.globe.pauseAnimation());
+    const wikiCount = await rp.locator('.war-marker.wiki').count();
+    const note = await rp.locator('#allwars-note').textContent();
+    const chunkReqs = requests.filter((u) => /\/data\/conflicts\//.test(u)).map((u) => u.split('/').pop());
+    check('M9: switching it on at 1914 shows recorded wars and loads only the 1900s file (plus the index)',
+      wikiCount > 0 && /recorded wars in 1914/.test(note) && chunkReqs.includes('1900.json') && !chunkReqs.includes('2000.json') && chunkReqs.length <= 2, `${wikiCount} markers | ${note} | ${chunkReqs.join(', ')}`);
+    const first = await rp.evaluate(() => {
+      const b = document.querySelector('.war-marker.wiki:not([aria-hidden])');
+      if (!b) return 'Recorded war: (no marker found), x';
+      const label = b.getAttribute('aria-label');
+      b.click();
+      return label;
+    });
+    const title = first.replace(/^Recorded war: /, '').replace(/, [^,]*$/, '');
+    const panel = await rp.evaluate(() => ({
+      name: document.querySelector('#panel-name').textContent,
+      sub: document.querySelector('#panel-name-fr').textContent,
+      links: [...document.querySelectorAll('#panel-codes a')].map((a) => [a.href, a.rel]),
+      credit: document.querySelector('#panel-credit').textContent,
+    }));
+    check('M9: clicking a recorded war opens it with Wikipedia and Wikidata links and the machine-collected warning',
+      panel.name === title && /from Wikidata/.test(panel.sub) && panel.links.length === 2 && panel.links.every(([, r]) => r.includes('noopener'))
+        && panel.links.some(([h]) => h.startsWith('https://www.wikidata.org/wiki/Q')) && /not checked by hand/.test(panel.credit), `${panel.name} | ${panel.sub} | ${panel.links.map((l) => l[0]).join(' ')}`);
+    await rp.locator('#allwars-toggle').uncheck();
+    await rp.waitForFunction(() => document.querySelectorAll('.war-marker.wiki').length === 0, null, { timeout: 5000 }).catch(() => {});
+    check('M9: switching it off removes the recorded-war markers', await rp.locator('.war-marker.wiki').count() === 0, '');
+    check('M9: no page errors with the recorded-wars layer', errs.length === 0, errs.join(' | '));
+    await rp.close();
+
+    const fp = await newPage({ viewport: { width: 1280, height: 800 } });
+    await fp.route('**/data/conflicts/*.json', (route) => route.fulfill({ status: 503, body: 'Service Unavailable' }));
+    await fp.goto(URL);
+    await fp.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
+    await fp.locator('#allwars-toggle').check();
+    await fp.waitForFunction(() => /unavailable/.test(document.querySelector('#allwars-note').textContent), null, { timeout: 60000 }).catch(() => {});
+    check('M9: with the data unavailable (mocked 503) the layer says so and the rest keeps working',
+      /unavailable/.test(await fp.locator('#allwars-note').textContent()) && await fp.locator('#wars-toggle').isChecked(), '');
+    await fp.close();
+  }
+
   // M6: deep links, search, TV links, About attributions.
   {
     const mp = await newPage({ viewport: { width: 1280, height: 800 } });
