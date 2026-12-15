@@ -36,26 +36,28 @@ export const MIN_LINKS_OTHER = 30;
 
 // One row per war. Coordinates and place coordinates are joined with "|" so a war with several
 // places is still one row. The window keeps each query well inside WDQS's 60-second limit.
-export const warsQuery = (fromYear, toYear) => `
+// Two queries share this shape: wars (Q198), and other armed conflicts (see MIN_LINKS_OTHER).
+// They are kept apart: one query joining both with UNION returned HTTP 500 from WDQS.
+const select = (fromYear, toYear, kindPattern) => `
 SELECT ?w ?title ?links (MIN(?s) AS ?start) (MAX(?e) AS ?end)
   (GROUP_CONCAT(DISTINCT STR(?co); separator="|") AS ?coords)
   (GROUP_CONCAT(DISTINCT STR(?pc); separator="|") AS ?placeCoords)
 WHERE {
+  ${kindPattern}
   ?w wdt:P580 ?s . FILTER(YEAR(?s) >= ${fromYear} && YEAR(?s) < ${toYear})
   ?art schema:about ?w ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?title .
   ?w wikibase:sitelinks ?links .
-  {
-    ?w wdt:P31 ?t . ?t wdt:P279* wd:Q198 .
-  } UNION {
-    ?w wdt:P31 ?t2 . ?t2 wdt:P279* wd:Q350604 .
-    FILTER(?links >= ${MIN_LINKS_OTHER})
-    FILTER NOT EXISTS { ?w wdt:P31 ?tw . ?tw wdt:P279* wd:Q198 }
-    FILTER NOT EXISTS { ?w wdt:P31 ?tb . ?tb wdt:P279* wd:Q178561 }
-  }
   OPTIONAL { ?w wdt:P582 ?e }
   OPTIONAL { ?w wdt:P625 ?co }
   OPTIONAL { ?w wdt:P276|wdt:P17 ?pl . ?pl wdt:P625 ?pc }
 } GROUP BY ?w ?title ?links`;
+
+export const warsQuery = (fromYear, toYear) => select(fromYear, toYear, '?w wdt:P31 ?t . ?t wdt:P279* wd:Q198 .');
+
+export const otherConflictsQuery = (fromYear, toYear) => select(fromYear, toYear, `?w wdt:P31 ?t . ?t wdt:P279* wd:Q350604 .
+  FILTER NOT EXISTS { ?w wdt:P31 ?tw . ?tw wdt:P279* wd:Q198 }
+  FILTER NOT EXISTS { ?w wdt:P31 ?tb . ?tb wdt:P279* wd:Q178561 }
+  ?w wikibase:sitelinks ?lk . FILTER(?lk >= ${MIN_LINKS_OTHER})`);
 
 // "Point(lon lat)" -> { lat, lon } or null.
 export function parsePoint(wkt) {
@@ -141,7 +143,8 @@ async function sparql(query) {
         signal: AbortSignal.timeout(90_000),
       });
       if (!res.ok) {
-        const text = (await res.text()).replace(/\s+/g, ' ').slice(0, 400);
+        const full = (await res.text()).replace(/\s+/g, ' ');
+        const text = full.length > 700 ? `${full.slice(0, 150)} ... ${full.slice(-500)}` : full; // the cause is at the end
         throw Object.assign(new Error(`HTTP ${res.status}: ${text}`), { retry: res.status === 429 || res.status >= 500, wait: Number(res.headers.get('retry-after')) || 10 * attempt });
       }
       return (await res.json()).results.bindings;
@@ -162,10 +165,12 @@ async function main() {
   const rows = [];
   for (let from = FIRST_YEAR; from <= thisYear; from += CENTURY) {
     const to = Math.min(from + CENTURY, thisYear + 1);
-    const got = (await sparql(warsQuery(from, to))).map(flat);
-    console.log(`${from}-${to - 1}: ${got.length} rows`);
-    rows.push(...got);
-    await new Promise((r) => setTimeout(r, 3000)); // be polite to WDQS
+    for (const [label, make] of [['wars', warsQuery], ['other conflicts', otherConflictsQuery]]) {
+      const got = (await sparql(make(from, to))).map(flat);
+      console.log(`${from}-${to - 1} ${label}: ${got.length} rows`);
+      rows.push(...got);
+      await new Promise((r) => setTimeout(r, 3000)); // be polite to WDQS
+    }
   }
   const { records, report } = buildConflicts(rows, { curatedTitles });
   console.log(`Kept ${records.length} wars. Dropped: ${report.noPlace} without a place, ${report.curated} already curated, ${report.badStart} without a usable start; ${report.badEnd} end dates before the start were cleared; ${report.duplicate} duplicates. ${report.multi} wars have several places; ${report.truncated} of them were cut to ${MAX_POINTS} points.`);
