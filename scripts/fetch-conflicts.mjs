@@ -60,7 +60,7 @@ export const warsQuery = (fromYear, toYear) => select(fromYear, toYear, '?w wdt:
 
 export const otherConflictsQuery = (fromYear, toYear) => select(fromYear, toYear, `?w wdt:P31 ?t . ?t wdt:P279* wd:Q350604 .
   FILTER NOT EXISTS { ?w wdt:P31 ?tw . ?tw wdt:P279* wd:Q198 }
-  FILTER NOT EXISTS { ?w wdt:P31 ?tb . ?tb wdt:P279* ?bad . VALUES ?bad { ${EXCLUDED_CLASSES.map((c) => `wd:${c}`).join(' ')} } }
+  ${EXCLUDED_CLASSES.map((c, i) => `FILTER NOT EXISTS { ?w wdt:P31 ?x${i} . ?x${i} wdt:P279* wd:${c} }`).join('\n  ')}
   ?w wikibase:sitelinks ?lk . FILTER(?lk >= ${MIN_LINKS_OTHER})`);
 
 // "Point(lon lat)" -> { lat, lon } or null.

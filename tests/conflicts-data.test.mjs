@@ -80,6 +80,6 @@ test('otherConflictsQuery takes armed conflicts that are not wars or battles, on
   assert.ok(q.includes(`?lk >= ${MIN_LINKS_OTHER}`));
   assert.match(q, /NOT EXISTS \{[^}]*wd:Q198/, 'not a war');
   for (const c of ['Q178561', 'Q645883', 'Q831663', 'Q45382', 'Q273120', 'Q2223653']) assert.ok(q.includes(`wd:${c}`), `excludes ${c}`);
-  assert.match(q, /NOT EXISTS \{[^}]*VALUES/, 'excluded classes are a NOT EXISTS');
+  assert.ok(!q.includes('VALUES'), 'VALUES inside NOT EXISTS made WDQS return HTTP 500');
   assert.ok(!q.includes('UNION') && !q.includes('#'));
 });
