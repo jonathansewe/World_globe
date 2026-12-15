@@ -6,7 +6,7 @@
 import { appendFile } from 'node:fs/promises';
 import { WDQS_ENDPOINT, BOT_USER_AGENT } from '../public/src/config.js';
 
-export const NAMES = ['Gaza war', 'Gaza–Israel conflict', '2023 Israel–Hamas war', 'Gaza War 2008', 'Operation Cast Lead', 'First Intifada', 'Second Intifada', 'Israeli–Palestinian conflict', 'Russo-Ukrainian War', 'Syrian civil war', 'Yemeni civil war', 'Sudanese civil war (2023–present)'];
+export const NAMES = ['Gaza war', '2023 Israel–Hamas war', 'Operation Cast Lead', 'First Intifada', 'Second Intifada', 'Israeli–Palestinian conflict', 'Russo-Ukrainian War', 'Syrian civil war', 'Yemeni civil war', 'Sudanese civil war'];
 
 async function sparql(query) {
   for (let attempt = 1; ; attempt++) {
@@ -37,17 +37,24 @@ async function main() {
       const found = await sparql(`SELECT ?item WHERE { SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch" ; wikibase:endpoint "www.wikidata.org" ; mwapi:search "${name}" ; mwapi:language "en" . ?item wikibase:apiOutputItem mwapi:item . } } LIMIT 5`);
       const ids = found.map((r) => r.item.value.split('/').pop());
       if (!ids.length) { say(`## ${name}`, 'no item found by that name', ''); continue; }
-      const rows = await sparql(`SELECT ?w (SAMPLE(?cl) AS ?class) (MIN(?s) AS ?start) (MAX(?e) AS ?end) (COUNT(DISTINCT ?co) AS ?coords) (COUNT(DISTINCT ?pl) AS ?places) (SAMPLE(?links) AS ?links) (SAMPLE(?art) AS ?art) (MAX(?isWar) AS ?isWar) (MAX(?isAC) AS ?isAC) WHERE {
-        VALUES ?w { ${ids.map((i) => `wd:${i}`).join(" ")} }
-        OPTIONAL { ?w wdt:P31 ?t . ?t rdfs:label ?cl FILTER(LANG(?cl)="en") }
-        OPTIONAL { ?w wdt:P580 ?s } OPTIONAL { ?w wdt:P582 ?e } OPTIONAL { ?w wdt:P625 ?co } OPTIONAL { ?w wdt:P276|wdt:P17 ?pl }
-        OPTIONAL { ?w wikibase:sitelinks ?links }
-        OPTIONAL { ?art schema:about ?w ; schema:isPartOf <https://en.wikipedia.org/> }
-        BIND(EXISTS { ?w wdt:P31/wdt:P279* wd:Q198 } AS ?isWar)
-        BIND(EXISTS { ?w wdt:P31/wdt:P279* wd:Q350604 } AS ?isAC)
-      } GROUP BY ?w`);
-      say(`## ${name}`, rows.length ? '' : 'no item with that English label', '');
-      for (const r of rows) say(`- ${v(r, 'w').split('/').pop()} class=${v(r, 'class')} start=${v(r, 'start').slice(0, 10)} end=${v(r, 'end').slice(0, 10) || 'none'} coords=${v(r, 'coords')} places=${v(r, 'places')} links=${v(r, 'links')} enwiki=${v(r, 'art') ? 'yes' : 'NO'} inWarClass=${v(r, 'isWar')} inArmedConflictClass=${v(r, 'isAC')}`);
+      say(`## ${name}`, '');
+      for (const id of ids) {
+        const item = `wd:${id}`;
+        const n = async (body) => { try { return v((await sparql(`SELECT (COUNT(*) AS ?n) WHERE { ${body} }`))[0], 'n'); } catch (e) { return `error(${String(e.message).slice(-80)})`; } };
+        const one = async (body, vars) => { try { return (await sparql(`SELECT ${vars} WHERE { ${body} } LIMIT 1`))[0] ?? {}; } catch (e) { return { err: { value: `error(${String(e.message).slice(-80)})` } }; } };
+        const label = await one(`${item} rdfs:label ?l FILTER(LANG(?l) = "en")`, '?l');
+        const dates = await one(`OPTIONAL { ${item} wdt:P580 ?s } OPTIONAL { ${item} wdt:P582 ?e } OPTIONAL { ${item} wikibase:sitelinks ?k }`, '?s ?e ?k');
+        const classes = [];
+        try { for (const r of await sparql(`SELECT ?l WHERE { ${item} wdt:P31 ?t . ?t rdfs:label ?l FILTER(LANG(?l) = "en") }`)) classes.push(v(r, 'l')); } catch (e) { classes.push('error'); }
+        const ownCoords = await n(`${item} wdt:P625 ?c`);
+        const placeItems = await n(`${item} (wdt:P276|wdt:P17) ?c`);
+        const enwiki = await n(`?a schema:about ${item} ; schema:isPartOf <https://en.wikipedia.org/>`);
+        const isWar = await n(`${item} wdt:P31/wdt:P279* wd:Q198`);
+        const isAC = await n(`${item} wdt:P31/wdt:P279* wd:Q350604`);
+        const isBattle = await n(`${item} wdt:P31/wdt:P279* wd:Q178561`);
+        say(`- ${id} "${v(label, 'l')}" classes=[${classes.join('; ')}] start=${v(dates, 's').slice(0, 10) || 'NONE'} end=${v(dates, 'e').slice(0, 10) || 'none'} sitelinks=${v(dates, 'k')} ownCoords=${ownCoords} placeItems=${placeItems} enwikiArticle=${enwiki} inWarClass=${isWar} inArmedConflictClass=${isAC} inBattleClass=${isBattle}`);
+        await new Promise((r) => setTimeout(r, 1000));
+      }
     } catch (err) { say(`## ${name}`, `failed: ${String(err.message).slice(0, 200)}`); }
     say();
     await new Promise((r) => setTimeout(r, 2000));
