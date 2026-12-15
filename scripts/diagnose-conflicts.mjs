@@ -33,8 +33,12 @@ async function main() {
   say('# Conflict rule diagnosis', '');
   for (const name of NAMES) {
     try {
+      // Step 1: find candidate items by name. Step 2: describe them (kept apart: one query with both timed out).
+      const found = await sparql(`SELECT ?item WHERE { SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch" ; wikibase:endpoint "www.wikidata.org" ; mwapi:search "${name}" ; mwapi:language "en" . ?item wikibase:apiOutputItem mwapi:item . } } LIMIT 5`);
+      const ids = found.map((r) => r.item.value.split('/').pop());
+      if (!ids.length) { say(`## ${name}`, 'no item found by that name', ''); continue; }
       const rows = await sparql(`SELECT ?w (SAMPLE(?cl) AS ?class) (MIN(?s) AS ?start) (MAX(?e) AS ?end) (COUNT(DISTINCT ?co) AS ?coords) (COUNT(DISTINCT ?pl) AS ?places) (SAMPLE(?links) AS ?links) (SAMPLE(?art) AS ?art) (MAX(?isWar) AS ?isWar) (MAX(?isAC) AS ?isAC) WHERE {
-        SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch" ; wikibase:endpoint "www.wikidata.org" ; mwapi:search "${name}" ; mwapi:language "en" . ?w wikibase:apiOutputItem mwapi:item . }
+        VALUES ?w { ${ids.map((i) => `wd:${i}`).join(" ")} }
         OPTIONAL { ?w wdt:P31 ?t . ?t rdfs:label ?cl FILTER(LANG(?cl)="en") }
         OPTIONAL { ?w wdt:P580 ?s } OPTIONAL { ?w wdt:P582 ?e } OPTIONAL { ?w wdt:P625 ?co } OPTIONAL { ?w wdt:P276|wdt:P17 ?pl }
         OPTIONAL { ?w wikibase:sitelinks ?links }
