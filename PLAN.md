@@ -204,6 +204,8 @@ Not a milestone: fixes the owner asked for after looking at the site.
 
 - **News block hidden until news data exists (2026-12-14, owner request: "hide it").** Until the news Action first succeeds on `main`, `data/news/index.json` is missing and every country showed "Headlines are unavailable right now". *Changed 2026-12-14. Was: M5 "Clear states for loading, no recent articles, no GDELT code, and unavailable".* Now a missing news index hides the whole News block. The "unavailable" message stays for a single country whose file fails to load while the index exists. *(Smoke test "News block is hidden when there is no news data".)*
 
+- **News job made resumable (2026-12-15, M7 clean-up, owner request).** The 6-hourly refresh never finished: about 245 requests at one per 5.5 s plus GDELT rate-limit waits ran past the 50-minute limit and the job was cancelled, so no news file ever reached `main`. *Changed 2026-12-15. Was: M5 "The run writes all countries or nothing".* Now the script works through the stalest countries first (never-collected first), stops starting countries after a 35-minute budget (`NEWS_BUDGET_MIN`), and keeps its progress; a rate-limited format check no longer stops the run (only a real answer of zero articles does); the run fails only if every attempted country fails; the index is rebuilt from the files on disk. A country not reached yet shows "Headlines for X haven't been collected yet". *(Unit test `stalestFirst`; smoke test "not collected yet".)*
+
 ## M7: Zoomable satellite imagery (NASA GIBS)
 
 Added 2026-12-12 at the owner's request. **Approved by the owner on 2026-12-12.**

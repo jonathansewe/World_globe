@@ -19,6 +19,17 @@ const INDEX = join(ROOT, 'public/data/country-index.json');
 const OUT_DIR = join(ROOT, 'public/data/news');
 export const MAX_ARTICLES = 20;
 export const MIN_GAP_MS = 5500; // GDELT asks for at most one request every 5 seconds
+// The run stops starting new countries after this long and keeps what it has, so a slow GDELT
+// can't push the job past its time limit and lose everything (the workflow allows 50 minutes).
+export const BUDGET_MS = Number(process.env.NEWS_BUDGET_MIN ?? 35) * 60_000;
+
+// Countries never collected come first, then the oldest files: every run moves the data
+// forward, and a run that is cut short still leaves the stalest countries for the next one.
+export const stalestFirst = (keys, fetchedAt) => [...keys].sort((a, b) => {
+  const fa = fetchedAt[a] ?? '';
+  const fb = fetchedAt[b] ?? '';
+  return fa < fb ? -1 : fa > fb ? 1 : a < b ? -1 : 1;
+});
 
 export const queryUrl = (code) => `${GDELT_DOC_ENDPOINT}?${new URLSearchParams({
   query: `sourcecountry:${code}`,
@@ -87,7 +98,16 @@ export async function gdelt(code, { fetchImpl = fetch, sleep = (ms) => new Promi
   throw last;
 }
 
+async function readExisting(key) {
+  try {
+    return JSON.parse(await readFile(join(OUT_DIR, `${key}.json`), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
+  const startedAt = Date.now();
   const { countries } = JSON.parse(await readFile(INDEX, 'utf8'));
   const only = process.argv.slice(2);
   const keys = Object.keys(countries).sort().filter((k) => !only.length || only.includes(k));
@@ -115,7 +135,9 @@ async function main() {
   };
 
   // Records which sourcecountry form GDELT accepts (PLAN.md M5 check 1): the FIPS code
-  // this script uses (GM) against the run-together country name (germany).
+  // this script uses (GM) against the run-together country name (germany). Only a real
+  // answer of "zero articles" for GM stops the run; a rate-limit error says nothing about
+  // the format, so the run goes on and the per-country requests will show it.
   if (!only.length) {
     index.sourcecountryCheck = {};
     for (const form of ['GM', 'germany']) {
@@ -126,22 +148,37 @@ async function main() {
       }
     }
     console.log(`sourcecountry check: ${JSON.stringify(index.sourcecountryCheck)}`);
-    if (!(index.sourcecountryCheck.GM > 0)) throw new Error('sourcecountry:GM returned no articles; the FIPS form may not be accepted. Not writing files.');
+    if (index.sourcecountryCheck.GM === 0) throw new Error('sourcecountry:GM returned no articles; the FIPS form may not be accepted. Not writing files.');
   }
 
+  // Countries GDELT can't tell apart are known up front, so the index is complete even if the
+  // run is cut short.
+  const withCodes = [];
   for (const key of keys) {
     const c = countries[key];
-    const codes = [c.fips, ...(c.fipsAlt ?? [])].filter(Boolean);
-    if (!codes.length) {
-      index.noCode[key] = `GDELT has no separate country code for ${c.name}`;
-      continue;
+    if ([c.fips, ...(c.fipsAlt ?? [])].filter(Boolean).length) withCodes.push(key);
+    else index.noCode[key] = `GDELT has no separate country code for ${c.name}`;
+  }
+  const fetchedAt = {};
+  for (const key of withCodes) fetchedAt[key] = (await readExisting(key))?.fetched;
+  const queue = stalestFirst(withCodes, fetchedAt);
+
+  let attempted = 0;
+  let done = 0;
+  for (const key of queue) {
+    if (Date.now() - startedAt > BUDGET_MS) {
+      console.log(`Time budget reached after ${done} countries; ${queue.length - attempted} left for the next run.`);
+      break;
     }
+    attempted++;
+    const c = countries[key];
+    const codes = [c.fips, ...(c.fipsAlt ?? [])].filter(Boolean);
     try {
       const lists = [];
       for (const code of codes) lists.push(await throttled(code));
       const articles = cleanArticles(lists);
-      index.counts[key] = articles.length;
       await writeFile(join(OUT_DIR, `${key}.json`), JSON.stringify({ key, codes, fetched, articles }, null, 1) + '\n');
+      done++;
     } catch (err) {
       // Keep the previous file for this country (if any) rather than blanking it.
       index.failed[key] = err.message;
@@ -149,12 +186,17 @@ async function main() {
     }
   }
 
-  const attempted = keys.length - Object.keys(index.noCode).length;
-  const failed = Object.keys(index.failed).length;
-  if (failed > attempted * 0.3) throw new Error(`${failed} of ${attempted} countries failed; not writing index.json`);
+  // Nothing worked at all: don't pretend. Anything less is progress and gets saved.
+  if (attempted > 0 && done === 0) throw new Error(`All ${attempted} countries failed; writing nothing new.`);
+
+  // The index describes the files on disk (older ones from earlier runs included).
+  for (const key of withCodes) {
+    const f = await readExisting(key);
+    if (f) index.counts[key] = f.articles.length;
+  }
   if (!only.length) await writeFile(join(OUT_DIR, 'index.json'), JSON.stringify(index, null, 1) + '\n');
   const withNews = Object.values(index.counts).filter((n) => n > 0).length;
-  console.log(`Done: ${withNews} of ${attempted} countries have articles, ${failed} failed, ${Object.keys(index.noCode).length} have no GDELT code.`);
+  console.log(`Done: ${done} countries refreshed this run (${Object.keys(index.failed).length} failed), ${Object.keys(index.counts).length} of ${withCodes.length} have a file, ${withNews} have articles, ${Object.keys(index.noCode).length} have no GDELT code.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
