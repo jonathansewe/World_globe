@@ -265,6 +265,29 @@ It changes a rule set in M6 (links only, no player), so the M6 check and RULES E
 
 ---
 
+## M9: All recorded wars (Wikidata layer)
+
+Added 2026-12-12 at the owner's request ("Let's include all wars in history in their time", then "Let's do wars first and battles later"). **Approved by the owner on 2026-12-12 for wars only; battles are a later step.** *Changes the M3b selection rule for this second layer only: the curated list in `data-src/wars.csv` keeps its rule.*
+
+> **Status (2026-12-12): stage 1 (data) in review; stage 2 (the layer on the globe) not started.**
+
+**Why wars only:** the count run on 2026-12-12 (`scripts/count-conflicts.mjs`) found 1,324 wars (Wikidata class Q198 and subclasses) with a start date from 600 on, a place and an English Wikipedia article. The wider class "armed conflict" (which includes battles) has 7,822 such items, mostly battles from the 1900s. Only 111 wars have exact coordinates, so most points are the centre of a location or country, and the site must say "approximate place".
+
+**Scope**
+- **Stage 1, data:** `scripts/fetch-conflicts.mjs` queries Wikidata in 100-year windows and writes `public/data/conflicts/<century>.json` plus `index.json`. A war is written to every century it overlaps (an unknown end counts as the start year). The curated wars are left out so nothing shows twice. `.github/workflows/refresh-conflicts.yml` runs it by hand and weekly on `main` and opens a review pull request, like the leaders refresh.
+- **Stage 2, layer:** an off-by-default toggle "All recorded wars (Wikidata)" that loads century files only when it is on, shows the top wars by importance (English-and-other-language article count) at the slider year, spreads markers that share a point, and labels every entry as machine-collected with an approximate place.
+- Not in scope: battles and other armed conflicts; casualty figures.
+
+**Acceptance checks**
+- [ ] The refresh Action runs green on `main` and its review pull request shows about 1,000 or more wars. *(Pending: it can only run after stage 1 is merged.)*
+- [ ] The validator fails on any war with no start, an end before its start, an out-of-range point, a file in the wrong century, a century file over 40 KB gzipped, or the folder over 400 KB gzipped. *(2026-12-12: tested on a fixture; an end of 1840 before a start of 1850 fails with a named error.)*
+- [ ] The layer is off by default; nothing from `conflicts/` loads until it is switched on (network log). *(Stage 2.)*
+- [ ] Every shown entry says its data is from Wikidata and its place is approximate unless the war has its own coordinates. *(Stage 2.)*
+- [ ] With the layer on, the globe stays readable at the busiest year (the 1900s), by a screenshot, and the slider stays smooth. *(Stage 2; real phone needs the owner.)*
+- [ ] About lists Wikidata (CC0) as the source for this layer. *(Stage 2.)*
+
+---
+
 ## Risk register
 
 | Risk | Likelihood | Impact | Mitigation |

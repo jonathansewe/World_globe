@@ -260,6 +260,18 @@ Written 2026-12-12. The site plays live TV only from `data-src/tv-embeds.json`, 
 
 ---
 
+## 12. Wikidata wars (M9: all recorded wars)
+
+Added 2026-12-12.
+
+- **What ships:** `public/data/conflicts/` (century files and `index.json`), written by `scripts/fetch-conflicts.mjs` in the `refresh-conflicts` Action and reviewed in a pull request before it reaches `main`.
+- **Source and license:** Wikidata, **CC0** ✅ (compatible with GPL-3.0; same source as the leaders). Queried through the Wikidata Query Service, which only answers from a GitHub runner here (this container is blocked).
+- **Counts ✅ (GitHub Actions run 2026-12-12, `scripts/count-conflicts.mjs`):** wars (Q198 and subclasses): 2,778 items; 2,022 with a start date from 600 on; 1,542 with a start date and an English Wikipedia article; **1,324 with a start date, a place and an English article**; only 111 with their own coordinates. "Armed conflict" (Q350604, includes battles): 35,320 items and 7,822 with date, place and article. Battles are **not** included yet (owner decision).
+- **Places ⚠️:** most wars have no coordinates of their own, so the point is the centre of the war's location or country (properties P276 and P17), averaged on the sphere when there are several. The data marks which (`kind` 0 = own coordinates, 1 = approximate), and the site must show it.
+- **Dates ⚠️:** years only. An unknown end counts as the start year, and an end before the start is cleared. Wikidata dates vary in precision and quality, so the site labels the layer as machine-collected.
+- **Importance:** the number of Wikipedia language editions (`wikibase:sitelinks`), a free proxy used only to decide which wars to show first.
+- **Risks:** Wikidata can be vandalised, so changes arrive as a pull request. Names and sides in a war can be disputed; the site shows Wikipedia article titles and links, not its own wording.
+
 ## Attribution the site must display
 
 Show this on the About page and in the footer:
