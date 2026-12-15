@@ -71,6 +71,7 @@ test('warsQuery limits the window, takes wars, and takes other armed conflicts o
   assert.ok(q.includes('wd:Q198'));
   assert.ok(q.includes('wd:Q350604'), 'armed conflicts that are not wars');
   assert.ok(q.includes(`?links >= ${MIN_LINKS_OTHER}`), 'sitelink threshold');
+  assert.ok(!q.includes('#'), 'a # comment would swallow the rest of a one-line query');
   assert.match(q, /NOT EXISTS \{[^}]*wd:Q198/, 'not a war');
   assert.match(q, /NOT EXISTS \{[^}]*wd:Q178561/, 'not a battle');
 });

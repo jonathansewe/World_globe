@@ -31,6 +31,7 @@ export const CENTURY = 100;
 // Wars (Q198) come in at any size. Other armed conflicts (class Q350604 but not a war and not a
 // battle) come in only with this many Wikipedia language editions; the diagnosis Action counted
 // 190 of them at 30, 343 at 20 and 881 at 10. The Intifadas have 54 and 50.
+// (No # comments inside the query: it is sent on one line, so a comment would swallow the rest.)
 export const MIN_LINKS_OTHER = 30;
 
 // One row per war. Coordinates and place coordinates are joined with "|" so a war with several
@@ -46,8 +47,6 @@ WHERE {
   {
     ?w wdt:P31 ?t . ?t wdt:P279* wd:Q198 .
   } UNION {
-    # Other armed conflicts (uprisings such as the Intifadas, insurgencies) that are not wars and
-    # not battles, only if widely documented. Their Wikidata class is "armed conflict", not "war".
     ?w wdt:P31 ?t2 . ?t2 wdt:P279* wd:Q350604 .
     FILTER(?links >= ${MIN_LINKS_OTHER})
     FILTER NOT EXISTS { ?w wdt:P31 ?tw . ?tw wdt:P279* wd:Q198 }
