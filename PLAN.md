@@ -277,6 +277,7 @@ Added 2026-12-12 at the owner's request ("Let's include all wars in history in t
 
 **Scope**
 - **Stage 1, data:** `scripts/fetch-conflicts.mjs` queries Wikidata in 100-year windows and writes `public/data/conflicts/<century>.json` plus `index.json`. A war is written to every century it overlaps (an unknown end counts as the start year). The curated wars are left out so nothing shows twice. `.github/workflows/refresh-conflicts.yml` runs it by hand and weekly on `main` and opens a review pull request, like the leaders refresh.
+- **Stage 1 follow-up (2026-12-15):** a war in several countries keeps one point per country (up to 8) instead of one averaged point, because the average of the Cold War's countries landed in Tunisia. *Changed 2026-12-15. Was: one point per war (the centre of its places).* The record is `[qid, title, start, end, points, kind, sitelinks]`.
 - **Stage 2, layer:** an off-by-default toggle "All recorded wars (Wikidata)" that loads century files only when it is on, shows the top wars by importance (English-and-other-language article count) at the slider year, spreads markers that share a point, and labels every entry as machine-collected with an approximate place.
 - Not in scope: battles and other armed conflicts; casualty figures.
 

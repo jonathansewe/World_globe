@@ -9,8 +9,10 @@
 // conflicts are NOT included (owner decision 2026-12-12: wars first, battles later).
 // The curated wars in data-src/wars.csv are left out here so nothing shows twice.
 //
-// Places: only a few items have exact coordinates (P625). For the rest the point is the
-// centre of the item's location or country (P276, P17), and the record says so (kind 1).
+// Places: only a few items have exact coordinates (P625). For the rest the points are the
+// centres of the item's locations and countries (P276, P17), one point each, and the record
+// says so (kind 1). A war that involves several countries keeps one point per country (up
+// to MAX_POINTS) instead of an average, which could land in the middle of nowhere.
 // The output has no fetch timestamp on purpose, so an unchanged Wikidata gives an identical
 // file and the Action opens no pull request.
 
@@ -50,17 +52,17 @@ export function parsePoint(wkt) {
   return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat, lon } : null;
 }
 
-// The centre of several points, computed on the sphere so 179°E and 179°W don't average to 0°.
-export function sphericalMean(points) {
-  if (points.length === 1) return points[0];
-  let x = 0, y = 0, z = 0;
+export const MAX_POINTS = 8;
+
+// Distinct points (to 2 decimals, about 1 km), in a fixed order, at most MAX_POINTS.
+export function uniquePoints(points) {
+  const seen = new Map();
   for (const { lat, lon } of points) {
-    const la = (lat * Math.PI) / 180, lo = (lon * Math.PI) / 180;
-    x += Math.cos(la) * Math.cos(lo); y += Math.cos(la) * Math.sin(lo); z += Math.sin(la);
+    const p = [Math.round(lat * 100) / 100, Math.round(lon * 100) / 100];
+    seen.set(`${p[0]},${p[1]}`, p);
   }
-  const n = points.length;
-  x /= n; y /= n; z /= n;
-  return { lat: (Math.atan2(z, Math.hypot(x, y)) * 180) / Math.PI, lon: (Math.atan2(y, x) * 180) / Math.PI };
+  const all = [...seen.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return { points: all.slice(0, MAX_POINTS), dropped: Math.max(0, all.length - MAX_POINTS) };
 }
 
 const yearOf = (iso) => {
@@ -71,10 +73,11 @@ const round2 = (n) => Math.round(n * 100) / 100;
 const splitPoints = (s) => String(s ?? '').split('|').map(parsePoint).filter(Boolean);
 
 // Pure: SPARQL result rows -> { records, report }. A record is
-// [qidNumber, title, startYear, endYear|null, lat, lon, kind, sitelinks]; kind 0 = the war's own
-// coordinates, 1 = centre of its location or country (approximate).
+// [qidNumber, title, startYear, endYear|null, points, kind, sitelinks] where points is a list
+// of [lat, lon]; kind 0 = the war's own coordinates, 1 = centres of its locations or
+// countries (approximate).
 export function buildConflicts(rows, { curatedTitles = new Set() } = {}) {
-  const report = { noPlace: 0, curated: 0, badEnd: 0, badStart: 0, duplicate: 0 };
+  const report = { noPlace: 0, curated: 0, badEnd: 0, badStart: 0, duplicate: 0, truncated: 0, multi: 0 };
   const byQid = new Map();
   for (const r of rows) {
     const qid = Number(/Q(\d+)$/.exec(r.w)?.[1]);
@@ -90,12 +93,14 @@ export function buildConflicts(rows, { curatedTitles = new Set() } = {}) {
     const kind = own.length ? 0 : 1;
     const pts = own.length ? own : near;
     if (!pts.length) { report.noPlace++; continue; }
-    const c = sphericalMean(pts);
-    const rec = [qid, title, start, end, round2(c.lat), round2(c.lon), kind, Number(r.links) || 0];
+    const { points, dropped } = uniquePoints(pts);
+    if (dropped) report.truncated++;
+    if (points.length > 1) report.multi++;
+    const rec = [qid, title, start, end, points, kind, Number(r.links) || 0];
     if (byQid.has(qid)) { report.duplicate++; continue; }
     byQid.set(qid, rec);
   }
-  const records = [...byQid.values()].sort((a, b) => a[2] - b[2] || b[7] - a[7] || a[0] - b[0]);
+  const records = [...byQid.values()].sort((a, b) => a[2] - b[2] || b[6] - a[6] || a[0] - b[0]);
   return { records, report };
 }
 
@@ -149,7 +154,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 3000)); // be polite to WDQS
   }
   const { records, report } = buildConflicts(rows, { curatedTitles });
-  console.log(`Kept ${records.length} wars. Dropped: ${report.noPlace} without a place, ${report.curated} already curated, ${report.badStart} without a usable start; ${report.badEnd} end dates before the start were cleared; ${report.duplicate} duplicates.`);
+  console.log(`Kept ${records.length} wars. Dropped: ${report.noPlace} without a place, ${report.curated} already curated, ${report.badStart} without a usable start; ${report.badEnd} end dates before the start were cleared; ${report.duplicate} duplicates. ${report.multi} wars have several places; ${report.truncated} of them were cut to ${MAX_POINTS} points.`);
   if (records.length < 500) throw new Error(`Only ${records.length} wars: far fewer than the ~1,300 the count showed. Not writing files.`);
 
   const chunks = splitByCentury(records);
@@ -164,7 +169,7 @@ async function main() {
     source: 'Wikidata (wars with a start date, an English Wikipedia article and a place; no battles)',
     url: 'https://www.wikidata.org/',
     license: 'CC0-1.0',
-    note: 'Machine-collected. Places are approximate: the centre of the war\'s location or country, unless kind is 0.',
+    note: 'Machine-collected. Places are approximate: one point per location or country of the war, unless kind is 0 (its own coordinates).',
     fields: FIELDS,
     total: records.length,
     centuries,
@@ -173,6 +178,6 @@ async function main() {
   console.log(`Wrote ${chunks.size} century files.`);
 }
 
-export const FIELDS = ['qid', 'title', 'start', 'end', 'lat', 'lon', 'kind', 'links'];
+export const FIELDS = ['qid', 'title', 'start', 'end', 'points', 'kind', 'links'];
 
 if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file://').href) await main();
