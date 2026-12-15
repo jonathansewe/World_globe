@@ -185,7 +185,7 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   if (names) {
     const index = JSON.parse(await readFile(`${dir}/index.json`, 'utf8'));
     check(index.license === 'CC0-1.0', 'conflicts/index.json: license must be CC0-1.0 (Wikidata)');
-    check(Array.isArray(index.fields) && index.fields.join() === 'qid,title,start,end,lat,lon,kind,links', 'conflicts/index.json: unexpected field list');
+    check(Array.isArray(index.fields) && index.fields.join() === 'qid,title,start,end,points,kind,links', 'conflicts/index.json: unexpected field list');
     const ids = new Set();
     let gzTotal = 0;
     let maxGz = 0;
@@ -198,12 +198,13 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
       check(file.century === Number(c), `conflicts/${c}.json: century mismatch`);
       check(file.wars.length === n, `conflicts/${c}.json: ${file.wars.length} wars, index says ${n}`);
       check(gz <= 40 * 1024, `conflicts/${c}.json is ${(gz / 1024).toFixed(1)} KB gzipped (limit 40)`);
-      for (const [qid, title, start, end, lat, lon, kind, links] of file.wars) {
+      for (const [qid, title, start, end, points, kind, links] of file.wars) {
         const at = `conflicts/${c}.json Q${qid}`;
         check(Number.isInteger(qid) && qid > 0 && typeof title === 'string' && title.length > 0, `${at}: bad id or title`);
         check(Number.isInteger(start) && start >= 600 && start <= new Date().getUTCFullYear() + 1, `${at}: bad start year ${start}`);
         check(end === null || (Number.isInteger(end) && end >= start), `${at}: end ${end} before start ${start}`);
-        check(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, `${at}: point outside valid range`);
+        check(Array.isArray(points) && points.length >= 1 && points.length <= 8, `${at}: needs 1 to 8 points`);
+        for (const pt of Array.isArray(points) ? points : []) check(Array.isArray(pt) && pt.length === 2 && Math.abs(pt[0]) <= 90 && Math.abs(pt[1]) <= 180, `${at}: point outside valid range`);
         check(kind === 0 || kind === 1, `${at}: kind must be 0 or 1`);
         check(Number.isInteger(links) && links >= 0, `${at}: bad sitelink count`);
         const last = end ?? start;

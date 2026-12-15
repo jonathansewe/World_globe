@@ -2,14 +2,13 @@
  "source": "Wikidata (wars with a start date, an English Wikipedia article and a place; no battles)",
  "url": "https://www.wikidata.org/",
  "license": "CC0-1.0",
- "note": "Machine-collected. Places are approximate: the centre of the war's location or country, unless kind is 0.",
+ "note": "Machine-collected. Places are approximate: one point per location or country of the war, unless kind is 0 (its own coordinates).",
  "fields": [
   "qid",
   "title",
   "start",
   "end",
-  "lat",
-  "lon",
+  "points",
   "kind",
   "links"
  ],

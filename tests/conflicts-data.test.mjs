@@ -1,7 +1,7 @@
 // Unit tests for the Wikidata wars transform (scripts/fetch-conflicts.mjs). No network.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePoint, sphericalMean, buildConflicts, splitByCentury, warsQuery } from '../scripts/fetch-conflicts.mjs';
+import { parsePoint, uniquePoints, MAX_POINTS, buildConflicts, splitByCentury, warsQuery } from '../scripts/fetch-conflicts.mjs';
 
 const row = (q, title, extra = {}) => ({ w: `http://www.wikidata.org/entity/Q${q}`, title, links: '12', start: '1812-06-24T00:00:00Z', end: '1814-12-24T00:00:00Z', coords: '', placeCoords: 'Point(10 50)', ...extra });
 
@@ -14,16 +14,26 @@ test('parsePoint reads WKT (longitude first) and rejects junk and out-of-range v
   assert.equal(parsePoint(''), null);
 });
 
-test('sphericalMean: one point is itself, and the date line does not average to zero', () => {
-  assert.deepEqual(sphericalMean([{ lat: 5, lon: 6 }]), { lat: 5, lon: 6 });
-  const m = sphericalMean([{ lat: 0, lon: 179 }, { lat: 0, lon: -179 }]);
-  assert.ok(Math.abs(Math.abs(m.lon) - 180) < 0.01 && Math.abs(m.lat) < 0.01, JSON.stringify(m));
+test('uniquePoints: rounds to 2 decimals, removes repeats, orders by latitude then longitude, caps at MAX_POINTS', () => {
+  const { points, dropped } = uniquePoints([{ lat: 10.004, lon: 20 }, { lat: 10.001, lon: 20.003 }, { lat: -5, lon: 7 }]);
+  assert.deepEqual(points, [[-5, 7], [10, 20]]);
+  assert.equal(dropped, 0);
+  const many = Array.from({ length: MAX_POINTS + 3 }, (_, i) => ({ lat: i, lon: i }));
+  const r = uniquePoints(many);
+  assert.equal(r.points.length, MAX_POINTS);
+  assert.equal(r.dropped, 3);
 });
 
-test('buildConflicts: own coordinates win (kind 0), else the place centre (kind 1)', () => {
+test('buildConflicts: own coordinates win (kind 0), else the place points (kind 1)', () => {
   const { records } = buildConflicts([row(1, 'A war', { coords: 'Point(2 3)' }), row(2, 'B war')]);
-  assert.deepEqual(records.find((r) => r[0] === 1).slice(4, 7), [3, 2, 0]);
-  assert.deepEqual(records.find((r) => r[0] === 2).slice(4, 7), [50, 10, 1]);
+  assert.deepEqual(records.find((r) => r[0] === 1).slice(4, 6), [[[3, 2]], 0]);
+  assert.deepEqual(records.find((r) => r[0] === 2).slice(4, 6), [[[50, 10]], 1]);
+});
+
+test('buildConflicts: a war in several countries keeps one point per country, not an average', () => {
+  const { records, report } = buildConflicts([row(3, 'Wide war', { placeCoords: 'Point(-100 40)|Point(100 60)|Point(10 50)' })]);
+  assert.deepEqual(records[0][4], [[40, -100], [50, 10], [60, 100]]);
+  assert.equal(report.multi, 1);
 });
 
 test('buildConflicts: drops no-place, curated and pre-600 items and reports them', () => {
@@ -48,7 +58,7 @@ test('buildConflicts: duplicates by item id are kept once; output is ordered by 
 });
 
 test('splitByCentury: a war appears in every century it overlaps, an unknown end counts as the start', () => {
-  const recs = [[1, 'Long', 1790, 1815, 0, 0, 1, 1], [2, 'Open', 1850, null, 0, 0, 1, 1]];
+  const recs = [[1, 'Long', 1790, 1815, [[0, 0]], 1, 1], [2, 'Open', 1850, null, [[0, 0]], 1, 1]];
   const m = splitByCentury(recs);
   assert.deepEqual([...m.keys()], [1700, 1800]);
   assert.equal(m.get(1700).length, 1);
