@@ -167,7 +167,7 @@ try {
     const summary = [];
     for (const k of [...picked, ...overrides]) {
       const r = await newsOf(k);
-      const ok = r.items > 0 || /No recent articles|No headlines:/.test(r.state);
+      const ok = r.items > 0 || /No recent articles|No headlines:|haven't been collected yet/.test(r.state);
       if (!ok) bad.push(`${k}: ${r.state || 'nothing shown'}`);
       summary.push(`${k}:${r.items || (/No headlines/.test(r.state) ? 'no-code' : 'none')}`);
     }
@@ -186,6 +186,9 @@ try {
     const fra = await newsOf('FRA');
     const fraCodes = await np.locator('#panel-codes dd').first().textContent();
     check('M5: a failed news file load (mocked 503) shows "unavailable" and the panel keeps working', /unavailable/i.test(fra.state) && fraCodes === 'FRA' && await np.locator('#panel-news-title').isVisible(), `${fra.state} | ISO cell: ${fraCodes}`);
+    await np.route('**/data/news/ITA.json', (route) => route.fulfill({ status: 404, body: 'Not Found' }));
+    const ita = await newsOf('ITA');
+    check('News: a country whose file does not exist yet says "not collected yet", not "no articles"', /haven't been collected yet/.test(ita.state), ita.state);
 
     const before = requests.filter((u) => u.endsWith('/data/news/DEU.json')).length;
     await newsOf('ITA');

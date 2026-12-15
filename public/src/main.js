@@ -237,7 +237,10 @@ async function renderNews(key, name) {
     return;
   }
   if (ticket !== newsTicket) return;
-  if (!file || !file.articles?.length) {
+  // No file at all: the refresh hasn't reached this country yet (a run that is cut short
+  // carries on with the stalest countries next time). That is not the same as "no articles".
+  if (!file) return newsState(`Headlines for ${name} haven't been collected yet. Check back later.`);
+  if (!file.articles?.length) {
     return newsState(`No recent articles from outlets based in ${name} in the last 24 hours.`);
   }
   $('panel-news-meta').textContent = `From outlets based in ${name} · collected ${timeAgo(file.fetched)}`;

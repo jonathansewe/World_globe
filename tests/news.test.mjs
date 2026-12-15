@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanArticles, gdelt, parseSeen, queryUrl, MAX_ARTICLES } from '../scripts/fetch-news.mjs';
+import { cleanArticles, gdelt, parseSeen, queryUrl, stalestFirst, MAX_ARTICLES } from '../scripts/fetch-news.mjs';
 
 const art = (n, extra = {}) => ({
   url: `https://news.example/${n}`,
@@ -73,4 +73,9 @@ test('HTTP 429 three times gives up with an error instead of an empty list', asy
 test('an empty body means "no articles", not an error', async () => {
   const out = await gdelt('GM', { fetchImpl: async () => new Response('', { status: 200 }), sleep: async () => {} });
   assert.deepEqual(out, []);
+});
+
+test('stalestFirst: never-collected countries come first, then the oldest file, ties by key', () => {
+  const order = stalestFirst(['DEU', 'FRA', 'ITA', 'ESP'], { DEU: '2026-12-14T06:00:00Z', FRA: '2026-12-13T06:00:00Z', ITA: undefined });
+  assert.deepEqual(order, ['ESP', 'ITA', 'FRA', 'DEU']);
 });

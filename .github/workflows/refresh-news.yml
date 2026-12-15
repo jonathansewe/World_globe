@@ -1,8 +1,10 @@
 # Refreshes public/data/news/*.json (recent headlines per country) from GDELT.
 #
 # Build-time transport (PLAN.md M5): the browser never calls GDELT. Every 6 hours this
-# job asks GDELT for each country's last-24-hour articles, waiting at least 5.5 s
-# between requests, and commits the files. Each commit redeploys the site.
+# job asks GDELT for each country's last-24-hour articles (stalest countries first),
+# waiting at least 5.5 s between requests, stops cleanly after a 35-minute budget, and
+# commits what it has: a slow GDELT delays some countries to the next run instead of
+# losing the whole run. Each commit redeploys the site.
 # Runs only on main: on the schedule, or by hand (Actions → Run workflow). It never
 # runs on pushes, so work branches don't trigger it or its failure emails.
 name: Refresh news (GDELT)
@@ -28,7 +30,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 50 # ~245 requests at one per 5.5 s is about 23 minutes
+    timeout-minutes: 50 # the script stops starting countries after 35 minutes (NEWS_BUDGET_MIN) and keeps its progress
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
