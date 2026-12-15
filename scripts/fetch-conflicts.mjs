@@ -5,8 +5,9 @@
 // Usage: node scripts/fetch-conflicts.mjs
 //
 // What is kept: Wikidata items that are a war (Q198 or a subclass), with a start date from
-// the year 600 on, an English Wikipedia article and a place. Battles and other armed
-// conflicts are NOT included (owner decision 2026-12-12: wars first, battles later).
+// the year 600 on, an English Wikipedia article and a place. Battles are NOT included (owner
+// decision 2026-12-12: wars first, battles later). Other armed conflicts that are not wars (the
+// Intifadas, for example) are included when they have MIN_LINKS_OTHER or more language editions.
 // The curated wars in data-src/wars.csv are left out here so nothing shows twice.
 //
 // Places: only a few items have exact coordinates (P625). For the rest the points are the
@@ -27,6 +28,11 @@ const OUT_DIR = join(ROOT, 'public/data/conflicts');
 export const FIRST_YEAR = 600;
 export const CENTURY = 100;
 
+// Wars (Q198) come in at any size. Other armed conflicts (class Q350604 but not a war and not a
+// battle) come in only with this many Wikipedia language editions; the diagnosis Action counted
+// 190 of them at 30, 343 at 20 and 881 at 10. The Intifadas have 54 and 50.
+export const MIN_LINKS_OTHER = 30;
+
 // One row per war. Coordinates and place coordinates are joined with "|" so a war with several
 // places is still one row. The window keeps each query well inside WDQS's 60-second limit.
 export const warsQuery = (fromYear, toYear) => `
@@ -34,10 +40,19 @@ SELECT ?w ?title ?links (MIN(?s) AS ?start) (MAX(?e) AS ?end)
   (GROUP_CONCAT(DISTINCT STR(?co); separator="|") AS ?coords)
   (GROUP_CONCAT(DISTINCT STR(?pc); separator="|") AS ?placeCoords)
 WHERE {
-  ?w wdt:P31 ?t . ?t wdt:P279* wd:Q198 .
   ?w wdt:P580 ?s . FILTER(YEAR(?s) >= ${fromYear} && YEAR(?s) < ${toYear})
   ?art schema:about ?w ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?title .
   ?w wikibase:sitelinks ?links .
+  {
+    ?w wdt:P31 ?t . ?t wdt:P279* wd:Q198 .
+  } UNION {
+    # Other armed conflicts (uprisings such as the Intifadas, insurgencies) that are not wars and
+    # not battles, only if widely documented. Their Wikidata class is "armed conflict", not "war".
+    ?w wdt:P31 ?t2 . ?t2 wdt:P279* wd:Q350604 .
+    FILTER(?links >= ${MIN_LINKS_OTHER})
+    FILTER NOT EXISTS { ?w wdt:P31 ?tw . ?tw wdt:P279* wd:Q198 }
+    FILTER NOT EXISTS { ?w wdt:P31 ?tb . ?tb wdt:P279* wd:Q178561 }
+  }
   OPTIONAL { ?w wdt:P582 ?e }
   OPTIONAL { ?w wdt:P625 ?co }
   OPTIONAL { ?w wdt:P276|wdt:P17 ?pl . ?pl wdt:P625 ?pc }

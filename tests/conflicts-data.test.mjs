@@ -1,7 +1,7 @@
 // Unit tests for the Wikidata wars transform (scripts/fetch-conflicts.mjs). No network.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePoint, uniquePoints, MAX_POINTS, buildConflicts, splitByCentury, warsQuery } from '../scripts/fetch-conflicts.mjs';
+import { parsePoint, uniquePoints, MAX_POINTS, buildConflicts, splitByCentury, warsQuery, MIN_LINKS_OTHER } from '../scripts/fetch-conflicts.mjs';
 
 const row = (q, title, extra = {}) => ({ w: `http://www.wikidata.org/entity/Q${q}`, title, links: '12', start: '1812-06-24T00:00:00Z', end: '1814-12-24T00:00:00Z', coords: '', placeCoords: 'Point(10 50)', ...extra });
 
@@ -65,9 +65,12 @@ test('splitByCentury: a war appears in every century it overlaps, an unknown end
   assert.equal(m.get(1800).length, 2);
 });
 
-test('warsQuery limits the window and never asks for battles', () => {
+test('warsQuery limits the window, takes wars, and takes other armed conflicts only when widely documented and not battles', () => {
   const q = warsQuery(1800, 1900);
   assert.match(q, /YEAR\(\?s\) >= 1800 && YEAR\(\?s\) < 1900/);
   assert.ok(q.includes('wd:Q198'));
-  assert.ok(!q.includes('Q350604'));
+  assert.ok(q.includes('wd:Q350604'), 'armed conflicts that are not wars');
+  assert.ok(q.includes(`?links >= ${MIN_LINKS_OTHER}`), 'sitelink threshold');
+  assert.match(q, /NOT EXISTS \{[^}]*wd:Q198/, 'not a war');
+  assert.match(q, /NOT EXISTS \{[^}]*wd:Q178561/, 'not a battle');
 });
