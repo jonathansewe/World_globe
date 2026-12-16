@@ -79,3 +79,25 @@ test('stalestFirst: never-collected countries come first, then the oldest file, 
   const order = stalestFirst(['DEU', 'FRA', 'ITA', 'ESP'], { DEU: '2026-12-14T06:00:00Z', FRA: '2026-12-13T06:00:00Z', ITA: undefined });
   assert.deepEqual(order, ['ESP', 'ITA', 'FRA', 'DEU']);
 });
+
+import { newsStatus } from '../public/src/news.js';
+
+test('fixture: missing arrays, malformed rows and impossible dates cannot replace good files', async () => {
+  for (const body of [{}, { articles: null }, { articles: [{}] }, { articles: [art(0, { seendate: '20260231T115500Z' })] }]) {
+    await assert.rejects(gdelt('GM', { tries: 1, fetchImpl: async () => Response.json(body) }), /Invalid GDELT/);
+  }
+  assert.deepEqual(await gdelt('GM', { fetchImpl: async () => Response.json({ articles: [] }) }), []);
+});
+
+test('fixture: separate empty, stale, missing and failed snapshots, label legacy times', () => {
+  const checkedAt = '2026-12-15T12:03:01Z';
+  const now = Date.parse(checkedAt);
+  const file = { checkedAt, articles: [] };
+  assert.equal(newsStatus({}, 'A', file, now).warning, '');
+  assert.match(newsStatus({}, 'A', file, now + 21600001).warning, /Older/);
+  assert.match(newsStatus({}, 'A', null).warning, /collected yet/);
+  const failed = { failed: { A: 'fetch failed' }, attempts: { A: checkedAt } };
+  assert.match(newsStatus(failed, 'A', file).warning, /12:03:01 UTC.*previous/);
+  assert.match(newsStatus(failed, 'A', null).warning, /No saved file/);
+  assert.match(newsStatus({}, 'A', { fetched: checkedAt }).when, /run began/);
+});

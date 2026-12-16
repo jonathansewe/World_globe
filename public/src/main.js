@@ -1,3 +1,4 @@
+import { newsStatus } from './news.js';
 // Entry point: the globe, the country panel (M1), World Bank statistics (M2),
 // the historical borders time slider (M3), current leaders (M4) and news headlines (M5).
 // globe.gl is loaded as a classic script before this module and exposes window.Globe.
@@ -222,7 +223,9 @@ async function renderNews(key, name) {
   if (!index) { $('panel-news').hidden = true; return; }
   if (index.noCode?.[key]) return newsState(`No headlines: ${index.noCode[key]}, so its outlets can't be told apart from its neighbours'.`);
   // The index lists every country that has a file. Asking for one that isn't listed only earns a 404.
-  if (index.counts && !(key in index.counts)) return newsState(`Headlines for ${name} haven't been collected yet. Check back later.`);
+  const outlet = 'From outlets based in ' + name;
+  $('panel-news-meta').textContent = outlet;
+  if (index.counts && !(key in index.counts)) return newsState(newsStatus(index, key).warning);
   if (!newsCache.has(key)) {
     newsCache.set(key, fetch(`data/news/${encodeURIComponent(key)}.json`).then((r) => {
       if (r.status === 404) return null;
@@ -239,16 +242,15 @@ async function renderNews(key, name) {
     return;
   }
   if (ticket !== newsTicket) return;
-  // No file at all: the refresh hasn't reached this country yet (a run that is cut short
-  // carries on with the stalest countries next time). That is not the same as "no articles".
-  if (!file) return newsState(`Headlines for ${name} haven't been collected yet. Check back later.`);
-  if (!file.articles?.length) {
-    return newsState(`No recent articles from outlets based in ${name} in the last 24 hours.`);
-  }
-  $('panel-news-meta').textContent = `From outlets based in ${name} · collected ${timeAgo(file.fetched)}`;
+  const { when, warning } = newsStatus(index, key, file);
+  if (!file) return newsState(warning);
+  if (file.key !== key || !Array.isArray(file.articles)) return newsState('Headlines unavailable. Try again later.');
+  $('panel-news-meta').textContent = outlet + ' · ' + when;
+  if (!file.articles.length) return newsState(warning || 'No recent articles in the 24 hours before this check.');
   for (const a of file.articles) {
     const li = document.createElement('li');
     const link = document.createElement('a');
+    if (!/^https:\/\//i.test(a?.url) || !URL.canParse(a.url) || !a.title || !Number.isFinite(Date.parse(a.seen))) continue;
     link.href = a.url;
     link.textContent = a.title; // textContent, never innerHTML: titles are untrusted
     link.target = '_blank';
@@ -259,7 +261,7 @@ async function renderNews(key, name) {
     li.append(link, document.createElement('br'), meta);
     list.append(li);
   }
-  newsState('');
+  newsState(warning || (list.childElementCount ? '' : 'Headlines unavailable.'), 'warn');
 }
 
 async function start() {

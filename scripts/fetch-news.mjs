@@ -9,7 +9,7 @@
 // not that the story is about it. GDELT uses FIPS 10-4 codes, taken from the
 // country index (with the M1 overrides for Norway, Israel, Palestine, South Sudan).
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GDELT_DOC_ENDPOINT, BOT_USER_AGENT } from '../public/src/config.js';
@@ -43,7 +43,8 @@ export const queryUrl = (code) => `${GDELT_DOC_ENDPOINT}?${new URLSearchParams({
 // GDELT's seendate looks like 20261208T101500Z.
 export const parseSeen = (s) => {
   const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(s ?? '');
-  return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z` : null;
+  const iso = m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z` : null;
+  return iso && Number.isFinite(Date.parse(iso)) && new Date(iso).toISOString().replace('.000Z', 'Z') === iso ? iso : null;
 };
 
 const normTitle = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -89,7 +90,12 @@ export async function gdelt(code, { fetchImpl = fetch, sleep = (ms) => new Promi
       if (!text.trim()) return []; // GDELT answers an empty body when nothing matched
       let body;
       try { body = JSON.parse(text); } catch { throw new Error(`not JSON: ${text.slice(0, 120)}`); }
-      return Array.isArray(body.articles) ? body.articles : [];
+      if (!Array.isArray(body?.articles) || body.error || body.articles.some((a) =>
+        typeof a?.title !== 'string' || typeof a.url !== 'string' || typeof a.domain !== 'string'
+        || !a.domain.trim() || !URL.canParse(a.url) || !cleanArticles([[a]]).length)) {
+        throw new Error('Invalid GDELT article response');
+      }
+      return body.articles;
     } catch (err) {
       last = err;
       if (attempt < tries) await sleep(err.rateLimited ? 20_000 * attempt : 6_000 * attempt);
@@ -106,6 +112,12 @@ async function readExisting(key) {
   }
 }
 
+async function save(name, value) {
+  const path = join(OUT_DIR, name + '.json');
+  await writeFile(path + '.tmp', JSON.stringify(value, null, 1) + '\n');
+  await rename(path + '.tmp', path);
+}
+
 async function main() {
   const startedAt = Date.now();
   const { countries } = JSON.parse(await readFile(INDEX, 'utf8'));
@@ -114,6 +126,7 @@ async function main() {
   await mkdir(OUT_DIR, { recursive: true });
 
   const fetched = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const prior = await readExisting('index');
   const index = {
     source: 'The GDELT Project, DOC 2.0 API',
     url: 'https://www.gdeltproject.org/',
@@ -122,7 +135,8 @@ async function main() {
     fetched,
     counts: {},
     noCode: {},
-    failed: {},
+    failed: { ...prior?.failed },
+    attempts: { ...prior?.attempts },
   };
 
   let lastRequest = 0;
@@ -131,7 +145,7 @@ async function main() {
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     lastRequest = Date.now();
     console.log(`${new Date(lastRequest).toISOString()} sourcecountry:${code}`);
-    return gdelt(code);
+    try { return await gdelt(code); } finally { lastRequest = Date.now(); }
   };
 
   // Records which sourcecountry form GDELT accepts (PLAN.md M5 check 1): the FIPS code
@@ -177,11 +191,15 @@ async function main() {
       const lists = [];
       for (const code of codes) lists.push(await throttled(code));
       const articles = cleanArticles(lists);
-      await writeFile(join(OUT_DIR, `${key}.json`), JSON.stringify({ key, codes, fetched, articles }, null, 1) + '\n');
+      const checkedAt = new Date().toISOString();
+      await save(key, { key, codes, fetched: checkedAt, checkedAt, articles });
+      index.attempts[key] = checkedAt;
+      delete index.failed[key];
       done++;
     } catch (err) {
       // Keep the previous file for this country (if any) rather than blanking it.
-      index.failed[key] = err.message;
+      index.failed[key] = err.rateLimited ? 'rate limited' : 'fetch failed';
+      index.attempts[key] = new Date().toISOString();
       console.error(`  ${key}: ${err.message}`);
     }
   }
@@ -194,7 +212,7 @@ async function main() {
     const f = await readExisting(key);
     if (f) index.counts[key] = f.articles.length;
   }
-  if (!only.length) await writeFile(join(OUT_DIR, 'index.json'), JSON.stringify(index, null, 1) + '\n');
+  if (!only.length) await save('index', index);
   const withNews = Object.values(index.counts).filter((n) => n > 0).length;
   console.log(`Done: ${done} countries refreshed this run (${Object.keys(index.failed).length} failed), ${Object.keys(index.counts).length} of ${withCodes.length} have a file, ${withNews} have articles, ${Object.keys(index.noCode).length} have no GDELT code.`);
 }
