@@ -14,7 +14,7 @@ It is a **static site**: HTML, CSS and JavaScript on **Cloudflare Pages** at **h
 
 Search for a country or ISO code. In Layers, choose a case study to jump to its source date. The time slider moves one year at a time. Play steps through the available border maps. On small screens reopen Layers to read the case study after the globe moves. Copy link preserves the country, year, topic, map style, statistics and war toggles. It does not save the camera position or the lesson queue.
 
-The nine case studies cover volcanoes, plate tectonics, earthquakes, migration, cities, trade routes, continental drift, ice ages and Antarctic ozone. Deep time opens two dated reading cards. The ozone record has 46 annual observations from 1979 through 2025, with no entry for 1995. Other map examples mark individual places or events. The markers are reference points.
+The twenty topics include 18 mapped case studies and two deep-time readings. Browse Earth and oceans, climate and atmosphere, people and places, or deep time. Select River levels and step from 2022 to 2023 to compare two October readings at Manaus. The ozone record has 46 annual observations from 1979 through 2025, with no entry for 1995. Other map examples mark individual places or events. The markers are reference points.
 
 Classroom opens three original text lessons. Use the queue to remove a lesson or add it back at the end. Each has a discussion prompt and a link to the NASA source. Media stays on NASA's site.
 

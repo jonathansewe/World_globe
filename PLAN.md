@@ -327,3 +327,11 @@ Changed from assuming recent undated ends continue to showing the start year onl
 - [ ] Release. See HANDOFF.md for local validation and review gates. Preview, independent review, separate follow-up PRs and real-device testing remain outstanding.
 
 The checked entries describe local slices only. No earlier unfulfilled milestone or external verification has been closed.
+
+### Atlas topic expansion • 2026-12-16
+
+The first nine topics remain the baseline from batch 8. The requested follow-up adds eleven distinct case studies for a total of twenty topics. Each mapped case jumps to the documented date or date range. Two deep-time readings remain outside the historical border slider. This work does not imply global spatial coverage.
+
+- [x] Verify natural place references with the pinned source file and check the menu against the generated JSON. See DATA_SOURCES.md §13c and tests/topics.test.mjs.
+- [x] Exercise all eighteen dated map entries and both readings at the public root in Chromium. Verify measurement units, missing intervals and year changes. See tests/release.mjs and HANDOFF.md.
+- [ ] Establish preview success, independent review and real device performance before release.

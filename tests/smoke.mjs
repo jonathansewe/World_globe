@@ -1,3 +1,4 @@
+import { checkTopicNavigation } from './topic-navigation.mjs';
 import { checkRelease } from './release.mjs';
 // Browser smoke test (M1 onwards). Starts a local server on public/, opens the page in
 // headless Chromium and checks the globe, the panel, the phone layout and the WebGL fallback.
@@ -152,6 +153,8 @@ try {
     const XSS = '<img src=x onerror="window.__xss=1">Title';
     await np.route('**/data/news/DEU.json', (route) => route.fulfill({ json: { key: 'DEU', codes: ['GM'], fetched: new Date().toISOString(), articles: [{ title: XSS, url: 'https://example.org/x', domain: 'example.org', lang: 'German', seen: new Date().toISOString() }] } }));
     await np.route('**/data/news/FRA.json', (route) => route.fulfill({ status: 503, body: 'Service Unavailable' }));
+    // The random sweep can select Italy and cache the generic fixture before the 404 check.
+    await np.route('**/data/news/ITA.json', (route) => route.fulfill({ status: 404, body: 'Not Found' }));
     await np.goto(URL);
     await np.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
 
@@ -196,7 +199,6 @@ try {
     const fra = await newsOf('FRA');
     const fraCodes = await np.locator('#panel-codes dd').first().textContent();
     check('M5: a failed news file load (mocked 503) shows "unavailable" and the panel keeps working', /unavailable/i.test(fra.state) && fraCodes === 'FRA' && await np.locator('#panel-news-title').isVisible(), `${fra.state} | ISO cell: ${fraCodes}`);
-    await np.route('**/data/news/ITA.json', (route) => route.fulfill({ status: 404, body: 'Not Found' }));
     const ita = await newsOf('ITA');
     check('News: a country whose file does not exist yet says "not collected yet", not "no articles"', /haven't been collected yet/.test(ita.state), ita.state);
 
@@ -634,6 +636,7 @@ try {
 
   await checkAtlas(browser, URL);
   await checkRelease(newPage, URL);
+  await checkTopicNavigation(newPage, URL);
 
   // WebGL disabled
   const ctx = await browser.newContext();

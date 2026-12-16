@@ -17,10 +17,21 @@ export async function checkRelease(newPage, url) {
   await page.press('#play', 'Space');
   assert.equal(await page.textContent('#play'), 'Play');
   for (const [id, year] of Object.entries({ volcanoes: 1980, tectonics: 1906, earthquakes: 1964,
-    migration: 1916, cities: 1956, trade: 1821, ozone: 1979 })) {
+    migration: 1916, cities: 1956, trade: 1821, learning: 1401, rail: 1863, suffrage: 1893,
+    canals: 1914, tsunamis: 2004, hurricanes: 2005, agreements: 2015, drought: 2018,
+    air: 2021, heat: 2023, rivers: 2022, ozone: 1979 })) {
     await page.selectOption('#topic', id);
     await page.waitForFunction((y) => Number(document.querySelector('#year-label').textContent) === y, year);
     assert.match(await page.innerText('#topic-status'), /Cyan/);
+    assert.equal(await page.evaluate(() => window.__worldGlobe.globe.pointsData()[0]?.id), id);
+    if (id === 'rivers') {
+      assert.match(await page.innerText('#measurement'), /8 Oct 2022 · 19.59 m/);
+      await page.click('#year-plus');
+      await page.waitForFunction(() => document.querySelector('#measurement').textContent === '3 Oct 2023 · 15.14 m');
+      await page.click('#year-plus');
+      await page.waitForFunction(() => document.querySelector('#measurement').hidden);
+      assert.equal(await page.evaluate(() => window.__worldGlobe.globe.pointsData().length), 0);
+    }
     assert.match(await page.locator('#topic-source a').first().getAttribute('href'), /^https:/);
   }
   await page.fill('#year-input', '1995');
@@ -56,5 +67,27 @@ export async function checkRelease(newPage, url) {
   assert.equal(await page.innerText('#year-label'), 'Present day');
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('PASS  Shared views, time controls, failed jumps, nine topics and classroom queue');
+  const phone = await newPage({ viewport: { width: 390, height: 844 }, hasTouch: true,
+    isMobile: true, reducedMotion: 'reduce' });
+  await phone.goto(url);
+  await phone.waitForFunction(() => window.__worldGlobe);
+  await phone.tap('#layers > summary');
+  await phone.selectOption('#topic', 'rivers');
+  await phone.waitForFunction(() => !document.querySelector('#layers').open);
+  await phone.tap('#year-plus');
+  await phone.tap('#layers > summary');
+  await phone.waitForFunction(() => document.querySelector('#measurement').textContent === '3 Oct 2023 · 15.14 m');
+  assert.match(phone.url(), /topic=rivers.*year=2023/);
+  assert.equal(await phone.locator('#topic-source a').count(), 2);
+  assert.ok(await phone.evaluate(() => {
+    const panel = document.querySelector('#layers');
+    return panel.scrollWidth <= panel.clientWidth && document.body.scrollWidth <= innerWidth;
+  }));
+  await phone.screenshot({ path: 'test-results/atlas-river.png', timeout: 60000 });
+  await phone.reload();
+  await phone.waitForFunction(() => document.querySelector('#measurement').textContent === '3 Oct 2023 · 15.14 m');
+  assert.equal(await phone.inputValue('#topic'), 'rivers');
+  await phone.close();
+  console.log('PASS  Phone selects the Rio Negro, compares samples and restores the shared year');
+  console.log('PASS  Shared views, time controls, failed jumps, twenty topics and classroom queue');
 }

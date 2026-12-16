@@ -1168,6 +1168,8 @@ async function start() {
     const p = new URLSearchParams(location.hash.slice(1));
     applyingHash = true;
     try {
+      // Cancel even a still-loading selection before waiting for the new map.
+      topics.clear();
       const v = p.get('view');
       const style = ['satellite', 'gibs'].includes(v) ? v : 'flat';
       if (view !== style) setView(style);
@@ -1182,7 +1184,7 @@ async function start() {
       if (ticket !== hashSequence || requested !== displayed) return;
       const topic = p.get('topic');
       const id = [...$('topic').options].find((option) => option.value === topic)?.value ?? '';
-      if (topics.id() || id) await topics.choose(id, false);
+      if (id) await topics.choose(id, false);
       if (ticket !== hashSequence) return;
       const key = p.get('country') ? findCountry(p.get('country')) : null;
       if (key) focusCountry(key);
