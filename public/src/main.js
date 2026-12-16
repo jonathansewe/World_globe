@@ -390,7 +390,31 @@ async function start() {
     placeHover();
   }
 
+  let tvTicket = 0;
+  const guide = $('guide');
+  const guideButtons = [...guide.querySelectorAll('button')];
+  function resetGuide(present = false) {
+    $('panel').scrollTop = 0;
+    guide.hidden = !present;
+    $('source-wdi').hidden = !present || !wb;
+    $('panel-tv-live').replaceChildren();
+    tvTicket++;
+  }
+  for (const button of guideButtons) {
+    const section = $(button.getAttribute('aria-controls'));
+    section.tabIndex = -1;
+    button.onclick = () => {
+      section.focus({ preventScroll: true });
+      if (section.id === 'panel-stats') $('panel').scrollTop = 0;
+      else section.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    const sync = () => { button.hidden = section.hidden; };
+    new MutationObserver(sync).observe(section, { attributes: true, attributeFilter: ['hidden'] });
+    sync();
+  }
+
   function showPresentPanel(f) {
+    resetGuide(true);
     const key = f.properties.key;
     const info = countries[key] || { name: f.properties.name };
     $('panel-name').textContent = info.name;
@@ -423,6 +447,7 @@ async function start() {
   }
 
   function showHistoryPanel(f) {
+    resetGuide();
     const p = f.properties;
     $('panel-name').textContent = historyName(p);
     $('panel-name-fr').textContent = `Borders of ${mode}`;
@@ -516,7 +541,8 @@ async function start() {
 
   const closePanel = () => {
     $('panel').hidden = true;
-    $('panel-tv-live').replaceChildren(); // removes any live player, which stops it
+    resetGuide();
+    newsTicket++;
     selected = null;
     openWar = null;
     focusedKey = null;
@@ -887,6 +913,7 @@ async function start() {
   }
 
   function showRecordedWarPanel(r) {
+    resetGuide();
     selected = null;
     openWar = r;
     refresh();
@@ -910,6 +937,7 @@ async function start() {
   }
 
   function showWarPanel(w) {
+    resetGuide();
     selected = null;
     openWar = w;
     refresh();
@@ -949,7 +977,7 @@ async function start() {
   // ---- M6: TV channels, links only ------------------------------------------------
   let tvData; // Promise of data/tv.json, loaded the first time a panel opens
   let liveData; // Promise of data/tv-embeds.json (M8), loaded with it
-  let tvTicket = 0;
+
   async function renderTv(key, name) {
     const ticket = ++tvTicket;
     const list = $('panel-tv-list');
