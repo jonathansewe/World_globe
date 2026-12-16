@@ -1,0 +1,23 @@
+{
+  "reviewed": "2026-12-16",
+  "lessons": [
+    {
+      "id": 31392,
+      "title": "Tracing the Antarctic ozone hole",
+      "text": "Each globe in the NASA series shows Antarctica in a different year from 1979 to 2025. Blue and violet mark low ozone. The outlined region falls below 220 Dobson units, a measure of the amount of ozone overhead. Follow the outline to compare area. Darker colour by itself tells you about concentration.",
+      "prompt": "How could two years have similar areas but different minimum ozone levels?"
+    },
+    {
+      "id": 5190,
+      "title": "Reading the climate spiral",
+      "text": "Each circuit represents a year of monthly temperature differences from a reference average. The months repeat around the circle. Warmer months reach farther out. Across many circuits, the spiral expands. A cool month can still occur during a long warming trend.",
+      "prompt": "Which comparison gives better evidence of a long trend, two neighbouring months or several decades?"
+    },
+    {
+      "id": 5259,
+      "title": "Ocean colour from orbit",
+      "text": "The PACE satellite looks at light coming from the ocean and atmosphere. A sequence of maps off the southeastern United States shows chlorophyll, communities of tiny floating organisms and airborne particles. Each layer describes a different feature of the same region.",
+      "prompt": "Why might researchers need to study particles in the air before interpreting ocean colour?"
+    }
+  ]
+}

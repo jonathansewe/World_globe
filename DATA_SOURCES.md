@@ -313,3 +313,7 @@ Show this on the About page and in the footer:
 ### 13b. Climate and deep time • 2026-12-16
 
 ✅ NASA Ozone Watch [annual table](https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html), first series, maximum daily extent, million km². 46 observations for 1979–2025, no 1995 measurement. A reference dot at the South Pole indicates the Antarctic region only. No boundary or concentration is inferred. [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) applies. Only the factual measurements and links are used. 📄 USGS and NPS deep-time readings use approximate ages before present. No positions or reconstructed coastlines are inferred.
+
+## 14. Classroom • 2026-12-16
+
+📄 Source pages at NASA Scientific Visualization Studio [31392](https://svs.gsfc.nasa.gov/31392/), [5190](https://svs.gsfc.nasa.gov/5190) and [5259](https://svs.gsfc.nasa.gov/5259) describe the Antarctic ozone series, the climate spiral and PACE observations. Only links and our own written lessons ship. No NASA media is downloaded, altered, hosted, embedded or represented as cleared. ⚠️ Playback, rights to redistribute and third-party pages are outside this check. There are no advertising scripts or ad blocking. Source material informs the summaries and prompts in data-src/lessons.json.
