@@ -307,3 +307,7 @@ Added 2026-12-12 at the owner's request ("Let's include all wars in history in t
 | Wars data disputed or license unclear | Medium | Wrong dates, or a layer that can't ship | Source audit first in M3b, two sources per war, curated list, uncertain dates shown as uncertain. |
 | mapshaper writes polygon rings in the direction globe.gl reads as "everything except this shape" | Certain (happened) | Whole globe painted, 20 s+ loads | **Resolved 2026-11-27:** `scripts/lib/rewind.mjs` in both build scripts; the validator fails on any inverted polygon. |
 | GeoJSON too heavy for phones | High without simplification | Low FPS | Size budgets enforced in validators. |
+
+## Atlas redesign • owner request 2026-12-16
+
+“Good begin with all the batches back to back go through them all.” One focused PR per batch, in sequence. Owner also instructed “After each do tests? And if the tests pass merge them automatically.” This overrides owner-only manual merge for these ten changes only, conditional on review and passing checks. Changed scope from separate milestone work to a per-batch review. Existing unmet checks stay open. Review evidence and outstanding checks by batch are in HANDOFF.md.

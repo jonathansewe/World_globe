@@ -5,6 +5,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { checkAtlas } from './atlas.mjs';
 
 const PORT = 8123;
 const URL = `http://localhost:${PORT}/`;
@@ -623,6 +624,8 @@ try {
   const fit = await phone.evaluate(() => ({ globe: window.__worldGlobe.globe.height(), sheetTop: Math.round(document.querySelector('#panel').getBoundingClientRect().top) }));
   check('Phone: the globe is framed above the open bottom sheet', fit.globe <= fit.sheetTop && fit.globe >= 200, JSON.stringify(fit));
   await phone.screenshot({ path: 'test-results/phone.png' });
+
+  await checkAtlas(browser, URL);
 
   // WebGL disabled
   const ctx = await browser.newContext();

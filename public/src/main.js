@@ -6,7 +6,7 @@ import { SITE_NAME, GIBS_WMTS_ROOT, GIBS_LAYER, GIBS_TILE_MATRIX_SET, GIBS_MAX_L
 
 const COLORS = {
   ocean: '#0b2545',
-  land: 'rgba(120, 170, 140, 0.85)',
+  land: 'rgba(123, 171, 155, 0.93)',
   hover: 'rgba(255, 200, 90, 0.95)',
   selected: 'rgba(255, 140, 60, 0.95)',
   side: 'rgba(30, 60, 50, 0.6)',
@@ -265,11 +265,15 @@ async function renderNews(key, name) {
 async function start() {
   applySiteName();
   if (!hasWebGL() || typeof window.Globe !== 'function') {
+    for (const id of ['controls', 'layers', 'zoom', 'globe']) $(id).hidden = true;
+    document.querySelector('header').hidden = true;
     status('');
     $('fallback').hidden = false;
     return;
   }
 
+  const narrow = () => window.innerWidth <= 600;
+  $('layers').open = !narrow();
   const [geo, index, wb, history, leaders, warsData] = await Promise.all([
     getJSON('data/countries-50m.json'),
     getJSON('data/country-index.json'),
@@ -438,6 +442,7 @@ async function start() {
   // Kept as a named function: globe.gl's onPolygonClick() is a setter only, so the
   // smoke test and select() call this directly instead of reading it back.
   function handleClick(f) {
+    if (narrow()) $('layers').open = false;
     selected = f;
     openWar = null;
     focusedKey = mode === 'present' ? f.properties.key : null; // focusCountry() sets it after
@@ -449,9 +454,10 @@ async function start() {
 
   const el = $('globe');
   const globe = window.Globe()(el)
-    .backgroundColor('#02040a')
+    .backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
-    .atmosphereColor('#7fb3ff')
+    .atmosphereColor('#68bbd4')
+    .atmosphereAltitude(0.13)
     .polygonsData(presentFeatures)
     .polygonCapColor(capColor)
     .polygonSideColor(() => COLORS.side)
@@ -496,6 +502,16 @@ async function start() {
   ro.observe($('controls'));
   resize();
 
+  const homeView = () => ({ lat: 21, lng: 23, altitude: narrow() ? 3.1 : 2.48 });
+  globe.pointOfView(homeView(), 0);
+  function navigate(pov) {
+    globe.controls().autoRotate = false;
+    globe.pointOfView(pov, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
+  }
+  $('home').onclick = () => navigate(homeView());
+  $('closer').onclick = () => navigate({ altitude: Math.max(0.15, globe.pointOfView().altitude / 1.4) });
+  $('farther').onclick = () => navigate({ altitude: Math.min(8, globe.pointOfView().altitude * 1.4) });
+
   const closePanel = () => {
     $('panel').hidden = true;
     $('panel-tv-live').replaceChildren(); // removes any live player, which stops it
@@ -506,6 +522,14 @@ async function start() {
     writeHash();
   };
   $('panel-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || $('about').open) return;
+    if (!$('panel').hidden) { closePanel(); $('search-input').focus(); }
+    else { $('layers').open = false; $('layers').querySelector('summary').focus(); }
+  });
+  $('layers').addEventListener('toggle', () => {
+    if (narrow() && $('layers').open && !$('panel').hidden) closePanel();
+  });
 
   // ---- M2: colour countries by a statistic -------------------------------------------
   // The legend explains every colour on screen, in every mode, so it is always shown.
