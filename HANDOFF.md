@@ -47,3 +47,9 @@ Stack review 05 at f74d21d37487df7b5a54084a429aa4a79945126d on claude/atlas-revi
 node scripts/build-topics.mjs, validation and 54 unit tests passed. Chromium at / jumped to each USGS year, checked the point and source links, then returned to the present and observed No data. Three selected events only. Next historical examples.
 
 Stack review 06 at 5ccf81a30ee4a441974afdc9d67a136e0c4bc0d0 on claude/atlas-review-05-time. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 54. Remote checks and independent review remain open.
+
+### 07 Map selected migration, city and trade history with date limits · fc79c21cb606b4c20a22ad340c266d574a6e59ed
+
+Ran node scripts/build-topics.mjs, validation and 54 unit checks. Chromium at / checked all three starts, inclusive 1880 trade terminus and 1881 out of range. Locations use Natural Earth city points. No speculative routes. Next deep time.
+
+Stack review 07 at 220dde110bf9d5661885969a87f2750e2347ed5e on claude/atlas-review-06-earth. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 54. Remote checks and independent review remain open.
