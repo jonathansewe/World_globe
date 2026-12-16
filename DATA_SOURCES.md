@@ -305,3 +305,7 @@ Show this on the About page and in the footer:
 ## 13. Atlas case studies • 2026-12-16
 
 📄 [USGS terms](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) cover agency-produced information. The atlas uses facts and original text only. See data-src/topics.json for source links. ✅ One event per theme, with agency coordinates and years checked against USGS records. The San Andreas example uses the USGS epicentre for the 1906 event as a reference point, not a mapped fault. The 1964 coordinates follow the cited historical table. These are selected examples, never a hazard feed. The generated snapshot records the research date. Run node scripts/build-topics.mjs.
+
+### 13a. People and places • 2026-12-16
+
+✅ Current reference points use [Natural Earth 5.1.2, populated places 50m](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_populated_places_simple.geojson) (public domain, SHA-256 8e70756b39fae9bcdc1e332bfc510c024c5edd3a13203ffd20092ee37b61d978), IDs 1159151491, 1159151443 and 1159150485. 📄 NPS and UNESCO records are linked as evidence for dates. Only facts are used, with original summaries. ⚠️ The Great Migration spans different dates in different accounts. Here the NPS Bronzeville account supplies the window. A city anchor gives no exact historical route.
