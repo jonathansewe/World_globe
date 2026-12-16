@@ -523,9 +523,17 @@ async function start() {
   };
   $('panel-close').addEventListener('click', closePanel);
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || $('about').open) return;
-    if (!$('panel').hidden) { closePanel(); $('search-input').focus(); }
-    else { $('layers').open = false; $('layers').querySelector('summary').focus(); }
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+    // Leave native dialog dismissal, search clearing and picker cancellation to the browser.
+    if (document.querySelector('dialog[open]') || event.target.matches?.('select, textarea, input[type="number"]') ||
+        (event.target === $('search-input') && event.target.value)) return;
+    if (!$('panel').hidden) {
+      closePanel();
+      $('search-input').focus();
+    } else if ($('layers').open) {
+      $('layers').open = false;
+      $('layers').querySelector('summary').focus();
+    }
   });
   $('layers').addEventListener('toggle', () => {
     if (narrow() && $('layers').open && !$('panel').hidden) closePanel();
