@@ -1,4 +1,12 @@
 // Case studies are local snapshots. Load them only when the visitor asks.
+function validCoverage(row) {
+  if (row.age) return typeof row.age === 'string' && !('start' in row) && !('lat' in row);
+  return Number.isInteger(row.start) && Number.isInteger(row.end) && row.start <= row.end &&
+    Number.isFinite(row.lat) && Math.abs(row.lat) <= 90 && Number.isFinite(row.lng) && Math.abs(row.lng) <= 180 &&
+    (!row.observations || Object.entries(row.observations).every(([y, value]) =>
+      Number(y) >= row.start && Number(y) <= row.end && Number.isFinite(value) && value >= 0));
+}
+
 export function validateTopics(rows) {
   if (!Array.isArray(rows) || !rows.length) throw Error('Missing atlas topics');
   const ids = new Set();
@@ -6,8 +14,7 @@ export function validateTopics(rows) {
     const text = ['id', 'theme', 'title', 'text', 'credit', 'url'];
     if (text.some((key) => typeof row?.[key] !== 'string' || !row[key].trim()) ||
         !/^[a-z-]+$/.test(row.id) || ids.has(row.id) ||
-        !Number.isInteger(row.start) || !Number.isInteger(row.end) || row.start > row.end ||
-        !Number.isFinite(row.lat) || Math.abs(row.lat) > 90 || !Number.isFinite(row.lng) || Math.abs(row.lng) > 180 ||
+        !validCoverage(row) ||
         [row.url, row.location].filter(Boolean).some((url) => !URL.canParse(url) || new URL(url).protocol !== 'https:')) {
       throw Error('Invalid or duplicate atlas topic ' + row?.id);
     }
@@ -32,7 +39,12 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   globe.pointColor(() => '#67fff2').pointAltitude(0.025).pointRadius(1.25).pointsTransitionDuration(0);
 
   function sync() {
-    const shown = active && year() >= active.start && year() <= active.end;
+    const measurement = byId('measurement');
+    const value = active?.observations?.[year()];
+    measurement.hidden = value === undefined;
+    measurement.textContent = measurement.hidden ? '' : year() + ' maximum · ' +
+      value.toLocaleString('en', { minimumFractionDigits: 1 }) + ' million km²';
+    const shown = active && (!active.observations || !measurement.hidden) && year() >= active.start && year() <= active.end;
     globe.pointsData(shown ? [active] : []);
     byId('topic-card').hidden = !active;
     note.textContent = !active ? '' : shown ? 'Cyan dot · approximate reference point' : 'No data for the selected year.';
@@ -40,7 +52,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   }
   async function jump() {
     const row = active;
-    if (!row) return;
+    if (!row || row.age) return;
     await changeYear(row.start);
     if (active !== row || year() !== row.start) return;
     navigate({ lat: row.lat, lng: row.lng, altitude: 1.25 });
@@ -54,6 +66,19 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
     link.rel = 'noopener noreferrer';
     return link;
   }
+  const deep = byId('deep-time');
+  function showEra(row) {
+    const other = row.id === 'ice' ? 'drift' : 'ice';
+    byId('deep-age').textContent = row.age;
+    byId('deep-title').textContent = row.title;
+    byId('deep-text').textContent = row.text;
+    byId('deep-source').replaceChildren(credit(row.credit, row.url));
+    byId('deep-next').textContent = other === 'ice' ? 'Visit the ice age' : 'Visit Pangea';
+    byId('deep-next').onclick = () => choose(other);
+    if (!deep.open) deep.showModal();
+  }
+  deep.onclose = () => choose('');
+
   async function choose(id, move = true) {
     const ticket = ++sequence;
     active = null;
@@ -67,6 +92,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
       active = rows.find((r) => r.id === id);
       if (!active) throw Error('Unknown topic');
       const r = active;
+      if (r.age) return showEra(r);
       byId('topic-title').textContent = r.title;
       byId('topic-story').textContent = r.text;
       const links = byId('topic-source');

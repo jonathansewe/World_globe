@@ -53,3 +53,9 @@ Stack review 06 at 5ccf81a30ee4a441974afdc9d67a136e0c4bc0d0 on claude/atlas-revi
 Ran node scripts/build-topics.mjs, validation and 54 unit checks. Chromium at / checked all three starts, inclusive 1880 trade terminus and 1881 out of range. Locations use Natural Earth city points. No speculative routes. Next deep time.
 
 Stack review 07 at 220dde110bf9d5661885969a87f2750e2347ed5e on claude/atlas-review-06-earth. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 54. Remote checks and independent review remain open.
+
+### 08 Jump to two deep-time readings and annual Antarctic ozone data · a2872e36453b862d283781571d6275f466481169
+
+Validation, 55 unit tests and root Chromium checks passed, including both era readings, 1985, missing 1995 and 2025. Nine topics total including the two readings. No simulated ancient coastlines or 20-topic claim. Next classroom queue.
+
+Stack review 08 at e89b503c1100c800d9eb770247a8bacdded84473 on claude/atlas-review-07-people. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 55. Remote checks and independent review remain open.

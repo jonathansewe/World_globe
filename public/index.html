@@ -92,11 +92,14 @@
       <button id="play" aria-pressed="false" title="Play through available border maps">Play</button>
       <select id="era" aria-label="Jump to era">
         <option value="">Jump to era</option>
+        <option value="drift">Pangea</option>
+        <option value="ice">Last glacial maximum</option>
         <option value="600">600 · Early medieval</option>
         <option value="1500">1500 · Early modern</option>
         <option value="1800">1800 · Industrial era</option>
         <option value="1914">1914 · World War I</option>
         <option value="1945">1945 · Postwar transition</option>
+        <option value="ozone">1979 · Ozone record</option>
         <option value="present">Present day</option>
       </select>
     </div>
@@ -116,9 +119,13 @@
       <option value="migration">Migration</option>
       <option value="cities">Cities</option>
       <option value="trade">Trade routes</option>
+      <option value="drift">Continental drift</option>
+      <option value="ice">Ice ages</option>
+      <option value="ozone">Antarctic ozone</option>
     </select>
     <section id="topic-card" hidden>
       <h3 id="topic-title"></h3>
+      <output id="measurement" hidden></output>
       <p id="topic-story"></p>
       <p id="topic-source"></p>
       <button id="topic-jump"></button>
@@ -167,6 +174,15 @@
     <button id="home" aria-label="Reset view" title="Reset view">↺</button>
   </nav>
 
+  <dialog id="deep-time" aria-labelledby="deep-title">
+    <p id="deep-age"></p>
+    <h2 id="deep-title"></h2>
+    <p id="deep-text"></p>
+    <p id="deep-source"></p>
+    <p class="small muted">No reconstructed globe is available for this era. The border timeline begins in 600.</p>
+    <button id="deep-next"></button>
+    <form method="dialog"><button>Return to map</button></form>
+  </dialog>
   <dialog id="about" aria-labelledby="about-title">
     <h2 id="about-title">About this site</h2>
     <p>This site's source code and its historical border files are free software under the
@@ -190,6 +206,7 @@
       <li>Satellite view: NASA Blue Marble imagery. NASA material is not protected by copyright unless noted; credit: NASA. Loaded only when you pick the satellite style.</li>
       <li>Zoomable satellite view: imagery from NASA's <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, part of NASA's Earth Science Data and Information System (ESDIS), layer "Blue Marble, shaded relief and bathymetry". Loaded tile by tile from NASA only when you pick this style.</li>
       <li>People and places use Natural Earth 5.1.2 city points, National Park Service history and UNESCO World Heritage records. Dots show approximate locations.</li>
+      <li>Ozone measurements come from NASA Ozone Watch. Deep time readings link to USGS and the National Park Service.</li>
       <li>Earth case studies use USGS public-domain facts. Each example links to its source. These selected points do not give global coverage.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
     </ul>
