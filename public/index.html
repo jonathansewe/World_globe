@@ -21,7 +21,15 @@
     <button id="panel-close" type="button" aria-label="Close panel">×</button>
     <h2 id="panel-name"></h2>
     <p id="panel-name-fr" class="muted"></p>
+    <nav id="guide" aria-label="Country guide" hidden>
+      <button aria-controls="panel-stats">Facts</button>
+      <button aria-controls="panel-leaders">Leaders</button>
+      <button aria-controls="panel-news">News</button>
+      <button aria-controls="panel-tv">TV</button>
+    </nav>
     <dl id="panel-stats"></dl>
+    <p id="panel-credit" class="muted small"></p>
+    <a id="source-wdi" class="small" hidden href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener noreferrer">World Bank indicators ↗</a>
     <section id="panel-leaders" hidden aria-labelledby="panel-leaders-title">
       <h3 id="panel-leaders-title">Leaders</h3>
       <dl id="panel-leaders-list"></dl>
@@ -42,7 +50,6 @@
       <p class="muted small">Links go to each channel's own website. "Watch live" appears only for streams the broadcaster itself publishes, checked by hand; nothing plays until you press it, and this site hosts no video. Public broadcasters first. List: <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener noreferrer">iptv-org</a> (public domain).</p>
     </section>
     <dl id="panel-codes"></dl>
-    <p id="panel-credit" class="muted small"></p>
   </aside>
 
   <div id="fallback" hidden>
