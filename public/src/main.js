@@ -707,29 +707,35 @@ async function start() {
 
   let pending = 0;
   let displayed = PRESENT;
-  let playing = false;
-  let timer;
+  let playbackSession = null;
   const play = $('play');
   const interval = 2400;
+  const loadingMap = 'Loading map…';
   function pause() {
-    clearTimeout(timer);
-    playing = false;
+    if (!playbackSession) return;
+    clearTimeout(playbackSession.timer);
+    playbackSession = null;
+    ++pending; // Ignore the in-flight map even if no new year is requested.
+    if ($('status').textContent === loadingMap) status('');
     play.textContent = 'Play';
     play.setAttribute('aria-pressed', 'false');
   }
-  async function advance() {
+  async function advance(session) {
+    if (session !== playbackSession) return;
     const next = stops().find((year) => year > displayed) ?? years[0];
     await setYear(next, true);
-    if (playing && displayed < PRESENT) timer = setTimeout(advance, interval);
+    // A restart may be awaiting the very same cached snapshot promise.
+    if (session !== playbackSession) return;
+    if (displayed < PRESENT) session.timer = setTimeout(() => advance(session), interval);
     else pause();
   }
   play.disabled = !years.length;
   play.onclick = () => {
-    if (playing) return pause();
-    playing = true;
+    if (playbackSession) return pause();
+    playbackSession = {};
     play.textContent = 'Pause';
     play.setAttribute('aria-pressed', 'true');
-    advance();
+    advance(playbackSession);
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   $('era').onchange = ({ target }) => {
@@ -742,10 +748,11 @@ async function start() {
     if (!playback) pause();
     const ticket = ++pending;
     const y = Math.max(Number(slider.min), Math.min(PRESENT, Math.round(year)));
-    slider.value = String(y);
+    // During playback the slider and manual step buttons follow the visible map.
+    slider.value = String(playback ? displayed : y);
     const target = snapshotFor(y);
     if (target !== mode) {
-      status('Loading map…');
+      status(loadingMap);
       let features;
       try {
         features = target === 'present' ? presentFeatures : await loadSnapshot(target);
@@ -768,6 +775,7 @@ async function start() {
       refresh();
     }
     status('');
+    slider.value = String(y);
     displayed = y;
     $('year-label').textContent = target === 'present' ? 'Present day' : String(y);
     $('year-input').value = String(y);
