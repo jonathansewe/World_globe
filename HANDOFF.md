@@ -23,3 +23,9 @@ node scripts/review-wars.mjs --write generated 1,250 records in 15 files from tw
 Follow-up on 2026-12-16. node scripts/review-wars.mjs --write produced 1,253 unique records. npm run validate passed at 0.70 MB and npm run test:unit passed 50. Chromium at the root showed exactly one matching directory entry for each 1899, 1900, 1901, 1931 and 1974 test. See DATA_SOURCES.md 12a for differing date ranges. Remaining exclusions need independent review. Reconcile this follow-up before promoting later batches.
 
 Stack review 02 at b3139e20f393ad9383eeec40ff74d65e58a1f457 on claude/atlas-01-frame. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 50. Remote checks and independent review remain open.
+
+### 03 Separate stale, failed and missing outlet snapshots · a029239f6c5b8b2fd1056d0aa78bebdb399296b9
+
+npm run validate and npm run test:unit passed (52). Playwright at / confirmed Germany failed, Aruba stale empty, Japan absent and Albania retained articles with run time. Fixture tests cover exact successful times and invalid GDELT shapes. Live provider and CI pending. Next country guide.
+
+Stack review 03 at 1bba92a12c5518864fee7dfc400da322a7d083f6 on claude/atlas-review-02-wars. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.
