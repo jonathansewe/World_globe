@@ -176,10 +176,22 @@ async function main() {
       await new Promise((r) => setTimeout(r, 3000)); // be polite to WDQS
     }
   }
-  const { records, report } = buildConflicts(rows, { curatedTitles });
+  const review = JSON.parse(await readFile(join(ROOT, 'data-src/war-review.json'), 'utf8'));
+  const ids = Object.keys(review.retain).map((id) => 'wd:Q' + Number(id));
+  const extra = await sparql(select(FIRST_YEAR, thisYear + 1, 'VALUES ?w { ' + ids.join(' ') + ' }'));
+  const deferred = new Set(Object.values(review.defer).flat());
+  const filtered = rows.concat(extra.map(flat)).filter((r) => !deferred.has(Number(r.w?.split('Q').at(-1))));
+  const { records, report } = buildConflicts(filtered, { curatedTitles });
+  for (const id of Object.keys(review.retain)) {
+    if (!records.some((r) => r[0] === Number(id))) throw new Error('Missing reviewed conflict Q' + id);
+  }
   console.log(`Kept ${records.length} wars. Dropped: ${report.noPlace} without a place, ${report.curated} already curated, ${report.badStart} without a usable start; ${report.badEnd} end dates before the start were cleared; ${report.duplicate} duplicates. ${report.multi} wars have several places; ${report.truncated} of them were cut to ${MAX_POINTS} points.`);
   if (records.length < 500) throw new Error(`Only ${records.length} wars: far fewer than the ~1,300 the count showed. Not writing files.`);
 
+  await writeConflicts(records);
+}
+
+export async function writeConflicts(records) {
   const chunks = splitByCentury(records);
   await rm(OUT_DIR, { recursive: true, force: true });
   await mkdir(OUT_DIR, { recursive: true });

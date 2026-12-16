@@ -1,0 +1,21 @@
+{
+  "base": "5ea096e08e32e2b827aadb21e4be53fb1094487e",
+  "candidate": "063f9a1024df7409fd8a9d774e830dd9bb65d0b8",
+  "retain": {
+    "150229": "https://correlatesofwar.org/wp-content/uploads/Inter-StateWarsList.pdf#page=2",
+    "1551794": "https://correlatesofwar.org/wp-content/uploads/Inter-StateWarsList.pdf#page=2",
+    "1050999": "https://correlatesofwar.org/wp-content/uploads/Inter-StateWarsList.pdf#page=3",
+    "49101": "https://www.nam.ac.uk/explore/suez-crisis",
+    "53692": "https://digitallibrary.un.org/record/1292081/files/E_ESCWA_ECW_2015_TECHNICALPAPER-2-EN.pdf#page=10",
+    "154031": "https://ghdi.ghi-dc.org/pdf/eng/Doc.57-ENG-ImperialDietSpeyer%20EYG.pdf",
+    "846708": "https://www.govinfo.gov/content/pkg/GPO-CRECB-1949-pt7/pdf/GPO-CRECB-1949-pt7-12.pdf#page=37",
+    "17507684": "https://www.gov.uk/government/news/defence-leaders-meet-muslim-communities-to-discuss-syria",
+    "138503695": "https://www.un.org/sg/en/content/sg/press-events/2026-03-25/secretary-generals-press-encounter-the-situation-the-middle-east",
+    "138521081": "https://lebanon.un.org/en/323037-lebanon-response-plan-2026-addendum"
+  },
+  "defer": {
+    "battles": [124428026, 21081322, 21244903, 131191858, 23403028],
+    "sports rivalry": [16950684],
+    "siege, massacre, coup or operation": [4400941, 1327772, 60820213, 141655522]
+  }
+}
