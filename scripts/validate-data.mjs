@@ -288,7 +288,7 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   }
   const toRe = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
   const cacheRules = rules.filter((r) => r.cache).map((r) => ({ ...r, re: toRe(r.path) }));
-  const samples = ['/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json', '/data/wars.json', '/data/tv.json',
+  const samples = ['/data/topics.json', '/data/lessons.json', '/data/conflicts/1900.json', '/data/tv-embeds.json', '/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json', '/data/wars.json', '/data/tv.json',
     `/${hist.folder.replace(/^\/?/, '')}/world_600.json`, '/data/news/index.json', '/data/news/DEU.json', '/vendor/globe.gl-2.46.2.min.js'];
   for (const s of samples) {
     const hits = cacheRules.filter((r) => r.re.test(s)).map((r) => r.path);
@@ -298,7 +298,8 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
 
 const size = (p) => readFile(p).then((b) => gzipSync(b).length);
 const total = (await Promise.all([
-  'public/index.html', 'public/src/main.js', 'public/src/style.css',
+  'public/index.html', ...uiFiles.filter((f) => f.startsWith('public/src/') && !f.endsWith('player.js')),
+  'public/data/countries.json', 'public/data/leaders.json', 'public/data/wars.json',
   'public/vendor/globe.gl-2.46.2.min.js', 'public/data/countries-50m.json', 'public/data/country-index.json', 'public/data/history-index.json',
 ].map(size))).reduce((a, b) => a + b, 0);
 console.log(`Initial page weight: ${(total / 1024 / 1024).toFixed(2)} MB gzipped (limit 1.5)`);

@@ -227,6 +227,11 @@ async function renderNews(key, name) {
   // The index lists every country that has a file. Asking for one that isn't listed only earns a 404.
   const outlet = 'From outlets based in ' + name;
   $('panel-news-meta').textContent = outlet;
+  if (index.emptyAt?.[key]) {
+    const { when, warning } = newsStatus(index, key, { checkedAt: index.emptyAt[key] });
+    $('panel-news-meta').textContent = outlet + ' · ' + when;
+    return newsState(warning || 'No recent articles in the 24 hours before this check.');
+  }
   if (index.counts && !(key in index.counts)) return newsState(newsStatus(index, key).warning);
   if (!newsCache.has(key)) {
     newsCache.set(key, fetch(`data/news/${encodeURIComponent(key)}.json`).then((r) => {
@@ -277,7 +282,9 @@ async function start() {
   }
 
   const narrow = () => window.innerWidth <= 600;
-  $('layers').open = !narrow();
+  const compact = matchMedia('(max-width: 600px), (max-height: 500px)');
+  $('layers').open = !compact.matches;
+  compact.addEventListener('change', () => { $('layers').open = !compact.matches; });
   const [geo, index, wb, history, leaders, warsData] = await Promise.all([
     getJSON('data/countries-50m.json'),
     getJSON('data/country-index.json'),
@@ -518,11 +525,18 @@ async function start() {
   // On a phone the controls and the panel (a bottom sheet) cover the lower screen, so the
   // globe gets only the space above them and stays centred in what can be seen.
   const resize = () => {
-    let h = window.innerHeight;
-    if (window.innerWidth <= 600) {
+    let h = Math.max(220, window.innerHeight - 82);
+    let top = 0;
+    if (narrow()) {
       const cover = [$('panel'), $('controls')].filter((x) => !x.hidden).map((x) => x.getBoundingClientRect().top);
       if (cover.length) h = Math.max(220, Math.round(Math.min(...cover)) - 8);
+      // The two-row header can cover the north edge on short portrait screens.
+      if (h < 510) {
+        top = 68;
+        h = Math.max(150, h - top - ($('panel').hidden ? 32 : 0));
+      }
     }
+    el.style.top = top + 'px';
     if (globe.width() !== window.innerWidth || globe.height() !== h) globe.width(window.innerWidth).height(h);
   };
   window.addEventListener('resize', resize);
@@ -623,6 +637,7 @@ async function start() {
 
   function setColorBy(value) {
     colorBy = value;
+    writeHash();
     if (value === 'none' || !wb) {
       breaks = null;
     } else {
@@ -1008,8 +1023,8 @@ async function start() {
       .htmlElementVisibilityModifier((elm, visible) => {
         elm.style.display = visible ? '' : 'none';
       });
-    toggle.addEventListener('change', () => showWarsAt(warYear));
-    allToggle.addEventListener('change', () => { updateWiki(warYear); });
+    toggle.addEventListener('change', () => { showWarsAt(warYear); writeHash(); });
+    allToggle.addEventListener('change', () => { updateWiki(warYear); writeHash(); });
     showWarsAt(PRESENT);
   } else {
     $('warsbar').hidden = true;
@@ -1071,7 +1086,7 @@ async function start() {
 
   $('topic').addEventListener('change', pause);
   setupClassroom(getJSON, pause);
-  const topics = setupTopics({ globe, read: getJSON, navigate, changeYear: setYear, year: () => displayed, refreshLegend: renderLegend });
+  const topics = setupTopics({ globe, read: getJSON, navigate, changeYear: setYear, year: () => displayed, refreshLegend: renderLegend, changed: writeHash });
   // ---- M6: country search and deep links (#country=DEU&year=1914) -------------------
   const searchTerms = Object.entries(countries).map(([key, c]) => ({
     key, name: fold(c.name), codes: [c.iso3, c.iso2, key].filter(Boolean).map(fold), alt: fold(c.nameFr),
@@ -1122,32 +1137,62 @@ async function start() {
 
   // The address bar mirrors the open country and the year, so a view can be shared.
   let applyingHash = false;
+  let hashSequence = 0;
+  $('share-map').onclick = async () => {
+    writeHash();
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $('share-state').textContent = 'Link copied.';
+    } catch {
+      $('share-state').textContent = 'Copy the link from the address bar.';
+    }
+  };
   function writeHash() {
     if (applyingHash) return;
     const p = new URLSearchParams();
     if (focusedKey && !$('panel').hidden) p.set('country', focusedKey);
-    const y = Number(slider.value);
+    const y = displayed;
+    if (topics.id()) p.set('topic', topics.id());
+    if (!toggle.checked) p.set('major', 'off');
+    if (allToggle.checked) p.set('recorded', 'on');
+    if (colorBy !== 'none') p.set('color', colorBy);
     if (y < PRESENT) p.set('year', String(y));
     if (view !== 'flat') p.set('view', view);
     const h = p.toString();
     // window.history: inside start(), "history" is the borders index.
+    if (h !== location.hash.slice(1)) $('share-state').textContent = '';
     if (h !== location.hash.slice(1)) window.history.replaceState(null, '', h ? `#${h}` : `${location.pathname}${location.search}`);
   }
   async function applyHash() {
+    const ticket = ++hashSequence;
     const p = new URLSearchParams(location.hash.slice(1));
-    const v = p.get('view');
-    if ((v === 'satellite' || v === 'gibs') && v !== view) setView(v);
-    if (!p.has('country') && !p.has('year')) return;
     applyingHash = true;
     try {
+      const v = p.get('view');
+      const style = ['satellite', 'gibs'].includes(v) ? v : 'flat';
+      if (view !== style) setView(style);
+      const color = p.get('color');
+      colorSelect.value = wb && ['cbr', 'pop'].includes(color) ? color : 'none';
+      if (colorBy !== colorSelect.value) setColorBy(colorSelect.value);
+      toggle.checked = p.get('major') !== 'off';
+      allToggle.checked = p.get('recorded') === 'on';
       const y = Number(p.get('year'));
-      await setYear(Number.isFinite(y) && y > 0 ? y : PRESENT);
+      const requested = Number.isInteger(y) && y >= Number(slider.min) && y <= PRESENT ? y : PRESENT;
+      await setYear(requested);
+      if (ticket !== hashSequence || requested !== displayed) return;
+      const topic = p.get('topic');
+      const id = [...$('topic').options].find((option) => option.value === topic)?.value ?? '';
+      if (topics.id() || id) await topics.choose(id, false);
+      if (ticket !== hashSequence) return;
       const key = p.get('country') ? findCountry(p.get('country')) : null;
       if (key) focusCountry(key);
+      else if (!$('panel').hidden) closePanel();
     } finally {
-      applyingHash = false;
+      if (ticket === hashSequence) {
+        applyingHash = false;
+        writeHash();
+      }
     }
-    writeHash();
   }
   window.addEventListener('hashchange', applyHash);
 
@@ -1161,6 +1206,7 @@ async function start() {
   // Exposed for the smoke test and for debugging in the console.
   window.__worldGlobe = {
     globe, countries, features: presentFeatures, wb, years, leaders, wars,
+    topics,
     activeWars: () => (toggle.checked ? activeAt(warYear) : []),
     select: (key) => {
       const f = (mode === 'present' ? presentFeatures : globe.polygonsData()).find((x) => (x.properties.key ?? x.properties.NAME) === key);
