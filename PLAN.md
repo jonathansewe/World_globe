@@ -311,3 +311,6 @@ Added 2026-12-12 at the owner's request ("Let's include all wars in history in t
 ## Atlas redesign • owner request 2026-12-16
 
 “Good begin with all the batches back to back go through them all.” One focused PR per batch, in sequence. Owner also instructed “After each do tests? And if the tests pass merge them automatically.” This overrides owner-only manual merge for these ten changes only, conditional on review and passing checks. Changed scope from separate milestone work to a per-batch review. Existing unmet checks stay open. Review evidence and outstanding checks by batch are in HANDOFF.md.
+
+### Batch 2 • conflicts (2026-12-16)
+Changed from assuming recent undated ends continue to showing the start year only. Changed from a 60-war limit to a 60-marker budget for the combined map, grouping nearby positions at three degrees. Every active record stays in the keyboard-accessible button list. #38 was audited by ID, not merged. Real-phone smoothness and review of ambiguous cases remain open.

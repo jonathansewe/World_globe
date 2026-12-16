@@ -289,3 +289,11 @@ Show this on the About page and in the footer:
 2. CORS on `api.worldbank.org` and `query.wikidata.org`. Only needed for the optional live refresh, since the build path doesn't depend on it.
 3. The accepted `sourcecountry:` value format (`GM`, `gm` or `germany`).
 4. GDELT JSONP support.
+
+### 12a. Conflict review, 2026-12-16
+
+✅ Compared 1,377 unique Wikidata IDs at 5ea096e with 1,253 at #38 (063f9a1). All 124 omissions are reported by `node scripts/review-wars.mjs` with both revisions available. The earlier filter used class ancestry for the extra conflicts. That rule can also remove whole wars and still admit battles through the war query. A sports rivalry (Q16950684) even survived both. Defer the ten identified false positives by ID. Keep the 68 separately curated records unchanged.
+
+📄 The first seven retained IDs in data-src/war-review.json link to museum, historical or government records and UN reporting. These sources support the broader conflicts. No prose, figures or locations were imported from them. The German Historical Institute and UN ESCWA name the Peasants’ War and 2012 Gaza war. ⚠️ Suez, the coalition conflict, the 1710 conflict and the two 2026 records have differing boundaries or labels. Retain them for review as armed conflicts under the existing wider rule. No independent date, endpoint, place or ongoing-status verification. The remaining omissions stay out of this slice pending further classification. A null end now displays only at the start year.
+
+📄 Follow-up on 2026-12-16 restores three more IDs. The [Correlates of War inter-state register](https://correlatesofwar.org/wp-content/uploads/Inter-StateWarsList.pdf) by Meredith Reid Sarkees supports classifying the Boxer Rebellion (82, Q150229), the Manchuria conflict (121, Q1551794) and Cyprus (184, Q1050999) as wars. [US State Department background](https://history.state.gov/milestones/1921-1936/mukden-incident) connects the 1931 start to Manchuria. ⚠️ These matches identify conflicts, not exact spans. The register uses 1900 and 1931–1933 for the first two. The atlas retains Wikidata’s 1899–1901 and 1931–1932. The separate 2003 Iraq invasion entry (227, Q107802) falls within the existing curated Iraq War. Only classification references were used. No register data files were imported.

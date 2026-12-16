@@ -13,3 +13,13 @@ npm run validate passed (0.70 MB). npm run test:unit passed 49. node tests/atlas
 The baseline run started before editing, so later page loads could see changed files. It passed 86 checks and failed the relative slider sweep (115255 vs 80675 ms while visual capture also ran). On the saved revision PLAYWRIGHT_BROWSERS_PATH=/tmp/atlas-pw npm test passed 89 checks, including the same sweep at 83098 vs 88758 ms. No threshold changed.
 
 PR #39 CI run 49742567776 failed in browser smoke. The logs redirect to an inaccessible blob host. Workers check 153234725718 failed with no preview, as did the Workers checks for #37 and #38. No merge. Added check annotations for failed expectations. Outstanding items include CI, preview and Dot review.
+
+### 02 Review conflict IDs and make crowded years navigable · c2fdf398466879f8364e82505804c4dcf64a7d40
+
+node scripts/review-wars.mjs --write generated 1,250 records in 15 files from two existing commits. npm run validate passed. npm run test:unit passed 50. Chromium at / with 1914 selected listed 23 recorded wars, no more than 60 markers, directory opened a two-source panel (wars.png). No live query or physical phone check. Pending Cloudflare failure on #39, full regression and independent classification review. Next audit news state.
+
+### 02 Keep three more register-backed conflicts after the ID check · 028818173ac482c7684a06ebcecc51191beeb396
+
+Follow-up on 2026-12-16. node scripts/review-wars.mjs --write produced 1,253 unique records. npm run validate passed at 0.70 MB and npm run test:unit passed 50. Chromium at the root showed exactly one matching directory entry for each 1899, 1900, 1901, 1931 and 1974 test. See DATA_SOURCES.md 12a for differing date ranges. Remaining exclusions need independent review. Reconcile this follow-up before promoting later batches.
+
+Stack review 02 at b3139e20f393ad9383eeec40ff74d65e58a1f457 on claude/atlas-01-frame. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 50. Remote checks and independent review remain open.

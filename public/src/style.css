@@ -275,3 +275,7 @@ footer a { font-size: 12px; display: flex; align-items: center; min-height: 36px
   footer { bottom: env(safe-area-inset-bottom); gap: 8px; }
   footer a { font-size: 11px; }
 }
+#war-directory summary { font-size: 14px; padding: 8px 0; color: #a9dce8; }
+#war-options { display: grid; gap: 4px; max-height: 22vh; overflow: auto; }
+#war-options button { font-size: 13px; text-align: left; }
+.war-marker::after { content: ''; position: absolute; inset: -13px; border-radius: 50%; }
