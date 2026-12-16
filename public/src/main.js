@@ -706,44 +706,85 @@ async function start() {
   }
 
   let pending = 0;
-  async function setYear(year) {
+  let displayed = PRESENT;
+  let playbackSession = null;
+  const play = $('play');
+  const interval = 2400;
+  const loadingMap = 'Loading map…';
+  function pause() {
+    if (!playbackSession) return;
+    clearTimeout(playbackSession.timer);
+    playbackSession = null;
+    ++pending; // Ignore the in-flight map even if no new year is requested.
+    if ($('status').textContent === loadingMap) status('');
+    play.textContent = 'Play';
+    play.setAttribute('aria-pressed', 'false');
+  }
+  async function advance(session) {
+    if (session !== playbackSession) return;
+    const next = stops().find((year) => year > displayed) ?? years[0];
+    await setYear(next, true);
+    // A restart may be awaiting the very same cached snapshot promise.
+    if (session !== playbackSession) return;
+    if (displayed < PRESENT) session.timer = setTimeout(() => advance(session), interval);
+    else pause();
+  }
+  play.disabled = !years.length;
+  play.onclick = () => {
+    if (playbackSession) return pause();
+    playbackSession = {};
+    play.textContent = 'Pause';
+    play.setAttribute('aria-pressed', 'true');
+    advance(playbackSession);
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  $('era').onchange = ({ target }) => {
+    if (target.value) setYear(target.value === 'present' ? PRESENT : Number(target.value));
+    target.value = '';
+  };
+
+  // A failed request must never pair another year's map with the new date.
+  async function setYear(year, playback = false) {
+    if (!playback) pause();
+    const ticket = ++pending;
     const y = Math.max(Number(slider.min), Math.min(PRESENT, Math.round(year)));
-    slider.value = String(y);
+    // During playback the slider and manual step buttons follow the visible map.
+    slider.value = String(playback ? displayed : y);
     const target = snapshotFor(y);
-    const label = target === 'present' ? 'Present day' : String(y);
-    $('year-label').textContent = label;
-    if (document.activeElement !== $('year-input')) $('year-input').value = String(y);
+    if (target !== mode) {
+      status(loadingMap);
+      let features;
+      try {
+        features = target === 'present' ? presentFeatures : await loadSnapshot(target);
+      } catch {
+        snapshotCache.delete(target);
+        if (ticket !== pending) return;
+        pause();
+        slider.value = $('year-input').value = String(displayed);
+        status('Map unavailable for ' + y + '. Still showing ' + displayed + '.');
+        return;
+      }
+      if (ticket !== pending) return;
+      mode = target;
+      hovered = null;
+      $('hover-label').hidden = true;
+      closePanel();
+      colorSelect.disabled = mode !== 'present' || !wb;
+      $('availability').hidden = mode === 'present';
+      globe.polygonsData(features);
+      refresh();
+    }
+    status('');
+    slider.value = String(y);
+    displayed = y;
+    $('year-label').textContent = target === 'present' ? 'Present day' : String(y);
+    $('year-input').value = String(y);
     slider.setAttribute('aria-valuetext', target === 'present' ? 'Present day' : `Year ${y}, showing borders of ${target}`);
     $('snapshot-note').textContent = target === 'present'
       ? 'Borders: Natural Earth (2022)'
       : `Showing borders of ${target}${target !== y ? ` (nearest earlier map to ${y})` : ''}`;
     showWarsAt(y);
     writeHash();
-    if (target === mode) return;
-
-    const ticket = ++pending;
-    let features;
-    if (target === 'present') {
-      features = presentFeatures;
-    } else {
-      status('Loading map…');
-      try {
-        features = await loadSnapshot(target);
-      } catch (err) {
-        snapshotCache.delete(target);
-        status(`Could not load the ${target} map: ${err.message}`);
-        return;
-      }
-    }
-    if (ticket !== pending) return; // a newer slider move won
-    status('');
-    mode = target;
-    hovered = null;
-    closePanel();
-    colorSelect.disabled = mode !== 'present' || !wb;
-    renderLegend();
-    globe.polygonsData(features);
-    refresh();
   }
 
   slider.addEventListener('input', () => setYear(Number(slider.value)));

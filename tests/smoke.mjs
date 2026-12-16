@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { checkAtlas } from './atlas.mjs';
+import { checkPlayback } from './playback.mjs';
 
 const PORT = 8123;
 const URL = `http://localhost:${PORT}/`;
@@ -633,6 +634,7 @@ try {
   check('Phone: the globe is framed above the open bottom sheet', fit.globe <= fit.sheetTop && fit.globe >= 200, JSON.stringify(fit));
   await phone.screenshot({ path: 'test-results/phone.png' });
 
+  await checkPlayback(newPage, URL);
   await checkAtlas(browser, URL);
 
   // WebGL disabled

@@ -88,6 +88,18 @@
       <button type="button" id="year-plus" aria-label="One year later" title="One year later">+1</button>
       <button type="button" id="next-map" aria-label="Next border map" title="Next border map">Map »</button>
     </div>
+    <div id="era-bar">
+      <button id="play" aria-pressed="false" title="Play through available border maps">Play</button>
+      <select id="era" aria-label="Jump to era">
+        <option value="">Jump to era</option>
+        <option value="600">600 · Early medieval</option>
+        <option value="1500">1500 · Early modern</option>
+        <option value="1800">1800 · Industrial era</option>
+        <option value="1914">1914 · World War I</option>
+        <option value="1945">1945 · Postwar transition</option>
+        <option value="present">Present day</option>
+      </select>
+    </div>
     <p id="snapshot-note" class="small muted" aria-live="polite">Borders: Natural Earth (2022)</p>
   </div>
   <details id="layers" open>
@@ -117,6 +129,7 @@
         <option value="gibs">Satellite, zoomable (NASA GIBS)</option>
       </select>
     </div>
+    <p id="availability" class="small warn" hidden>Statistics, leaders, news and TV are unavailable for historical years. Satellite imagery is a modern reference.</p>
     <div id="colorbar">
       <label for="color-by" class="small muted">Colour by</label>
       <select id="color-by" aria-label="Colour countries by">
