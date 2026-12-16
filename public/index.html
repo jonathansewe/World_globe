@@ -107,6 +107,20 @@
       <path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
     </svg>Layers</summary>
     <div id="layer-content">
+    <label for="topic">Explore a case study</label>
+    <select id="topic">
+      <option value="">Choose a topic</option>
+      <option value="volcanoes">Volcanoes</option>
+      <option value="tectonics">Plate tectonics</option>
+      <option value="earthquakes">Earthquakes</option>
+    </select>
+    <section id="topic-card" hidden>
+      <h3 id="topic-title"></h3>
+      <p id="topic-story"></p>
+      <p id="topic-source"></p>
+      <button id="topic-jump"></button>
+    </section>
+    <p class="small" role="status" id="topic-status"></p>
     <div id="warsbar">
       <label class="small"><input id="wars-toggle" type="checkbox" checked
              aria-label="Show major wars on the globe" aria-describedby="wars-note"> Major wars</label>
@@ -172,6 +186,7 @@
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
       <li>Satellite view: NASA Blue Marble imagery. NASA material is not protected by copyright unless noted; credit: NASA. Loaded only when you pick the satellite style.</li>
       <li>Zoomable satellite view: imagery from NASA's <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, part of NASA's Earth Science Data and Information System (ESDIS), layer "Blue Marble, shaded relief and bathymetry". Loaded tile by tile from NASA only when you pick this style.</li>
+      <li>Earth case studies use USGS public-domain facts. Each example links to its source. These selected points do not give global coverage.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
     </ul>
     <form method="dialog"><button type="submit">Close</button></form>

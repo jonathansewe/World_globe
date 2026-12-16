@@ -1,0 +1,42 @@
+{
+  "reviewed": "2026-12-16",
+  "topics": [
+    {
+      "id": "volcanoes",
+      "theme": "Volcanoes",
+      "title": "Mount St. Helens",
+      "start": 1980,
+      "end": 1980,
+      "lat": 46.2,
+      "lng": -122.18,
+      "text": "The 1980 eruption changed the shape of this Washington volcano. The dot locates the volcano, not the area affected.",
+      "credit": "USGS volcano report",
+      "url": "https://pubs.usgs.gov/of/1990/0651/report.pdf#page=85"
+    },
+    {
+      "id": "tectonics",
+      "theme": "Plate tectonics",
+      "title": "The San Andreas Fault",
+      "start": 1906,
+      "end": 1906,
+      "lat": 37.75,
+      "lng": -122.55,
+      "text": "The Pacific Plate moves northwest relative to North America. The dot marks the 1906 earthquake epicentre near San Francisco, one point along this long boundary.",
+      "credit": "USGS fault guide",
+      "url": "https://pubs.usgs.gov/gip/earthq3/safaultgip.html",
+      "location": "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem16957905/origin/detail"
+    },
+    {
+      "id": "earthquakes",
+      "theme": "Earthquakes",
+      "title": "Prince William Sound",
+      "start": 1964,
+      "end": 1964,
+      "lat": 61.02,
+      "lng": -147.65,
+      "text": "The 1964 Alaska earthquake had a magnitude of 9.2. This historical estimate locates its epicentre. Shaking extended beyond the dot.",
+      "credit": "USGS earthquake table",
+      "url": "https://earthquake.usgs.gov/data/sign_eqs.pdf#page=3"
+    }
+  ]
+}
