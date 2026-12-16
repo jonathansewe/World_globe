@@ -301,3 +301,7 @@ Show this on the About page and in the footer:
 ### 4a. Collection timestamps, 2026-12-16
 
 ✅ At 5ea096e the index lists 34 snapshots, 14 with articles and 27 failures. Its 05:57:07 UTC timestamp records the start of a run. Legacy files lack per-country completion times. New files store checkedAt after the final successful response and the index records last attempts. A snapshot older than one six-hour cycle is labelled older. Failed checks retain saved articles. ⚠️ An empty HTTP 200 body still means no matches per the existing provider contract and test. Invalid JSON shapes now fail.
+
+## 13. Atlas case studies • 2026-12-16
+
+📄 [USGS terms](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) cover agency-produced information. The atlas uses facts and original text only. See data-src/topics.json for source links. ✅ One event per theme, with agency coordinates and years checked against USGS records. The San Andreas example uses the USGS epicentre for the 1906 event as a reference point, not a mapped fault. The 1964 coordinates follow the cited historical table. These are selected examples, never a hazard feed. The generated snapshot records the research date. Run node scripts/build-topics.mjs.
