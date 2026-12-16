@@ -35,3 +35,9 @@ Stack review 03 at 1bba92a12c5518864fee7dfc400da322a7d083f6 on claude/atlas-revi
 Validation passed. Unit tests passed 52. Chromium at / opened Germany, navigated all four guide sections and verified the 1914 panel hides navigation. No broadcaster verification added. Next shared time controls.
 
 Stack review 04 at 7aae1f91090857491ede868f3045ff8978f49543 on claude/atlas-review-03-news. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.
+
+### 05 Play dated border snapshots and recover from failed jumps · db29d7dc2d38a7a4cfcca5c3a4cd2fd83659d8e2
+
+Validation and 52 unit checks passed. Chromium at / selected 1914, checked historical availability, toggled play and pause with Space, and forced a failed 600 map load with the present date restored. Full regression pending. Next Earth case studies.
+
+Stack review 05 at f74d21d37487df7b5a54084a429aa4a79945126d on claude/atlas-review-04-guide. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.
