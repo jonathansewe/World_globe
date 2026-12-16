@@ -13,7 +13,15 @@ const server = spawn('python3', ['-m', 'http.server', String(PORT), '-d', 'publi
 await new Promise((r) => setTimeout(r, 800));
 
 const results = [];
-const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); };
+// Include failed expectations in the check annotations, so the cause is
+// visible even when GitHub's separate log download host is inaccessible.
+const check = (name, ok, detail = '') => {
+  results.push({ name, ok, detail });
+  if (!ok && process.env.GITHUB_ACTIONS) {
+    const message = (name + ' ' + detail).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+    console.error('::error file=tests/smoke.mjs::' + message);
+  }
+};
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
 // The test machine has no GPU, so WebGL runs in software (SwiftShader) and frames are

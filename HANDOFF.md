@@ -7,3 +7,9 @@ Baseline: npm ci failed writing the home cache, npm ci --cache /tmp/atlas-npm pa
 ### 01 Frame the interactive globe with search, layers and time · 2e7c2eb15ef03366c4f8fb73ee2b5ea11325b827
 
 npm run validate passed (0.70 MB). npm run test:unit passed 49. node tests/atlas.mjs http://localhost:8765/ passed at 1280 × 800 and 390 × 844, including keyboard dismissal and touch input. See atlas-1280.png and atlas-390.png in test-results and CI artifacts. Full npm test and Cloudflare checks pending. Next review the exclusions in #38.
+
+### Batch 1 check update • c3cd776d87cec85d6194514c99f39a28a1e98050
+
+The baseline run started before editing, so later page loads could see changed files. It passed 86 checks and failed the relative slider sweep (115255 vs 80675 ms while visual capture also ran). On the saved revision PLAYWRIGHT_BROWSERS_PATH=/tmp/atlas-pw npm test passed 89 checks, including the same sweep at 83098 vs 88758 ms. No threshold changed.
+
+PR #39 CI run 49742567776 failed in browser smoke. The logs redirect to an inaccessible blob host. Workers check 153234725718 failed with no preview, as did the Workers checks for #37 and #38. No merge. Added check annotations for failed expectations. Outstanding items include CI, preview and Dot review.
