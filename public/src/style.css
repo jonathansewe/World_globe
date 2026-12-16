@@ -300,3 +300,10 @@ footer a { font-size: 12px; display: flex; align-items: center; min-height: 36px
 #topic-title { font: 21px Georgia, serif; margin-bottom: 0; }
 #topic-status { color: #adedea; }
 #topic-card button { width: 100%; }
+#measurement { display: block; color: var(--gold); font-weight: 600; }
+dialog:not(#about) { max-width: min(94vw, 520px); border: 1px solid var(--edge); border-radius: 22px; padding: 24px; color: var(--ink); background: #0a1928; }
+dialog:not(#about)::backdrop { background: #040d19f5; }
+dialog h2 { font: 32px Georgia, serif; margin: 12px 0; }
+dialog button { padding: 6px 14px; margin: 4px 0; }
+#deep-age { color: var(--gold); }
+#deep-time form { display: inline; }

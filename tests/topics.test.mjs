@@ -21,3 +21,10 @@ test('fixture: reject corrupt records and retry failed topic loads', async () =>
   await Promise.all([load(), load()]);
   assert.equal(calls, 2);
 });
+test('NASA annual maxima retain the 1995 gap and cited endpoints', () => {
+  const values = data.topics.find((row) => row.id === 'ozone').observations;
+  assert.equal(Object.keys(values).length, 46);
+  assert.equal(values[1979], 1.1);
+  assert.equal(values[1995], undefined);
+  assert.equal(values[2025], 22.9);
+});
