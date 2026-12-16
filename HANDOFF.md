@@ -8,6 +8,10 @@ Baseline: npm ci failed writing the home cache, npm ci --cache /tmp/atlas-npm pa
 
 npm run validate passed (0.70 MB). npm run test:unit passed 49. node tests/atlas.mjs http://localhost:8765/ passed at 1280 × 800 and 390 × 844, including keyboard dismissal and touch input. See atlas-1280.png and atlas-390.png in test-results and CI artifacts. Full npm test and Cloudflare checks pending. Next review the exclusions in #38.
 
+### Batch 1 keyboard review • ba7beccd2ad8b0599d3bc80c253d06690bf9fa17
+
+2026-12-16. With Layers closed and Search focused, the new checkEscape test failed on f07c278 because Escape moved focus to the closed summary. The handler now changes focus only after an actual dismissal. The focused Playwright check at / passed at 1280 × 800 and 390 × 844 after the fix, including search clearing, a second control, the native About dialog and open Layers. Chromium used software WebGL and emulated phone dimensions. node --check, npm run validate (0.70 MB) and npm run test:unit (49) passed. The old Workers preview failed. Recheck the changed head’s full browser suite, preview and independent review before promotion.
+
 ### Batch 1 check update • c3cd776d87cec85d6194514c99f39a28a1e98050
 
 The baseline run started before editing, so later page loads could see changed files. It passed 86 checks and failed the relative slider sweep (115255 vs 80675 ms while visual capture also ran). On the saved revision PLAYWRIGHT_BROWSERS_PATH=/tmp/atlas-pw npm test passed 89 checks, including the same sweep at 83098 vs 88758 ms. No threshold changed.
