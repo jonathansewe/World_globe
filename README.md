@@ -10,12 +10,22 @@ An interactive 3D globe in the browser. Click a country to see:
 
 It is a **static site**: HTML, CSS and JavaScript on **Cloudflare Pages** at **https://world.jonathansewe.com** . There is no backend, no paid API and no API key anywhere.
 
+## Using the atlas
+
+Search for a country or ISO code. In Layers, choose a case study to jump to its source date. The time slider moves one year at a time. Play steps through the available border maps. On small screens reopen Layers to read the case study after the globe moves. Copy link preserves the country, year, topic, map style, statistics and war toggles. It does not save the camera position or the lesson queue.
+
+The nine case studies cover volcanoes, plate tectonics, earthquakes, migration, cities, trade routes, continental drift, ice ages and Antarctic ozone. Deep time opens two dated reading cards. The ozone record has 46 annual observations from 1979 through 2025, with no entry for 1995. Other map examples mark individual places or events. The markers are reference points.
+
+Classroom opens three original text lessons. Use the queue to remove a lesson or add it back at the end. Each has a discussion prompt and a link to the NASA source. Media stays on NASA's site.
+
+After changing curated inputs, run `node scripts/build-topics.mjs` or `node scripts/build-lessons.mjs`, then `npm run validate`, `npm run test:unit` and `npm test`. See [HANDOFF.md](HANDOFF.md) for review status.
+
 ## Documents
 
 | File | What's in it |
 |---|---|
 | [DATA_SOURCES.md](DATA_SOURCES.md) | The data sources, each with URL, license, update frequency, CORS, limits and verified gotchas |
-| [PLAN.md](PLAN.md) | Architecture decisions, hosting setup, milestones M1–M8 with acceptance checks (M7–M8 planned), and the risk register |
+| [PLAN.md](PLAN.md) | Architecture decisions, hosting setup, milestones M1–M9 and atlas acceptance checks, and the risk register |
 | [CLAUDE.md](CLAUDE.md) | Hard rules for AI assistants working in this repo |
 | [RULES.md](RULES.md) | The full rulebook: 342 numbered rules, each with a way to check it |
 | [LICENSE](LICENSE) | GPL-3.0 |
@@ -72,7 +82,7 @@ node scripts/fetch-tv.mjs
 - **"Today" comes from Natural Earth, last released in 2022.** Its borders are de facto (who controls the ground), and disputed areas follow one default point of view.
 - **Early maps have gaps.** 57% of polygons in the 600 AD map have no name in the source data.
 - **Not every leader is elected.** Monarchs and appointed leaders are shown by office title, so the site never says "elected".
-- **News is "from" a country, not "about" it.** GDELT filters by where the outlet is based.
+- **News is "from" a country, not "about" it.** GDELT filters by where the outlet is based. Saved snapshots older than six hours are labelled. Earlier snapshots list the batch start time. New collections record the check time for each country.
 - **TV entries link out to broadcasters' own websites.** The site doesn't embed or re-host streams, and no free list of streams is legally vetted. See DATA_SOURCES.md §5.
 
 ## License

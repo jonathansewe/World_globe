@@ -313,3 +313,30 @@ dialog button { padding: 6px 14px; margin: 4px 0; }
 #lesson-picker { width: 100%; }
 #lesson-tools summary { padding: 10px 0; }
 #lesson-order button { font-size: 14px; text-align: left; }
+#atlas-tools { display: flex; gap: 6px; }
+#atlas-tools button { width: auto; flex: 1; min-width: 0; font-size: 13px; padding: 4px; margin: 0; }
+#share-state { display: block; margin-top: 8px; }
+#layers summary:focus-visible { outline-offset: -3px; }
+#guide button:focus-visible, #war-options button:focus-visible { outline-offset: -3px; }
+@media (min-width: 601px) and (max-width: 1040px) {
+  #layers { max-height: calc(100dvh - 340px); }
+  #mast { font-size: 22px; left: 12px; }
+}
+@media (max-height: 630px) {
+  #controls { max-height: 35dvh; overflow: auto; }
+  #zoom { bottom: calc(35dvh + 60px); }
+}
+@media (max-height: 500px) {
+  #layers { top: 10px; left: auto; right: 12px; z-index: 4; max-height: 95dvh; }
+  #mast, #search { top: 10px; }
+  #zoom { flex-direction: row; }
+}
+@media (max-height: 500px) and (max-width: 600px) {
+  #search { top: 64px; }
+  #zoom { bottom: calc(35dvh + 52px); }
+}
+@media (max-height: 500px) and (min-width: 601px) {
+  #layers[open] { width: 264px; }
+  #zoom { right: 12px; }
+  #panel { top: 68px; max-height: calc(100dvh - 84px); }
+}

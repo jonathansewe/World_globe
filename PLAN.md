@@ -314,3 +314,16 @@ Added 2026-12-12 at the owner's request ("Let's include all wars in history in t
 
 ### Batch 2 • conflicts (2026-12-16)
 Changed from assuming recent undated ends continue to showing the start year only. Changed from a 60-war limit to a 60-marker budget for the combined map, grouping nearby positions at three degrees. Every active record stays in the keyboard-accessible button list. #38 was audited by ID, not merged. Real-phone smoothness and review of ambiguous cases remain open.
+
+### Batches 3–10 • 2026-12-16
+
+- [x] News states. Fixture tests cover invalid rows, date gaps, retention and unsuccessful attempts. Legacy data only provides the collection start. A confirmed empty interval can supersede a previous snapshot without destroying it. No new live provider check.
+- [x] Country guide. Root Chromium checks navigated Facts, Leaders, News and TV with the existing source links, then checked historical visibility.
+- [x] Time controls. Root Chromium checks stepped through maps, paused by keyboard and simulated a failed snapshot. The date stayed with the displayed map.
+- [x] Earth examples. Three USGS cases load on demand. Chromium checked all three dates and sources.
+- [x] People examples. Three selected places with date windows. Chromium checked the last included trade year and first excluded year.
+- [x] Deep time and climate. Chromium opened both deep-time readings and checked the ozone gap. Nine topics total, with no ancient border reconstruction.
+- [x] Classroom. Chromium exercised three text lessons and optional NASA links. No hosting or playback clearance is claimed.
+- [ ] Release. See HANDOFF.md for local validation and review gates. Preview, independent review, separate follow-up PRs and real-device testing remain outstanding.
+
+The checked entries describe local slices only. No earlier unfulfilled milestone or external verification has been closed.

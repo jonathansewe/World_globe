@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanArticles, gdelt, parseSeen, queryUrl, stalestFirst, MAX_ARTICLES } from '../scripts/fetch-news.mjs';
+import { cleanArticles, shouldRetain, gdelt, parseSeen, queryUrl, stalestFirst, MAX_ARTICLES } from '../scripts/fetch-news.mjs';
 
 const art = (n, extra = {}) => ({
   url: `https://news.example/${n}`,
@@ -100,4 +100,11 @@ test('fixture: separate empty, stale, missing and failed snapshots, label legacy
   assert.match(newsStatus(failed, 'A', file).warning, /12:03:01 UTC.*previous/);
   assert.match(newsStatus(failed, 'A', null).warning, /No saved file/);
   assert.match(newsStatus({}, 'A', { fetched: checkedAt }).when, /run began/);
+});
+
+test('fixture: an empty window cannot overwrite an earlier nonempty file', () => {
+  const prior = { articles: [art(1)] };
+  assert.equal(shouldRetain([], prior), true);
+  assert.equal(shouldRetain([art(2)], prior), false);
+  assert.equal(shouldRetain([], null), false);
 });
