@@ -36,6 +36,14 @@ Validation passed. Unit tests passed 52. Chromium at / opened Germany, navigated
 
 Stack review 04 at 7aae1f91090857491ede868f3045ff8978f49543 on claude/atlas-review-03-news. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.
 
+### 05 Playback review · 49c1ddcfb702af052d6e6d6b4c4a3b4e98467b99
+
+On d84f56e the existing suite passed 89 browser checks, but the delayed-response regression failed. A stale 1920 response paused a restart, a paused load still selected 600, and restarting with a shared 700 request scheduled two timers. Each Play now owns its timer. Pause invalidates pending playback work and the slider tracks the visible map until a playback step succeeds.
+
+Local `npm ci --offline --no-audit --no-fund`, syntax checks, `npm run validate` and `npm run test:unit` passed (52 tests). `npm test` passed 90 checks including the new keyboard playback regression at /. The cached map switch took 176 ms. `npm run test:memory` passed with a JS heap change of −14.6 MB over ten sweeps. The local browser runs used software WebGL and an isolated port because 8123 was occupied. See #43 for remote results. Physical phone testing, preview and independent review remain open.
+
+Before promotion carry #39 through #40, #41 through #42 and then this fix through #44–49 in stack order. Retest each updated head. Keep the topic and classroom calls to pause, the release hash guard, and the release emptyAt override when counting usable news rows. No downstream branches changed here.
+
 ### 05 Play dated border snapshots and recover from failed jumps · db29d7dc2d38a7a4cfcca5c3a4cd2fd83659d8e2
 
 Validation and 52 unit checks passed. Chromium at / selected 1914, checked historical availability, toggled play and pause with Space, and forced a failed 600 map load with the present date restored. Full regression pending. Next Earth case studies.
