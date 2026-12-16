@@ -79,9 +79,10 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   }
   async function jump() {
     const row = active;
+    const ticket = sequence;
     if (!row || row.age) return;
     await changeYear(row.start);
-    if (active !== row || year() !== row.start) return;
+    if (ticket !== sequence || year() !== row.start) return;
     navigate({ lat: row.lat, lng: row.lng, altitude: 1.25 });
     if (innerWidth <= 600) { byId('layers').open = false; byId('layers').querySelector('summary').focus(); }
   }
@@ -104,13 +105,22 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
     byId('deep-next').onclick = () => choose(other);
     if (!deep.open) deep.showModal();
   }
-  deep.onclose = () => choose('');
+  deep.onclose = () => {
+    // A programmatic close can dispatch after another selection has opened.
+    if (!deep.open && active?.age) choose('');
+  };
+
+  function reset(id = '') {
+    ++sequence;
+    active = null;
+    select.value = id;
+    if (!id && deep.open) deep.close();
+    sync();
+  }
 
   async function choose(id, move = true) {
-    const ticket = ++sequence;
-    active = null;
-    sync();
-    select.value = id;
+    reset(id);
+    const ticket = sequence;
     if (!id) { changed(); return; }
     note.textContent = 'Loading case study…';
     try {
@@ -120,6 +130,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
       if (!active) throw Error('Unknown topic');
       const r = active;
       if (r.age) { showEra(r); changed(); return; }
+      if (deep.open) deep.close();
       byId('topic-title').textContent = r.title;
       byId('topic-story').textContent = r.text;
       const links = byId('topic-source');
@@ -129,7 +140,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
       sync();
       if (move) await jump();
       else if (globe.pointsData().length) navigate({ lat: r.lat, lng: r.lng, altitude: 1.25 });
-      changed();
+      if (ticket === sequence) changed();
     } catch {
       if (ticket !== sequence) return;
       active = null;
@@ -140,5 +151,5 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   }
   select.onchange = () => choose(select.value);
   byId('topic-jump').onclick = jump;
-  return { sync, choose, id: () => active?.id };
+  return { sync, choose, clear: () => reset(), id: () => active?.id };
 }

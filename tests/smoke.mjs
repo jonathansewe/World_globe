@@ -1,3 +1,4 @@
+import { checkTopicNavigation } from './topic-navigation.mjs';
 import { checkRelease } from './release.mjs';
 // Browser smoke test (M1 onwards). Starts a local server on public/, opens the page in
 // headless Chromium and checks the globe, the panel, the phone layout and the WebGL fallback.
@@ -634,6 +635,7 @@ try {
 
   await checkAtlas(browser, URL);
   await checkRelease(newPage, URL);
+  await checkTopicNavigation(newPage, URL);
 
   // WebGL disabled
   const ctx = await browser.newContext();
