@@ -41,7 +41,7 @@ test('articles are de-duplicated by URL and by title, newest first, capped at 20
   for (let i = 1; i < out.length; i++) assert.ok(out[i - 1].seen >= out[i].seen);
 });
 
-test('non-http links, empty titles and undated items are dropped; markup is kept as plain text', () => {
+test('non-HTTPS links, empty titles and undated items are dropped; markup is kept as plain text', () => {
   const out = cleanArticles([[
     art(1, { url: 'javascript:alert(1)' }),
     art(2, { title: '   ' }),
@@ -75,12 +75,41 @@ test('an empty body means "no articles", not an error', async () => {
   assert.deepEqual(out, []);
 });
 
+test('fixture: mixed GDELT results keep usable HTTPS rows without retrying', async () => {
+  const good = art(1, { title: 'Editors limit requests for comment' });
+  const mixed = [art(2, { url: 'http://news.example/two' }), {}, null, art(3, { domain: ' ' }),
+    art(4, { title: 45 }), art(5, { url: 'https://bad host/path' }), good, art(6)];
+  const result = await gdelt('GM', { tries: 1, fetchImpl: async () => Response.json({ articles: mixed }) });
+  assert.deepEqual(result, [good, art(6)]);
+  assert.deepEqual(cleanArticles([mixed]), cleanArticles([result]));
+  assert.deepEqual(cleanArticles([result]).map((a) => a.url), [art(6).url, good.url]);
+});
+
+test('fixture: an unusable nonempty response fails instead of claiming a fresh empty check', async () => {
+  for (const url of ['http://news.example/x', 'https://', 'https://bad host', '/relative',
+    'https://user:pass@news.example/', 'https://news.example/\npath']) {
+    const articles = [art(1, { url })];
+    assert.deepEqual(cleanArticles([articles]), []);
+    await assert.rejects(gdelt('GM', { tries: 1, fetchImpl: async () => Response.json({ articles }) }), /Invalid GDELT/);
+  }
+  await assert.rejects(gdelt('GM', { tries: 1, fetchImpl: async () => Response.json({ error: 'failed', articles: [] }) }), /Invalid GDELT/);
+  assert.deepEqual(await gdelt('GM', { fetchImpl: async () => Response.json({ articles: [] }) }), []);
+});
+
 test('stalestFirst: never-collected countries come first, then the oldest file, ties by key', () => {
   const order = stalestFirst(['DEU', 'FRA', 'ITA', 'ESP'], { DEU: '2026-12-14T06:00:00Z', FRA: '2026-12-13T06:00:00Z', ITA: undefined });
   assert.deepEqual(order, ['ESP', 'ITA', 'FRA', 'DEU']);
 });
 
-import { newsStatus } from '../public/src/news.js';
+import { newsStatus, usableArticles } from '../public/src/news.js';
+
+test('fixture: legacy counts include only articles that the panel can use', () => {
+  const [good] = cleanArticles([[art(1)]]);
+  const bad = [null, { ...good, url: 'http://news.example/old' }, { ...good, title: ' ' },
+    { ...good, domain: {} }, { ...good, seen: '2026-02-31T00:00:00Z' }, { ...good, url: 'https://[broken' }];
+  assert.deepEqual(usableArticles(bad), []);
+  assert.deepEqual(usableArticles([good, ...bad]), [good]);
+});
 
 test('fixture: missing arrays, malformed rows and impossible dates cannot replace good files', async () => {
   for (const body of [{}, { articles: null }, { articles: [{}] }, { articles: [art(0, { seendate: '20260231T115500Z' })] }]) {

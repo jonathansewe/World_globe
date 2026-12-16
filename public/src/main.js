@@ -1,4 +1,4 @@
-import { newsStatus } from './news.js';
+import { newsStatus, usableArticles } from './news.js';
 // Entry point: the globe, the country panel (M1), World Bank statistics (M2),
 // the historical borders time slider (M3), current leaders (M4) and news headlines (M5).
 // globe.gl is loaded as a classic script before this module and exposes window.Globe.
@@ -247,10 +247,13 @@ async function renderNews(key, name) {
   if (file.key !== key || !Array.isArray(file.articles)) return newsState('Headlines unavailable. Try again later.');
   $('panel-news-meta').textContent = outlet + ' · ' + when;
   if (!file.articles.length) return newsState(warning || 'No recent articles in the 24 hours before this check.');
-  for (const a of file.articles) {
+  const articles = usableArticles(file.articles);
+  if (!articles.length) {
+    return newsState([warning, 'This saved snapshot has no usable HTTPS headlines.'].filter(Boolean).join(' '), 'warn');
+  }
+  for (const a of articles) {
     const li = document.createElement('li');
     const link = document.createElement('a');
-    if (!/^https:\/\//i.test(a?.url) || !URL.canParse(a.url) || !a.title || !Number.isFinite(Date.parse(a.seen))) continue;
     link.href = a.url;
     link.textContent = a.title; // textContent, never innerHTML: titles are untrusted
     link.target = '_blank';
@@ -261,7 +264,7 @@ async function renderNews(key, name) {
     li.append(link, document.createElement('br'), meta);
     list.append(li);
   }
-  newsState(warning || (list.childElementCount ? '' : 'Headlines unavailable.'), 'warn');
+  newsState(warning, 'warn');
 }
 
 async function start() {

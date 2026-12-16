@@ -16,3 +16,26 @@ export function newsStatus(index, key, file, now = Date.now()) {
   if (stale) return { when, warning: 'Older snapshot. Current headlines are unavailable.' };
   return { when, warning: '' };
 }
+
+// The collector converts seendate to UTC before applying the same rule as the
+// panel. Older saved arrays can contain HTTP links. Never upgrade them by guess.
+export function isUsableArticle(a) {
+  if (typeof a?.title !== 'string' || !a.title.trim() ||
+      typeof a.domain !== 'string' || !a.domain.trim() ||
+      (a.lang != null && typeof a.lang !== 'string') ||
+      typeof a.seen !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(a.seen) ||
+      !Number.isFinite(Date.parse(a.seen))) return false;
+  const iso = a.seen.includes('.') ? a.seen : a.seen.replace('Z', '.000Z');
+  if (new Date(a.seen).toISOString() !== iso) return false;
+  if (typeof a.url !== 'string' || !/^https:\/\/[^/]/i.test(a.url) || /[\s\\\u0000-\u001f]/u.test(a.url)) return false;
+  try {
+    const url = new URL(a.url);
+    return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+export function usableArticles(articles) {
+  return Array.isArray(articles) ? articles.filter(isUsableArticle) : [];
+}

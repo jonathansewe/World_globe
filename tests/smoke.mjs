@@ -4,6 +4,7 @@
 
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { checkNewsPanel } from './news-panel.mjs';
 import { chromium } from 'playwright';
 import { checkAtlas } from './atlas.mjs';
 
@@ -119,6 +120,8 @@ try {
   } else {
     check('M4: leaders.json present', false, 'not created yet by the leaders refresh Action; M4 UI checks skipped');
   }
+
+  await checkNewsPanel(newPage, URL);
 
   // M5: news headlines. Real files exist only after the news refresh Action has run on
   // main; until then the test serves fixtures so the UI states can still be checked.

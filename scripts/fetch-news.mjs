@@ -12,6 +12,7 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isUsableArticle, usableArticles } from '../public/src/news.js';
 import { GDELT_DOC_ENDPOINT, BOT_USER_AGENT } from '../public/src/config.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,23 +50,26 @@ export const parseSeen = (s) => {
 
 const normTitle = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
+function fromGdelt(a) {
+  return {
+    title: typeof a?.title === 'string' ? a.title.replace(/\s+/g, ' ').trim() : '',
+    url: a?.url,
+    domain: typeof a?.domain === 'string' ? a.domain.trim() : '',
+    lang: a?.language ?? '',
+    seen: typeof a?.seendate === 'string' ? parseSeen(a.seendate) : null,
+  };
+}
+
 // Turns GDELT article lists into what the site shows. Pure function.
-// Keeps only http(s) links with a title and a valid date, de-duplicates by URL and by
+// Keeps only usable HTTPS links with a title and a valid date, de-duplicates by URL and by
 // title (wire stories are republished under many URLs), newest first, at most 20.
 export function cleanArticles(lists) {
   const seenUrl = new Set();
   const seenTitle = new Set();
   const out = [];
-  const all = lists.flat().map((a) => ({
-    title: String(a?.title ?? '').replace(/\s+/g, ' ').trim(),
-    url: String(a?.url ?? ''),
-    domain: String(a?.domain ?? ''),
-    lang: String(a?.language ?? ''),
-    seen: parseSeen(a?.seendate),
-  }));
-  all.sort((a, b) => (b.seen ?? '').localeCompare(a.seen ?? ''));
+  const all = usableArticles(lists.flat().map(fromGdelt));
+  all.sort((a, b) => b.seen.localeCompare(a.seen));
   for (const a of all) {
-    if (!a.title || !a.seen || !/^https?:\/\//i.test(a.url)) continue;
     const t = normTitle(a.title);
     if (seenUrl.has(a.url) || seenTitle.has(t)) continue;
     seenUrl.add(a.url);
@@ -85,17 +89,17 @@ export async function gdelt(code, { fetchImpl = fetch, sleep = (ms) => new Promi
     try {
       const res = await fetchImpl(queryUrl(code), { headers: { 'User-Agent': BOT_USER_AGENT }, signal: AbortSignal.timeout(60_000) });
       const text = await res.text();
-      if (res.status === 429 || /limit requests/i.test(text)) throw Object.assign(new Error('rate limited'), { rateLimited: true });
+      if (res.status === 429 || (!text.trimStart().startsWith('{') && /limit requests/i.test(text))) throw Object.assign(new Error('rate limited'), { rateLimited: true });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      if (!text.trim()) return []; // GDELT answers an empty body when nothing matched
+      if (res.status === 200 && !text.trim()) return []; // GDELT answers an empty body when nothing matched
       let body;
       try { body = JSON.parse(text); } catch { throw new Error(`not JSON: ${text.slice(0, 120)}`); }
-      if (!Array.isArray(body?.articles) || body.error || body.articles.some((a) =>
-        typeof a?.title !== 'string' || typeof a.url !== 'string' || typeof a.domain !== 'string'
-        || !a.domain.trim() || !URL.canParse(a.url) || !cleanArticles([[a]]).length)) {
-        throw new Error('Invalid GDELT article response');
-      }
-      return body.articles;
+      if (!Array.isArray(body?.articles) || body.error) throw new Error('Invalid GDELT article response');
+      const valid = body.articles.filter((a) => isUsableArticle(fromGdelt(a)));
+      // A nonempty but unusable batch must take the failure path and leave
+      // the previous snapshot intact. A real empty array is a successful check.
+      if (body.articles.length && !valid.length) throw new Error('Invalid GDELT article response');
+      return valid;
     } catch (err) {
       last = err;
       if (attempt < tries) await sleep(err.rateLimited ? 20_000 * attempt : 6_000 * attempt);
@@ -210,7 +214,7 @@ async function main() {
   // The index describes the files on disk (older ones from earlier runs included).
   for (const key of withCodes) {
     const f = await readExisting(key);
-    if (f) index.counts[key] = f.articles.length;
+    if (f) index.counts[key] = usableArticles(f.articles).length;
   }
   if (!only.length) await save('index', index);
   const withNews = Object.values(index.counts).filter((n) => n > 0).length;
