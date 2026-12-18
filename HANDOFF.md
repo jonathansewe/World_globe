@@ -1,0 +1,19 @@
+# Atlas review • 2026-12-16
+
+Base 5ea096e on main. Only open PR was the automated #38, reviewed separately. No active builder found. Ordered work list: foundation, wars, news, guide, time, Earth, people, deep time, classroom, release. Each section records the implementation commit before this log update.
+
+Baseline: npm ci failed writing the home cache, npm ci --cache /tmp/atlas-npm passed (224 packages). npm run validate passed (0.69 MB). npm run test:unit passed 49/49. PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers npm test could not launch because the directory is missing. Browser runs below use PLAYWRIGHT_BROWSERS_PATH=/tmp/atlas-pw with system Chromium at Playwright's expected executable path, software WebGL. Phone checks emulate touch in Chromium. No hardware or Safari measurements.
+
+### 01 Frame the interactive globe with search, layers and time · 2e7c2eb15ef03366c4f8fb73ee2b5ea11325b827
+
+npm run validate passed (0.70 MB). npm run test:unit passed 49. node tests/atlas.mjs http://localhost:8765/ passed at 1280 × 800 and 390 × 844, including keyboard dismissal and touch input. See atlas-1280.png and atlas-390.png in test-results and CI artifacts. Full npm test and Cloudflare checks pending. Next review the exclusions in #38.
+
+### Batch 1 keyboard review • ba7beccd2ad8b0599d3bc80c253d06690bf9fa17
+
+2026-12-16. With Layers closed and Search focused, the new checkEscape test failed on f07c278 because Escape moved focus to the closed summary. The handler now changes focus only after an actual dismissal. The focused Playwright check at / passed at 1280 × 800 and 390 × 844 after the fix, including search clearing, a second control, the native About dialog and open Layers. Chromium used software WebGL and emulated phone dimensions. node --check, npm run validate (0.70 MB) and npm run test:unit (49) passed. The old Workers preview failed. Recheck the changed head’s full browser suite, preview and independent review before promotion.
+
+### Batch 1 check update • c3cd776d87cec85d6194514c99f39a28a1e98050
+
+The baseline run started before editing, so later page loads could see changed files. It passed 86 checks and failed the relative slider sweep (115255 vs 80675 ms while visual capture also ran). On the saved revision PLAYWRIGHT_BROWSERS_PATH=/tmp/atlas-pw npm test passed 89 checks, including the same sweep at 83098 vs 88758 ms. No threshold changed.
+
+PR #39 CI run 49742567776 failed in browser smoke. The logs redirect to an inaccessible blob host. Workers check 153234725718 failed with no preview, as did the Workers checks for #37 and #38. No merge. Added check annotations for failed expectations. Outstanding items include CI, preview and Dot review.
