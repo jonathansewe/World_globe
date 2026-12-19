@@ -210,6 +210,12 @@ function newsState(text, cls = '') {
   st.hidden = !text;
 }
 
+// A failed attempt changes freshness, not the last confirmed 24-hour result.
+function emptyNews(warning) {
+  const result = 'No recent articles in the 24 hours before the last successful check.';
+  newsState(warning ? warning + ' ' + result : result, warning ? 'warn' : '');
+}
+
 async function renderNews(key, name) {
   const ticket = ++newsTicket;
   const list = $('panel-news-list');
@@ -230,7 +236,7 @@ async function renderNews(key, name) {
   if (index.emptyAt?.[key]) {
     const { when, warning } = newsStatus(index, key, { checkedAt: index.emptyAt[key] });
     $('panel-news-meta').textContent = outlet + ' · ' + when;
-    return newsState(warning || 'No recent articles in the 24 hours before this check.');
+    return emptyNews(warning);
   }
   if (index.counts && !(key in index.counts)) return newsState(newsStatus(index, key).warning);
   if (!newsCache.has(key)) {
@@ -253,7 +259,7 @@ async function renderNews(key, name) {
   if (!file) return newsState(warning);
   if (file.key !== key || !Array.isArray(file.articles)) return newsState('Headlines unavailable. Try again later.');
   $('panel-news-meta').textContent = outlet + ' · ' + when;
-  if (!file.articles.length) return newsState(warning || 'No recent articles in the 24 hours before this check.');
+  if (!file.articles.length) return emptyNews(warning);
   const articles = usableArticles(file.articles);
   if (!articles.length) {
     return newsState([warning, 'This saved snapshot has no usable HTTPS headlines.'].filter(Boolean).join(' '), 'warn');

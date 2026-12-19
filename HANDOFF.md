@@ -28,6 +28,10 @@ Follow-up on 2026-12-16. node scripts/review-wars.mjs --write produced 1,253 uni
 
 Stack review 02 at b3139e20f393ad9383eeec40ff74d65e58a1f457 on claude/atlas-01-frame. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 50. Remote checks and independent review remain open.
 
+### News freshness • 2026-12-19 · 95a481d69fe282e834cd7d7e734e9dc2b71a735c
+
+Stacked on #50 (0b8fa17). Search reproduced a hidden empty result after a later failed check. Both empty paths now keep the result and the warning. Local npm run validate passed (242 features), npm run test:unit passed 64/64 with isolated collector fixtures, npm test passed 95 browser checks. No production fetch. A wholly failed run publishes nothing by design. Next checks are independent review and a green hosted preview.
+
 ### 03 Review follow-up · 28cd33169d2012071fc30b4118ac71739cd49d24
 
 The collector, saved counts and panel now share one HTTPS article rule. Mixed responses keep valid rows. All-invalid nonempty responses fail without replacing the last snapshot. An offline collector fixture verified the previous file was byte-identical after that failure and a genuine empty result recorded a new check.
