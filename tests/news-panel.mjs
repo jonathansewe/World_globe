@@ -11,13 +11,16 @@ export async function checkNewsPanel(newPage, url) {
   const valid = { title: 'Fixture article', domain: 'news.example', url: 'https://news.example/article', seen: now };
   const invalid = [{ ...valid, url: 'http://news.example/legacy' }, { ...valid, url: 'https://bad host' }, null];
   const snapshots = {
-    index: { counts: { DEU: 1, JPN: 0, CAN: 0 } },
+    index: { counts: { DEU: 1, JPN: 0, CAN: 0, CYP: 0 }, emptyAt: { CYP: now } },
+    CYP: { key: 'CYP', fetched: old, articles: [valid] },
     DEU: { key: 'DEU', fetched: now, checkedAt: now, articles: [...invalid, valid] },
     JPN: { key: 'JPN', fetched: old, articles: invalid },
     CAN: { key: 'CAN', fetched: now, checkedAt: now, articles: [] },
   };
+  const requested = [];
   await page.route('**/data/news/*.json', (route) => {
     const key = route.request().url().split('/').pop().replace('.json', '');
+    requested.push(key);
     return route.fulfill({ json: snapshots[key] });
   });
   await page.goto(url);
@@ -43,7 +46,13 @@ export async function checkNewsPanel(newPage, url) {
   assert.equal(await links.count(), 0);
   assert.match(await meta.textContent(), /outlets based in Canada.*Checked/);
   assert.match(await state.textContent(), /^No recent articles/);
+  // A later empty window must take priority over the retained nonempty file.
+  await search('CYP');
+  assert.equal(await links.count(), 0);
+  assert.equal(requested.includes('CYP'), false);
+  assert.ok((await meta.textContent()).includes('Checked ' + now.slice(0, 19).replace('T', ' ') + ' UTC'));
+  assert.match(await state.textContent(), /^No recent articles/);
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('PASS  News panel (fixture): mixed rows, unusable legacy file and fresh empty result without URL.canParse');
+  console.log('PASS  News panel (fixture): mixed rows, unusable legacy file and fresh empty results with or without a retained file, without URL.canParse');
 }
