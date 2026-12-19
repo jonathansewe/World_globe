@@ -41,3 +41,9 @@ Full browser and remote check outcomes go in #41. Keep the preview and independe
 npm run validate and npm run test:unit passed (52). Playwright at / confirmed Germany failed, Aruba stale empty, Japan absent and Albania retained articles with run time. Fixture tests cover exact successful times and invalid GDELT shapes. Live provider and CI pending. Next country guide.
 
 Stack review 03 at 1bba92a12c5518864fee7dfc400da322a7d083f6 on claude/atlas-review-02-wars. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.
+
+### 04 Put facts and citations first with keyboard section navigation · 1ba8b4629930b062730b4bf13baee4046ab32e51
+
+Validation passed. Unit tests passed 52. Chromium at / opened Germany, navigated all four guide sections and verified the 1914 panel hides navigation. No broadcaster verification added. Next shared time controls.
+
+Stack review 04 at 7aae1f91090857491ede868f3045ff8978f49543 on claude/atlas-review-03-news. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.

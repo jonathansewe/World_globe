@@ -279,3 +279,14 @@ footer a { font-size: 12px; display: flex; align-items: center; min-height: 36px
 #war-options { display: grid; gap: 4px; max-height: 22vh; overflow: auto; }
 #war-options button { font-size: 13px; text-align: left; }
 .war-marker::after { content: ''; position: absolute; inset: -13px; border-radius: 50%; }
+
+#guide { display: flex; gap: 4px; position: sticky; top: -22px; z-index: 1; background: #0b1929; padding: 10px 0; }
+#guide button { flex: 1; font-size: 13px; padding: 0 4px; }
+#panel section { border-top: 1px solid var(--edge); padding-top: 16px; margin-top: 16px; scroll-margin-top: 64px; }
+#panel-stats { display: block; margin-top: 10px; }
+#panel-stats dd { font: 21px Georgia, serif; margin: 4px 0 12px; }
+#panel-stats dt { font-size: 13px; }
+#panel-stats:empty { display: none; }
+#panel-codes { margin-top: 16px; font-size: 13px; }
+#panel-credit { margin: 6px 0; }
+#panel-close { z-index: 2; }
