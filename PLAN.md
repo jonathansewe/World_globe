@@ -318,6 +318,7 @@ Changed from assuming recent undated ends continue to showing the start year onl
 ### Batches 3–10 • 2026-12-16
 
 - [x] News states. Fixture tests cover invalid rows, date gaps, retention and unsuccessful attempts. Legacy data only provides the collection start. A confirmed empty interval can supersede a previous snapshot without destroying it. No new live provider check.
+  - [x] 2026-12-19 follow-up. Show the last confirmed empty window alongside a later warning. Check retained files and recovery in tests/news-persistence.test.mjs and the visitor states through Search in tests/news-panel.mjs.
 - [x] Country guide. Root Chromium checks navigated Facts, Leaders, News and TV with the existing source links, then checked historical visibility.
 - [x] Time controls. Root Chromium checks stepped through maps, paused by keyboard and simulated a failed snapshot. The date stayed with the displayed map.
 - [x] Earth examples. Three USGS cases load on demand. Chromium checked all three dates and sources.
