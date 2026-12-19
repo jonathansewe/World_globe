@@ -3,6 +3,7 @@
 
 import { readFile, readdir } from 'node:fs/promises';
 import { usableArticles } from '../public/src/news.js';
+import { validateTopics } from '../public/src/topics.js';
 import { gzipSync } from 'node:zlib';
 import { isInverted } from './lib/rewind.mjs';
 import { UN_MEMBERS } from './lib/un-members.mjs';
@@ -12,6 +13,13 @@ const geo = JSON.parse(await readFile('public/data/countries-50m.json', 'utf8'))
 const { countries } = JSON.parse(await readFile('public/data/country-index.json', 'utf8'));
 const errors = [];
 const check = (ok, msg) => { if (!ok) errors.push(msg); };
+
+const atlas = JSON.parse(await readFile('public/data/topics.json', 'utf8'));
+const input = JSON.parse(await readFile('data-src/topics.json', 'utf8'));
+check(JSON.stringify(validateTopics(atlas.topics)) === JSON.stringify(input),
+  'Topic data differs from source. Run node scripts/build-topics.mjs');
+console.log('Atlas: ' + atlas.topics.length + ' case studies, ' +
+  atlas.topics.filter((r) => r.age).length + ' deep-time readings included.');
 
 // Every feature has a non-empty, unique key that exists in the index.
 const seen = new Set();

@@ -325,3 +325,23 @@ Show this on the About page and in the footer:
 ### 4b. Retention • 2026-12-16
 
 ✅ A successful empty collection over a nonempty file sets emptyAt in the index. The client shows the dated empty interval without downloading stale titles. A later nonempty result clears that override. Unit fixtures exercise the write decision. No production refresh was run.
+
+### 13c. Eleven more atlas topics • 2026-12-16
+
+✅ The expanded menu has 18 mapped cases and two reading cards. Each new case uses a linked source for the year or span and original English prose. Only facts, dates, two water levels and hyperlinks were used. No agency or museum prose, diagrams, photography, maps, video, logos or third-party datasets from the linked articles are redistributed. No endorsement or rights to reuse their media are claimed. See the individual URLs in data-src/topics.json.
+
+✅ Geographic reference points come from the public-domain Natural Earth 5.1.2 file in §13a. To verify the digest, IDs, names and coordinates, run `node scripts/check-topic-places.mjs path/to/ne_50m_populated_places_simple.geojson`. All fourteen Natural Earth coordinates matched, including the three earlier cases. These are current city points used for orientation. A dot does not locate a specific structure, political boundary, storm track, river gauge or event footprint.
+
+| Case | Evidence | Scope of the date |
+| --- | --- | --- |
+| Tsunamis | [NOAA](https://www.noaa.gov/explainers/science-behind-tsunamis) and [historical context](https://www.noaa.gov/jetstream/tsunamis/historical-context) | 2004 Indian Ocean tsunami near Banda Aceh |
+| Hurricanes | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/flooding-in-new-orleans-5806/) | 2005 comparison of New Orleans before and after Katrina |
+| Water supply | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/cape-towns-reservoirs-rebound-92428/) | Cape Town’s combined main reservoir storage on 16 July 2018 |
+| Urban heat | [NASA Photojournal](https://science.nasa.gov/photojournal/phoenix-land-surface-temperatures-documented-amid-record-heat/) | Surface heat after dark in Phoenix in July 2023 |
+| Air quality | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/a-shot-of-smoke-for-delhi-149086/) | Smoke contributing to Delhi pollution in November 2021 |
+| River levels | [NASA Earth Observatory citing Port of Manaus](https://science.nasa.gov/earth/earth-observatory/drought-on-the-rio-negro-151961/) | 19.59 m on 8 Oct 2022 and 15.14 m on 3 Oct 2023. Two samples only. No interpolation, annual mean or estimate of river depth |
+| Centres of learning | [UNESCO World Heritage Centre](https://whc.unesco.org/pg.cfm?cid=31&id_site=119) | ⚠️ 1401–1600 represents the 15th and 16th centuries in the Timbuktu account. No precise school opening or closing dates are inferred |
+| Voting rights | [NZ History](https://nzhistory.govt.nz/page/women-vote-first-general-election) | New Zealand general election in 1893. Wellington is a national reference |
+| Canals | [Panama Canal Authority](https://pancanal.com/en/panama-canal-turns-90/) | Opening in 1914. Panama City is near the Pacific entrance |
+| Urban rail | [London Transport Museum](https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/108) | Metropolitan Railway opening in 1863 |
+| Climate agreements | [UN Climate Change](https://unfccc.int/process-and-meetings/the-paris-agreement) | Adoption in Paris in 2015 through entry into force in 2016. This is a milestone window only |

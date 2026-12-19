@@ -97,3 +97,17 @@ A first npm test reached another checkout on port 8123 and timed out waiting for
 The earlier non-overlap check considered controls only. The saved 320×568 image showed part of the globe under Search. Resize now reserves room for the header and zoom buttons. Both phone tests measure the projected globe silhouette against those controls. node --check, npm run validate (0.73 MB), npm run test:unit (57) and node tests/atlas.mjs http://127.0.0.1:8789/ passed at 1280, 390 and 320. See the updated 320 screenshot. Real iPhone, Workers preview and independent review remain open. Next run each focused PR against its then-current base.
 
 Stack review 10 at 02f15b58929f26d29d2d36f2487889359a4885b3 on claude/atlas-review-09-classroom. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 57. Remote checks and independent review remain open.
+
+### Topic expansion • 108dd90c276222e0772eab3f9ce2fc5932fa568d
+
+Stacked on the release checks at 14e1fdf392d1813ea1cc4c9b2923c7cce89c9bec. First ten batches now have draft PRs #39 through #48. No merge. The Workers preview for #39 still shows failure. This is a follow-up to the subject coverage in batch 8.
+
+On 2026-12-16 node scripts/build-topics.mjs and node scripts/check-topic-places.mjs with the pinned Natural Earth file passed for 14 anchors. node --check passed. npm run validate reported 20 case studies including two readings, 0.73 MB initial weight and all checks passed. npm run test:unit passed 59 with no failures. Playwright checkRelease at / in software WebGL exercised all 18 mapped dates and both readings. At 390 × 844 the phone test selected Manaus, advanced a year, verified two links, no horizontal overflow and the date and value after reload. See atlas-river.png in the test artifact. Full suite, GitHub checks, independent review, preview and real hardware are separate gates. Next check the exact draft head before promotion.
+
+### Topic navigation review · 734864767346b8f226e95f9e23bebc1de6926fd0
+
+At 3901aa1 all 92 existing browser checks passed. A delayed topics response then reopened a reading over Japan. Navigation to Germany and a river map left the previous dialog open. Hash changes now clear pending work before waiting for border data, and a queued close event cannot reset the next selection. A temporary copy with the guard removed failed the river assertion.
+
+Local syntax checks, `npm run validate`, `npm run test:unit` (59) and the final `npm test` (93) passed at /. The first concurrent run exceeded the 25% slider sweep limit. Two isolated runs passed that check, the last at 75.1 s on and 67.9 s off in software WebGL. An earlier isolated run exposed the random news fixture caching Italy before its 404 was registered. Test-only fix 89c2a97a9347a103e69571c3a039affbbba20e42 registers the same fixture before sampling. All 11 news checks also passed with Italy deliberately sampled first.
+
+See #49 for remote status. Independent review, a successful preview, hardware checks and revalidation after integrating earlier drafts remain open.

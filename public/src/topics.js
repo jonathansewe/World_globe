@@ -1,10 +1,38 @@
 // Case studies are local snapshots. Load them only when the visitor asks.
+function validMeasurements(row) {
+  if (!('observations' in row)) return !('unit' in row || 'dates' in row);
+  const { observations, dates, unit } = row;
+  const pointSample = unit === 'm';
+  if (!observations || typeof observations !== 'object' || Array.isArray(observations) ||
+      (!pointSample && unit !== 'million km²') || pointSample !== Boolean(dates)) return false;
+  const years = Object.keys(observations);
+  if (!years.length || (dates && Object.keys(dates).length !== years.length)) return false;
+  return years.every((y) => {
+    if (!/^\d{4}$/.test(y) || Number(y) < row.start || Number(y) > row.end ||
+        !Number.isFinite(observations[y]) || observations[y] < 0) return false;
+    if (!pointSample) return true;
+    const d = dates[y];
+    return typeof d === 'string' && d.startsWith(y + '-') && Number.isFinite(Date.parse(d)) &&
+      new Date(d).toISOString().slice(0, 10) === d;
+  });
+}
+
+export function observationLabel(row, year) {
+  const value = row?.observations?.[year];
+  if (value === undefined) return '';
+  const date = row.dates?.[year];
+  const label = date ? new Date(date).toLocaleDateString('en-GB',
+    { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }) : year + ' maximum';
+  return label + ' · ' + value.toFixed(date ? 2 : 1) + ' ' + row.unit;
+}
+
 function validCoverage(row) {
-  if (row.age) return typeof row.age === 'string' && !('start' in row) && !('lat' in row);
+  if (row.age) return typeof row.age === 'string' && Boolean(row.age.trim()) &&
+    ['start', 'end', 'lat', 'lng', 'observations', 'unit', 'dates'].every((field) => !(field in row));
   return Number.isInteger(row.start) && Number.isInteger(row.end) && row.start <= row.end &&
     Number.isFinite(row.lat) && Math.abs(row.lat) <= 90 && Number.isFinite(row.lng) && Math.abs(row.lng) <= 180 &&
-    (!row.observations || Object.entries(row.observations).every(([y, value]) =>
-      Number(y) >= row.start && Number(y) <= row.end && Number.isFinite(value) && value >= 0));
+    (!('ne' in row) || (Number.isSafeInteger(row.ne) && row.ne > 0 && Boolean(row.location))) &&
+    validMeasurements(row);
 }
 
 export function validateTopics(rows) {
@@ -41,10 +69,8 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   function sync() {
     if (active?.age) return;
     const measurement = byId('measurement');
-    const value = active?.observations?.[year()];
-    measurement.hidden = value === undefined;
-    measurement.textContent = measurement.hidden ? '' : year() + ' maximum · ' +
-      value.toLocaleString('en', { minimumFractionDigits: 1 }) + ' million km²';
+    measurement.textContent = observationLabel(active, year());
+    measurement.hidden = !measurement.textContent;
     const shown = active && (!active.observations || !measurement.hidden) && year() >= active.start && year() <= active.end;
     globe.pointsData(shown ? [active] : []);
     byId('topic-card').hidden = !active;
@@ -53,9 +79,10 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   }
   async function jump() {
     const row = active;
+    const ticket = sequence;
     if (!row || row.age) return;
     await changeYear(row.start);
-    if (active !== row || year() !== row.start) return;
+    if (ticket !== sequence || year() !== row.start) return;
     navigate({ lat: row.lat, lng: row.lng, altitude: 1.25 });
     if (innerWidth <= 600) { byId('layers').open = false; byId('layers').querySelector('summary').focus(); }
   }
@@ -78,13 +105,22 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
     byId('deep-next').onclick = () => choose(other);
     if (!deep.open) deep.showModal();
   }
-  deep.onclose = () => choose('');
+  deep.onclose = () => {
+    // A programmatic close can dispatch after another selection has opened.
+    if (!deep.open && active?.age) choose('');
+  };
+
+  function reset(id = '') {
+    ++sequence;
+    active = null;
+    select.value = id;
+    if (!id && deep.open) deep.close();
+    sync();
+  }
 
   async function choose(id, move = true) {
-    const ticket = ++sequence;
-    active = null;
-    sync();
-    select.value = id;
+    reset(id);
+    const ticket = sequence;
     if (!id) { changed(); return; }
     note.textContent = 'Loading case study…';
     try {
@@ -94,16 +130,17 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
       if (!active) throw Error('Unknown topic');
       const r = active;
       if (r.age) { showEra(r); changed(); return; }
+      if (deep.open) deep.close();
       byId('topic-title').textContent = r.title;
       byId('topic-story').textContent = r.text;
       const links = byId('topic-source');
       links.replaceChildren(credit(r.credit, r.url));
-      if (r.location) links.append(' · ', credit('Location', r.location));
+      if (r.location) links.append(' · ', credit(r.place ? r.place + ' location' : 'Location', r.location));
       byId('topic-jump').textContent = 'Show ' + r.start + (r.start === r.end ? '' : '–' + r.end);
       sync();
       if (move) await jump();
       else if (globe.pointsData().length) navigate({ lat: r.lat, lng: r.lng, altitude: 1.25 });
-      changed();
+      if (ticket === sequence) changed();
     } catch {
       if (ticket !== sequence) return;
       active = null;
@@ -114,5 +151,5 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   }
   select.onchange = () => choose(select.value);
   byId('topic-jump').onclick = jump;
-  return { sync, choose, id: () => active?.id };
+  return { sync, choose, clear: () => reset(), id: () => active?.id };
 }
