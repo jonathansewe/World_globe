@@ -53,29 +53,41 @@
 
   <div id="status" role="status">Loading the globe…</div>
 
-  <div id="controls">
+  <header>
+    <div id="mast"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor">
+      <circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8" ry="16"/>
+      <path d="M4 20h32M7 11q13 6 26 0M7 29q13-6 26 0M20 1v38"/>
+    </svg><span class="site-name"></span></div>
     <form id="search" role="search">
       <label for="search-input" class="visually-hidden">Find a country</label>
-      <input id="search-input" type="search" list="country-names" placeholder="Find a country…" autocomplete="off" enterkeyhint="search">
+      <input id="search-input" type="search" list="country-names" placeholder="Search countries or codes" autocomplete="off" enterkeyhint="search">
       <datalist id="country-names"></datalist>
-      <button type="submit">Go</button>
+      <button type="submit">Search</button>
       <span id="search-msg" class="small warn" role="status"></span>
     </form>
+  </header>
+  <div id="controls">
     <div id="timebar">
-      <label for="year" class="small muted">Year</label>
+      <label for="year" class="small muted">Time</label>
       <input id="year" type="range" min="600" max="2026" step="1" value="2026"
              aria-label="Year of the borders shown" aria-valuetext="Present day">
       <output id="year-label" for="year">Present day</output>
     </div>
     <div id="yearsteps" class="small">
-      <button type="button" id="prev-map" aria-label="Previous border map" title="Previous border map">&#9664;&#9664; Map</button>
+      <button type="button" id="prev-map" aria-label="Previous border map" title="Previous border map">« Map</button>
       <button type="button" id="year-minus" aria-label="One year earlier" title="One year earlier">&minus;1</button>
       <label for="year-input" class="muted">Go to year</label>
       <input id="year-input" type="number" inputmode="numeric" min="600" max="2026" step="1" value="2026">
       <button type="button" id="year-plus" aria-label="One year later" title="One year later">+1</button>
-      <button type="button" id="next-map" aria-label="Next border map" title="Next border map">Map &#9654;&#9654;</button>
+      <button type="button" id="next-map" aria-label="Next border map" title="Next border map">Map »</button>
     </div>
     <p id="snapshot-note" class="small muted" aria-live="polite">Borders: Natural Earth (2022)</p>
+  </div>
+  <details id="layers" open>
+    <summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+    </svg>Layers</summary>
+    <div id="layer-content">
     <div id="warsbar">
       <label class="small"><input id="wars-toggle" type="checkbox" checked
              aria-label="Show major wars on the globe" aria-describedby="wars-note"> Major wars</label>
@@ -106,7 +118,13 @@
         <div id="legend" hidden></div>
       </details>
     </div>
-  </div>
+    </div>
+  </details>
+  <nav id="zoom" aria-label="Globe controls">
+    <button id="closer" aria-label="Zoom in">+</button>
+    <button id="farther" aria-label="Zoom out">−</button>
+    <button id="home" aria-label="Reset view" title="Reset view">↺</button>
+  </nav>
 
   <dialog id="about" aria-labelledby="about-title">
     <h2 id="about-title">About this site</h2>
