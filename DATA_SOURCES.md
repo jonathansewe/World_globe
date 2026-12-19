@@ -313,3 +313,7 @@ Show this on the About page and in the footer:
 ### 13a. People and places • 2026-12-16
 
 ✅ Current reference points use [Natural Earth 5.1.2, populated places 50m](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_populated_places_simple.geojson) (public domain, SHA-256 8e70756b39fae9bcdc1e332bfc510c024c5edd3a13203ffd20092ee37b61d978), IDs 1159151491, 1159151443 and 1159150485. 📄 NPS and UNESCO records are linked as evidence for dates. Only facts are used, with original summaries. ⚠️ The Great Migration spans different dates in different accounts. Here the NPS Bronzeville account supplies the window. A city anchor gives no exact historical route.
+
+### 13b. Climate and deep time • 2026-12-16
+
+✅ NASA Ozone Watch [annual table](https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html), first series, maximum daily extent, million km². 46 observations for 1979–2025, no 1995 measurement. A reference dot at the South Pole indicates the Antarctic region only. No boundary or concentration is inferred. [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) applies. Only the factual measurements and links are used. 📄 USGS and NPS deep-time readings use approximate ages before present. No positions or reconstructed coastlines are inferred.

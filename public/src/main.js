@@ -752,7 +752,11 @@ async function start() {
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   $('era').onchange = ({ target }) => {
-    if (target.value) setYear(target.value === 'present' ? PRESENT : Number(target.value));
+    if (['drift', 'ice', 'ozone'].includes(target.value)) {
+      pause();
+      $('layers').open = true;
+      topics.choose(target.value);
+    } else if (target.value) setYear(target.value === 'present' ? PRESENT : Number(target.value));
     target.value = '';
   };
 
@@ -1083,6 +1087,7 @@ async function start() {
     }
   }
 
+  $('topic').addEventListener('change', pause);
   const topics = setupTopics({ globe, read: getJSON, navigate, changeYear: setYear, year: () => displayed, refreshLegend: renderLegend });
   // ---- M6: country search and deep links (#country=DEU&year=1914) -------------------
   const searchTerms = Object.entries(countries).map(([key, c]) => ({
