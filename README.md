@@ -16,7 +16,7 @@ Search for a country or ISO code. In Layers, choose a case study to jump to its 
 
 The twenty topics include 18 mapped case studies and two deep-time readings. Browse Earth and oceans, climate and atmosphere, people and places, or deep time. Select River levels and step from 2022 to 2023 to compare two October readings at Manaus. The ozone record has 46 annual observations from 1979 through 2025, with no entry for 1995. Other map examples mark individual places or events. The markers are reference points.
 
-Classroom opens three original text lessons. Use the queue to remove a lesson or add it back at the end. Each has a discussion prompt and a link to the NASA source. Media stays on NASA's site.
+Classroom opens three original text lessons. Use the queue to remove a lesson or add it back at the end. Each has a discussion prompt and a link to the NASA source. Media stays on NASA's site. Open the [teacher guide](public/teacher.html) from Classroom or the WebGL fallback to print the complete set, regardless of queue order. The standalone page at `/teacher.html` also works without JavaScript using the browser’s print command.
 
 After changing curated inputs, run `node scripts/build-topics.mjs` or `node scripts/build-lessons.mjs`, then `npm run validate`, `npm run test:unit` and `npm test`. See [HANDOFF.md](HANDOFF.md) for review status.
 
