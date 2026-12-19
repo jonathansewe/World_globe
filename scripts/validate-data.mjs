@@ -2,6 +2,8 @@
 // Usage: node scripts/validate-data.mjs
 
 import { readFile, readdir } from 'node:fs/promises';
+import { usableArticles } from '../public/src/news.js';
+import { validateTopics } from '../public/src/topics.js';
 import { gzipSync } from 'node:zlib';
 import { isInverted } from './lib/rewind.mjs';
 import { UN_MEMBERS } from './lib/un-members.mjs';
@@ -11,6 +13,13 @@ const geo = JSON.parse(await readFile('public/data/countries-50m.json', 'utf8'))
 const { countries } = JSON.parse(await readFile('public/data/country-index.json', 'utf8'));
 const errors = [];
 const check = (ok, msg) => { if (!ok) errors.push(msg); };
+
+const atlas = JSON.parse(await readFile('public/data/topics.json', 'utf8'));
+const input = JSON.parse(await readFile('data-src/topics.json', 'utf8'));
+check(JSON.stringify(validateTopics(atlas.topics)) === JSON.stringify(input),
+  'Topic data differs from source. Run node scripts/build-topics.mjs');
+console.log('Atlas: ' + atlas.topics.length + ' case studies, ' +
+  atlas.topics.filter((r) => r.age).length + ' deep-time readings included.');
 
 // Every feature has a non-empty, unique key that exists in the index.
 const seen = new Set();
@@ -117,11 +126,26 @@ if (newsIndex) {
     check(countries[key], `news for unknown country key ${key}`);
     let f;
     try { f = JSON.parse(await readFile(`public/data/news/${key}.json`, 'utf8')); } catch { check(false, `news/${key}.json missing`); continue; }
-    check(f.articles.length <= 20, `news/${key}.json has ${f.articles.length} articles (max 20)`);
-    for (const a of f.articles) {
-      check(a.title && /^https?:\/\//.test(a.url) && !Number.isNaN(Date.parse(a.seen)), `news/${key}.json: bad article ${JSON.stringify(a).slice(0, 120)}`);
+    if (!Array.isArray(f?.articles) || f.key !== key) {
+      check(false, `news/${key}.json: invalid snapshot`);
+      continue;
     }
-    check(new Set(f.articles.map((a) => a.url)).size === f.articles.length, `news/${key}.json has duplicate URLs`);
+    const usable = usableArticles(f.articles);
+    check(f.articles.length <= 20, `news/${key}.json has ${f.articles.length} articles (max 20)`);
+    check(newsIndex.counts[key] === (newsIndex.emptyAt?.[key] ? 0 : usable.length),
+      `news/${key}.json: count disagrees with usable headlines`);
+    if (f.checkedAt) check(usable.length === f.articles.length, `news/${key}.json: unusable article in new snapshot`);
+    else if (usable.length !== f.articles.length) {
+      // Preserve the old archive integrity checks. Only pre-checkedAt files
+      // may keep historical HTTP rows, which never count or render.
+      for (const a of f.articles) {
+        if (usable.includes(a)) continue;
+        check(typeof a?.title === 'string' && a.title.trim() && /^http:\/\//i.test(a.url) &&
+          Number.isFinite(Date.parse(a.seen)), `news/${key}.json: malformed legacy row`);
+      }
+      console.warn(`Legacy news/${key}.json: skipped ${f.articles.length - usable.length} unusable row(s)`);
+    }
+    check(new Set(f.articles.map((a) => a?.url)).size === f.articles.length, `news/${key}.json has duplicate URLs`);
   }
 }
 
@@ -288,7 +312,7 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
   }
   const toRe = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
   const cacheRules = rules.filter((r) => r.cache).map((r) => ({ ...r, re: toRe(r.path) }));
-  const samples = ['/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json', '/data/wars.json', '/data/tv.json',
+  const samples = ['/data/topics.json', '/data/lessons.json', '/data/conflicts/1900.json', '/data/tv-embeds.json', '/data/countries.json', '/data/country-index.json', '/data/countries-50m.json', '/data/history-index.json', '/data/leaders.json', '/data/wars.json', '/data/tv.json',
     `/${hist.folder.replace(/^\/?/, '')}/world_600.json`, '/data/news/index.json', '/data/news/DEU.json', '/vendor/globe.gl-2.46.2.min.js'];
   for (const s of samples) {
     const hits = cacheRules.filter((r) => r.re.test(s)).map((r) => r.path);
@@ -298,7 +322,8 @@ console.log(`History: ${hist.years.length} snapshots, largest ${(biggest / 1024)
 
 const size = (p) => readFile(p).then((b) => gzipSync(b).length);
 const total = (await Promise.all([
-  'public/index.html', 'public/src/main.js', 'public/src/style.css',
+  'public/index.html', ...uiFiles.filter((f) => f.startsWith('public/src/') && !f.endsWith('player.js')),
+  'public/data/countries.json', 'public/data/leaders.json', 'public/data/wars.json',
   'public/vendor/globe.gl-2.46.2.min.js', 'public/data/countries-50m.json', 'public/data/country-index.json', 'public/data/history-index.json',
 ].map(size))).reduce((a, b) => a + b, 0);
 console.log(`Initial page weight: ${(total / 1024 / 1024).toFixed(2)} MB gzipped (limit 1.5)`);

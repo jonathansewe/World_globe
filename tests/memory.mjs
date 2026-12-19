@@ -3,16 +3,15 @@
 // pass), so it is not part of `npm test`. Run it on a real machine: npm run test:memory
 // It measures the JS heap only; GPU memory still needs Chrome DevTools on a real device.
 
-import { spawn } from 'node:child_process';
+import { startServer } from './server.mjs';
 import { chromium } from 'playwright';
 
-const PORT = 8124;
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '-d', 'public'], { stdio: 'ignore' });
-await new Promise((r) => setTimeout(r, 800));
+const server = await startServer();
+const URL = server.url;
 const browser = await chromium.launch({ args: ['--js-flags=--expose-gc'] });
 try {
   const page = await browser.newPage();
-  await page.goto(`http://localhost:${PORT}/`);
+  await page.goto(URL);
   await page.waitForFunction(() => window.__worldGlobe, null, { timeout: 120000 });
   const heap = await page.evaluate(async () => {
     const idle = () => new Promise((r) => setTimeout(r, 50));
@@ -29,5 +28,5 @@ try {
   process.exitCode = mb <= 50 ? 0 : 1;
 } finally {
   await browser.close();
-  server.kill();
+  server.stop();
 }

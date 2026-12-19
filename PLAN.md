@@ -307,3 +307,31 @@ Added 2026-12-12 at the owner's request ("Let's include all wars in history in t
 | Wars data disputed or license unclear | Medium | Wrong dates, or a layer that can't ship | Source audit first in M3b, two sources per war, curated list, uncertain dates shown as uncertain. |
 | mapshaper writes polygon rings in the direction globe.gl reads as "everything except this shape" | Certain (happened) | Whole globe painted, 20 s+ loads | **Resolved 2026-11-27:** `scripts/lib/rewind.mjs` in both build scripts; the validator fails on any inverted polygon. |
 | GeoJSON too heavy for phones | High without simplification | Low FPS | Size budgets enforced in validators. |
+
+## Atlas redesign • owner request 2026-12-16
+
+“Good begin with all the batches back to back go through them all.” One focused PR per batch, in sequence. Owner also instructed “After each do tests? And if the tests pass merge them automatically.” This overrides owner-only manual merge for these ten changes only, conditional on review and passing checks. Changed scope from separate milestone work to a per-batch review. Existing unmet checks stay open. Review evidence and outstanding checks by batch are in HANDOFF.md.
+
+### Batch 2 • conflicts (2026-12-16)
+Changed from assuming recent undated ends continue to showing the start year only. Changed from a 60-war limit to a 60-marker budget for the combined map, grouping nearby positions at three degrees. Every active record stays in the keyboard-accessible button list. #38 was audited by ID, not merged. Real-phone smoothness and review of ambiguous cases remain open.
+
+### Batches 3–10 • 2026-12-16
+
+- [x] News states. Fixture tests cover invalid rows, date gaps, retention and unsuccessful attempts. Legacy data only provides the collection start. A confirmed empty interval can supersede a previous snapshot without destroying it. No new live provider check.
+- [x] Country guide. Root Chromium checks navigated Facts, Leaders, News and TV with the existing source links, then checked historical visibility.
+- [x] Time controls. Root Chromium checks stepped through maps, paused by keyboard and simulated a failed snapshot. The date stayed with the displayed map.
+- [x] Earth examples. Three USGS cases load on demand. Chromium checked all three dates and sources.
+- [x] People examples. Three selected places with date windows. Chromium checked the last included trade year and first excluded year.
+- [x] Deep time and climate. Chromium opened both deep-time readings and checked the ozone gap. Nine topics total, with no ancient border reconstruction.
+- [x] Classroom. Chromium exercised three text lessons and optional NASA links. No hosting or playback clearance is claimed.
+- [ ] Release. See HANDOFF.md for local validation and review gates. Preview, independent review, separate follow-up PRs and real-device testing remain outstanding.
+
+The checked entries describe local slices only. No earlier unfulfilled milestone or external verification has been closed.
+
+### Atlas topic expansion • 2026-12-16
+
+The first nine topics remain the baseline from batch 8. The requested follow-up adds eleven distinct case studies for a total of twenty topics. Each mapped case jumps to the documented date or date range. Two deep-time readings remain outside the historical border slider. This work does not imply global spatial coverage.
+
+- [x] Verify natural place references with the pinned source file and check the menu against the generated JSON. See DATA_SOURCES.md §13c and tests/topics.test.mjs.
+- [x] Exercise all eighteen dated map entries and both readings at the public root in Chromium. Verify measurement units, missing intervals and year changes. See tests/release.mjs and HANDOFF.md.
+- [ ] Establish preview success, independent review and real device performance before release.
