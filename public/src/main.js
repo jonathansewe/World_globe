@@ -590,7 +590,7 @@ async function start() {
       parts.push(legendRow('Red dot: a major war in the chosen year', { background: '#ff6b5a', border: '2px solid #fff', borderRadius: '50%' }));
     }
     if (wikiActive.length) {
-      parts.push(legendRow('Purple dot: a war recorded in Wikidata, approximate place (one dot per country involved)', { background: '#b48cff', border: '2px solid #fff', borderRadius: '50%' }));
+      parts.push(legendRow('Purple dot: a war recorded in Wikidata, approximate place (nearby dots may be combined)', { background: '#b48cff', border: '2px solid #fff', borderRadius: '50%' }));
     }
     if (view === 'satellite') parts.push(legendText('small muted', 'Satellite image: NASA Blue Marble (credit: NASA). A still image, not a live view.'));
     if (view === 'gibs') parts.push(legendText('small muted', 'Zoomable imagery: NASA GIBS, "Blue Marble, shaded relief and bathymetry". A fixed mosaic, not a single day and not live. Zoom in for more detail (up to about 600 m per pixel).'));
@@ -776,8 +776,7 @@ async function start() {
   // ---- M9: all recorded wars (Wikidata), off by default ---------------------------------
   // Century files load only when the toggle is on. A record is
   // [qid, title, start, end|null, points, kind, sitelinks]; every point becomes a marker, so a
-  // war in several countries is marked in each. An unknown end counts as the start year, except
-  // for a war that started in the last few years, which is shown as still going.
+  // war in several countries is marked in each. An unknown end counts as the start year, without assuming it continues.
   const ALL_MAX = 60; // wars shown at once, most widely documented first
   const allToggle = $('allwars-toggle');
   let conflictsIndex; // Promise of data/conflicts/index.json
@@ -785,13 +784,13 @@ async function start() {
   let allTicket = 0;
   let wikiActive = []; // records shown now
   let curatedActive = [];
-  const lastYear = (r) => r[3] ?? (r[2] >= PRESENT - 3 ? PRESENT : r[2]);
+  const lastYear = (r) => r[3] ?? r[2];
   function recYears(r) {
-    if (r[3] === null) return r[2] >= PRESENT - 3 ? `${r[2]}–present (no end year recorded)` : `${r[2]} (end year not recorded)`;
+    if (r[3] === null) return `${r[2]} (end year not recorded)`;
     return r[2] === r[3] ? String(r[2]) : `${r[2]}–${r[3]}`;
   }
   async function loadConflicts(y) {
-    conflictsIndex ??= getJSON('data/conflicts/index.json').catch(() => null);
+    conflictsIndex ??= getJSON('data/conflicts/index.json').catch(() => { conflictsIndex = null; return null; });
     const idx = await conflictsIndex;
     if (!idx) return null;
     const c = Math.floor(Math.min(y, PRESENT) / 100) * 100;
@@ -804,7 +803,30 @@ async function start() {
   const wikiItems = () => wikiActive.flatMap((r) => r[4].map(([lat, lon], i) => ({ id: `q${r[0]}-${i}`, lat, lon, rec: r, first: i === 0 })));
   const stillShown = (x) => curatedActive.includes(x) || wikiActive.includes(x);
   function renderMarkers() {
-    globe.htmlElementsData([...curatedActive, ...wikiItems()]);
+    // Coincident markers obscure one another. Keep a keyboard list for every active
+    // record, even when the globe reaches its marker budget or points overlap.
+    const seen = new Set();
+    const markers = [];
+    for (const item of [...curatedActive, ...wikiItems()]) {
+      const cell = [Math.round(item.lat / 3), Math.round(item.lon / 3)].join(',');
+      if (item.rec && (seen.has(cell) || markers.length >= ALL_MAX)) continue;
+      seen.add(cell);
+      markers.push(item);
+    }
+    globe.htmlElementsData(markers);
+    const options = [...curatedActive, ...wikiActive];
+    $('war-directory').hidden = !options.length;
+    $('war-options').replaceChildren(...options.map((record) => {
+      const button = document.createElement('button');
+      button.textContent = record.name ?? record[1];
+      button.onclick = () => {
+        if (narrow()) $('layers').open = false;
+        if (record.name) showWarPanel(record);
+        else showRecordedWarPanel(record);
+        $('panel-close').focus();
+      };
+      return button;
+    }));
     if (openWar && !stillShown(openWar)) closePanel();
     if (legendReady) renderLegend();
   }
@@ -827,10 +849,10 @@ async function start() {
       return;
     }
     const active = list.filter((r) => r[2] <= y && lastYear(r) >= y).sort((a, b) => b[6] - a[6] || a[0] - b[0]);
-    wikiActive = active.slice(0, ALL_MAX);
+    wikiActive = active;
     const label = y >= PRESENT ? 'today' : `in ${y}`;
     note.textContent = active.length
-      ? `${active.length > ALL_MAX ? `Showing ${ALL_MAX} of ${active.length}` : `${active.length}`} recorded wars ${label}, most widely documented first. Places are approximate.`
+      ? `${active.length} recorded wars ${label}, most widely documented first. Approximate places. Nearby markers may overlap. Use Find a marker for the full list.`
       : `No recorded war ${label}.`;
     renderMarkers();
   }
@@ -860,14 +882,14 @@ async function start() {
 
   function showWarsAt(y) {
     warYear = y;
-    if (!wars.length) return;
+    wikiActive = [];
     const on = toggle.checked;
     curatedActive = on ? activeAt(y) : [];
     const label = y >= PRESENT ? 'today' : `in ${y}`;
     $('wars-note').textContent = !on ? 'Wars hidden'
       : curatedActive.length ? `Wars ${label}: ${curatedActive.map((w) => w.name).join(', ')}` : `No listed war ${label}`;
     renderMarkers();
-    updateWiki(y);
+    if (allToggle.checked) updateWiki(y);
   }
 
   function showRecordedWarPanel(r) {
@@ -879,7 +901,7 @@ async function start() {
     $('panel-name-fr').textContent = `War · ${recYears(r)} · from Wikidata`;
     fillRows($('panel-stats'), [
       ['Years', recYears(r)],
-      ['Place', kind === 0 ? 'Coordinates from Wikidata' : `Approximate: ${points.length === 1 ? 'the centre of its location or country' : `${points.length} markers, one at the centre of each location or country involved`}`],
+      ['Place', kind === 0 ? 'Coordinates from Wikidata' : `Approximate: ${points.length === 1 ? 'the centre of its location or country' : `${points.length} representative locations or countries`}`],
     ]);
     $('panel-leaders').hidden = true;
     $('panel-news').hidden = true;
