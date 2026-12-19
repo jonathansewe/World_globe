@@ -1,3 +1,4 @@
+import { setupClassroom } from './classroom.js';
 import { setupTopics } from './topics.js';
 import { newsStatus, usableArticles } from './news.js';
 // Entry point: the globe, the country panel (M1), World Bank statistics (M2),
@@ -1088,6 +1089,7 @@ async function start() {
   }
 
   $('topic').addEventListener('change', pause);
+  setupClassroom(getJSON, pause);
   const topics = setupTopics({ globe, read: getJSON, navigate, changeYear: setYear, year: () => displayed, refreshLegend: renderLegend });
   // ---- M6: country search and deep links (#country=DEU&year=1914) -------------------
   const searchTerms = Object.entries(countries).map(([key, c]) => ({

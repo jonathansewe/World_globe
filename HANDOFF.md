@@ -79,3 +79,9 @@ Stack review 07 at 220dde110bf9d5661885969a87f2750e2347ed5e on claude/atlas-revi
 Validation, 55 unit tests and root Chromium checks passed, including both era readings, 1985, missing 1995 and 2025. Nine topics total including the two readings. No simulated ancient coastlines or 20-topic claim. Next classroom queue.
 
 Stack review 08 at e89b503c1100c800d9eb770247a8bacdded84473 on claude/atlas-review-07-people. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 55. Remote checks and independent review remain open.
+
+### 09 Queue three text lessons with optional NASA source links · 3e180b03bad49a28f63a00e2565b975f4e8d6b85
+
+node scripts/build-lessons.mjs, npm run validate and 55 unit checks passed. Chromium exercised the queue, next, remove, add and Escape, with zero external requests. Source playback and rights to rehost are unverified. Next release checks.
+
+Stack review 09 at a3e30a092ac571d21d2e36152f6a6416f982dc65 on claude/atlas-review-08-climate. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 55. Remote checks and independent review remain open.

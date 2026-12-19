@@ -307,3 +307,9 @@ dialog h2 { font: 32px Georgia, serif; margin: 12px 0; }
 dialog button { padding: 6px 14px; margin: 4px 0; }
 #deep-age { color: var(--gold); }
 #deep-time form { display: inline; }
+#open-classroom { width: 100%; margin-bottom: 8px; color: var(--gold); }
+#classroom form { float: right; }
+#lesson-prompt, #lesson-message, #lesson-order [aria-current] { color: var(--gold); }
+#lesson-picker { width: 100%; }
+#lesson-tools summary { padding: 10px 0; }
+#lesson-order button { font-size: 14px; text-align: left; }

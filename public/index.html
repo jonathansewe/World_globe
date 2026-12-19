@@ -110,6 +110,7 @@
       <path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
     </svg>Layers</summary>
     <div id="layer-content">
+    <button id="open-classroom" aria-haspopup="dialog">Classroom ↗</button>
     <label for="topic">Explore a case study</label>
     <select id="topic">
       <option value="">Choose a topic</option>
@@ -174,6 +175,29 @@
     <button id="home" aria-label="Reset view" title="Reset view">↺</button>
   </nav>
 
+  <dialog id="classroom" aria-labelledby="classroom-title">
+    <form method="dialog"><button aria-label="Close classroom">Close</button></form>
+    <h2 id="classroom-title">Classroom</h2>
+    <p id="lesson-message" role="status"></p>
+    <section id="lesson-content" hidden aria-live="polite">
+      <h3 id="lesson-title" tabindex="-1"></h3>
+      <p id="lesson-text"></p>
+      <p id="lesson-prompt"></p>
+      <a id="lesson-source" target="_blank" rel="noopener noreferrer"></a>
+      <p class="small muted">Read the text lesson here or open the original visualization on NASA’s site.</p>
+    </section>
+    <div id="lesson-tools" hidden>
+      <button id="previous-lesson">Previous</button>
+      <button id="next-lesson">Next</button>
+      <details>
+        <summary>Lesson queue</summary>
+        <ol id="lesson-order"></ol>
+        <button id="remove-lesson">Remove current lesson</button>
+        <select id="lesson-picker" aria-label="Lesson to add"></select>
+        <button id="add-lesson">Add to queue</button>
+      </details>
+    </div>
+  </dialog>
   <dialog id="deep-time" aria-labelledby="deep-title">
     <p id="deep-age"></p>
     <h2 id="deep-title"></h2>
@@ -206,6 +230,7 @@
       <li>Satellite view: NASA Blue Marble imagery. NASA material is not protected by copyright unless noted; credit: NASA. Loaded only when you pick the satellite style.</li>
       <li>Zoomable satellite view: imagery from NASA's <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, part of NASA's Earth Science Data and Information System (ESDIS), layer "Blue Marble, shaded relief and bathymetry". Loaded tile by tile from NASA only when you pick this style.</li>
       <li>People and places use Natural Earth 5.1.2 city points, National Park Service history and UNESCO World Heritage records. Dots show approximate locations.</li>
+      <li>Classroom lessons link to the NASA Scientific Visualization Studio. No video is hosted here.</li>
       <li>Ozone measurements come from NASA Ozone Watch. Deep time readings link to USGS and the National Park Service.</li>
       <li>Earth case studies use USGS public-domain facts. Each example links to its source. These selected points do not give global coverage.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
