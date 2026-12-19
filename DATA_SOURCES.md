@@ -321,3 +321,7 @@ Show this on the About page and in the footer:
 ## 14. Classroom • 2026-12-16
 
 📄 Source pages at NASA Scientific Visualization Studio [31392](https://svs.gsfc.nasa.gov/31392/), [5190](https://svs.gsfc.nasa.gov/5190) and [5259](https://svs.gsfc.nasa.gov/5259) describe the Antarctic ozone series, the climate spiral and PACE observations. Only links and our own written lessons ship. No NASA media is downloaded, altered, hosted, embedded or represented as cleared. ⚠️ Playback, rights to redistribute and third-party pages are outside this check. There are no advertising scripts or ad blocking. Source material informs the summaries and prompts in data-src/lessons.json.
+
+### 4b. Retention • 2026-12-16
+
+✅ A successful empty collection over a nonempty file sets emptyAt in the index. The client shows the dated empty interval without downloading stale titles. A later nonempty result clears that override. Unit fixtures exercise the write decision. No production refresh was run.

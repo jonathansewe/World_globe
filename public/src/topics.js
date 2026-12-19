@@ -29,7 +29,7 @@ export function topicLoader(read) {
     .catch((error) => { request = null; throw error; });
 }
 
-export function setupTopics({ globe, read, navigate, changeYear, year, refreshLegend }) {
+export function setupTopics({ globe, read, navigate, changeYear, year, refreshLegend, changed }) {
   const byId = (id) => document.getElementById(id);
   const select = byId('topic');
   const note = byId('topic-status');
@@ -39,6 +39,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   globe.pointColor(() => '#67fff2').pointAltitude(0.025).pointRadius(1.25).pointsTransitionDuration(0);
 
   function sync() {
+    if (active?.age) return;
     const measurement = byId('measurement');
     const value = active?.observations?.[year()];
     measurement.hidden = value === undefined;
@@ -56,7 +57,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
     await changeYear(row.start);
     if (active !== row || year() !== row.start) return;
     navigate({ lat: row.lat, lng: row.lng, altitude: 1.25 });
-    if (innerWidth <= 600) byId('layers').open = false;
+    if (innerWidth <= 600) { byId('layers').open = false; byId('layers').querySelector('summary').focus(); }
   }
   function credit(label, url) {
     const link = document.createElement('a');
@@ -84,7 +85,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
     active = null;
     sync();
     select.value = id;
-    if (!id) return;
+    if (!id) { changed(); return; }
     note.textContent = 'Loading case study…';
     try {
       const rows = await load();
@@ -92,7 +93,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
       active = rows.find((r) => r.id === id);
       if (!active) throw Error('Unknown topic');
       const r = active;
-      if (r.age) return showEra(r);
+      if (r.age) { showEra(r); changed(); return; }
       byId('topic-title').textContent = r.title;
       byId('topic-story').textContent = r.text;
       const links = byId('topic-source');
@@ -101,6 +102,8 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
       byId('topic-jump').textContent = 'Show ' + r.start + (r.start === r.end ? '' : '–' + r.end);
       sync();
       if (move) await jump();
+      else if (globe.pointsData().length) navigate({ lat: r.lat, lng: r.lng, altitude: 1.25 });
+      changed();
     } catch {
       if (ticket !== sequence) return;
       active = null;

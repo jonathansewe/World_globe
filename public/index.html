@@ -110,7 +110,11 @@
       <path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
     </svg>Layers</summary>
     <div id="layer-content">
-    <button id="open-classroom" aria-haspopup="dialog">Classroom ↗</button>
+    <div id="atlas-tools">
+      <button id="open-classroom" aria-haspopup="dialog">Classroom</button>
+      <button id="share-map">Copy link</button>
+    </div>
+    <span class="small" id="share-state" role="status"></span>
     <label for="topic">Explore a case study</label>
     <select id="topic">
       <option value="">Choose a topic</option>
@@ -241,7 +245,7 @@
   <footer>
     <a href="#about" id="about-link">About</a> ·
     <a href="tools/cors-check.html">Data source check</a> ·
-    <a href="https://github.com/jonathansewe/World_globe">Source code (GPL-3.0)</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/jonathansewe/World_globe">Source code (GPL-3.0)</a>
   </footer>
 
   <script src="vendor/globe.gl-2.46.2.min.js"></script>

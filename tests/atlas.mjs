@@ -30,8 +30,8 @@ export async function checkEscape(page) {
 }
 
 export async function checkAtlas(browser, url) {
-  for (const [width, height] of [[1280, 800], [390, 844]]) {
-    const phone = width === 390;
+  for (const [width, height] of [[1280, 800], [390, 844], [320, 568]]) {
+    const phone = width <= 600;
     const page = await browser.newPage({
       viewport: { width, height }, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce',
     });
@@ -51,7 +51,24 @@ export async function checkAtlas(browser, url) {
         boxes.slice(i + 1).every((b) => b.left >= a.right || b.right <= a.left || b.top >= a.bottom || b.bottom <= a.top));
     });
     assert.ok(fit, 'Non-overlapping controls at ' + width);
-    if (phone) await page.tap('#layers > summary');
+    assert.equal(await page.evaluate(() => window.__worldGlobe.globe.controls().autoRotate), false);
+    if (phone) {
+      const frame = await page.evaluate(() => {
+        const globe = window.__worldGlobe.globe;
+        const camera = globe.camera();
+        const box = globe.renderer().domElement.getBoundingClientRect();
+        // Project the sphere's silhouette with the current perspective camera.
+        const distance = camera.position.length() / globe.getGlobeRadius();
+        const radius = box.height / (2 * Math.tan(camera.fov * Math.PI / 360) * Math.sqrt(distance ** 2 - 1));
+        const mid = box.top + box.height / 2;
+        return {
+          above: mid - radius - document.querySelector('#search').getBoundingClientRect().bottom,
+          below: document.querySelector('#zoom').getBoundingClientRect().top - mid - radius,
+        };
+      });
+      assert.ok(frame.above >= 0 && frame.below >= 0, 'Globe clears controls at ' + width + ' ' + JSON.stringify(frame));
+      await page.tap('#layers > summary');
+    }
     assert.ok(await page.isVisible('#view'));
     await page.press('#layers > summary', 'Enter');
     assert.ok(await page.isHidden('#view'));

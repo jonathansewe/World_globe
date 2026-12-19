@@ -1,18 +1,17 @@
+import { checkRelease } from './release.mjs';
 // Browser smoke test (M1 onwards). Starts a local server on public/, opens the page in
 // headless Chromium and checks the globe, the panel, the phone layout and the WebGL fallback.
 // Usage: node tests/smoke.mjs
 
-import { spawn } from 'node:child_process';
+import { startServer } from './server.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkNewsPanel } from './news-panel.mjs';
 import { chromium } from 'playwright';
 import { checkAtlas } from './atlas.mjs';
 import { checkPlayback } from './playback.mjs';
 
-const PORT = 8123;
-const URL = `http://localhost:${PORT}/`;
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '-d', 'public'], { stdio: 'ignore' });
-await new Promise((r) => setTimeout(r, 800));
+const server = await startServer();
+const URL = server.url;
 
 const results = [];
 // Include failed expectations in the check annotations, so the cause is
@@ -639,6 +638,7 @@ try {
 
   await checkPlayback(newPage, URL);
   await checkAtlas(browser, URL);
+  await checkRelease(newPage, URL);
 
   // WebGL disabled
   const ctx = await browser.newContext();
@@ -649,7 +649,7 @@ try {
   check('WebGL off: fallback message shown', await noGl.locator('#fallback').isVisible());
 } finally {
   await browser.close();
-  server.kill();
+  server.stop();
 }
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? '  (' + r.detail + ')' : ''}`);

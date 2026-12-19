@@ -85,3 +85,15 @@ Stack review 08 at e89b503c1100c800d9eb770247a8bacdded84473 on claude/atlas-revi
 node scripts/build-lessons.mjs, npm run validate and 55 unit checks passed. Chromium exercised the queue, next, remove, add and Escape, with zero external requests. Source playback and rights to rehost are unverified. Next release checks.
 
 Stack review 09 at a3e30a092ac571d21d2e36152f6a6416f982dc65 on claude/atlas-review-08-climate. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 55. Remote checks and independent review remain open.
+
+### 10 Verify shared views and isolate browser test servers by checkout · ed4b59280f57aaccc3573e4a1660d301d7d6c4e1
+
+Blocked by the #39 Workers preview and independent review for f07c2785f1aa5fd7d0c2cabd894c9a3475b05bb8. GitHub run 49744078619 passed both jobs on that SHA. CI and preview remain outstanding for all follow-ups. This local tree predates f07c278 diagnostics and the separately tested batch 2 data correction at 0288181. Reconcile both when preparing sequential PRs, then rerun on each exact revision.
+
+A first npm test reached another checkout on port 8123 and timed out waiting for the era control. Discarded that run and added unique loopback ports plus a regression test. node --check passed for source, script and test modules. npm run validate passed at 0.73 MB gzipped. Removing the lesson cache rule in a temporary copy failed validation as expected. npm run test:unit passed 57/57. PLAYWRIGHT_BROWSERS_PATH=/tmp/atlas-pw npm test passed 91 checks at the isolated public root, including 1280, 390 and 320 widths. Software WebGL cached map change 435 ms, slider on 135444 ms vs off 142812 ms over 51 steps. npm run test:memory on the verified checkout before port isolation measured −11.6 MB JS heap change over ten traversals (limit 50 MB). Ten static layout samples and twelve CSS colour samples (lowest 9.76:1) passed. No composited contrast audit, Lighthouse, physical iPhone, GPU memory, production change or deployment smoke. News provider edge cases and live TV used fixtures. Next inspect Cloudflare failure and complete independent review before any merge.
+
+### 10 Keep the globe clear of Search on short phone screens · 9b8560daa5d3d64197e21bfb09fd9621787b177d
+
+The earlier non-overlap check considered controls only. The saved 320×568 image showed part of the globe under Search. Resize now reserves room for the header and zoom buttons. Both phone tests measure the projected globe silhouette against those controls. node --check, npm run validate (0.73 MB), npm run test:unit (57) and node tests/atlas.mjs http://127.0.0.1:8789/ passed at 1280, 390 and 320. See the updated 320 screenshot. Real iPhone, Workers preview and independent review remain open. Next run each focused PR against its then-current base.
+
+Stack review 10 at 02f15b58929f26d29d2d36f2487889359a4885b3 on claude/atlas-review-09-classroom. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 57. Remote checks and independent review remain open.

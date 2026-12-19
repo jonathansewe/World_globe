@@ -116,6 +116,12 @@ async function readExisting(key) {
   }
 }
 
+// A confirmed empty window supersedes yesterday's results in the UI. Keep
+// yesterday's usable file on disk so an empty response cannot destroy it.
+export function shouldRetain(articles, prior) {
+  return articles.length === 0 && prior?.articles?.length > 0;
+}
+
 async function save(name, value) {
   const path = join(OUT_DIR, name + '.json');
   await writeFile(path + '.tmp', JSON.stringify(value, null, 1) + '\n');
@@ -132,15 +138,17 @@ async function main() {
   const fetched = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const prior = await readExisting('index');
   const index = {
+    ...(only.length ? prior : {}),
     source: 'The GDELT Project, DOC 2.0 API',
     url: 'https://www.gdeltproject.org/',
     terms: 'Free for any use; citation of the GDELT Project and a link to gdeltproject.org required.',
     meaning: 'Recent articles from news outlets based in each country (GDELT sourcecountry), last 24 hours.',
     fetched,
-    counts: {},
-    noCode: {},
+    counts: only.length ? { ...prior?.counts } : {},
+    noCode: only.length ? { ...prior?.noCode } : {},
     failed: { ...prior?.failed },
     attempts: { ...prior?.attempts },
+    emptyAt: { ...prior?.emptyAt },
   };
 
   let lastRequest = 0;
@@ -178,7 +186,7 @@ async function main() {
     else index.noCode[key] = `GDELT has no separate country code for ${c.name}`;
   }
   const fetchedAt = {};
-  for (const key of withCodes) fetchedAt[key] = (await readExisting(key))?.fetched;
+  for (const key of withCodes) fetchedAt[key] = index.emptyAt[key] ?? (await readExisting(key))?.fetched;
   const queue = stalestFirst(withCodes, fetchedAt);
 
   let attempted = 0;
@@ -196,7 +204,12 @@ async function main() {
       for (const code of codes) lists.push(await throttled(code));
       const articles = cleanArticles(lists);
       const checkedAt = new Date().toISOString();
-      await save(key, { key, codes, fetched: checkedAt, checkedAt, articles });
+      if (shouldRetain(articles, await readExisting(key))) {
+        index.emptyAt[key] = checkedAt;
+      } else {
+        await save(key, { key, codes, fetched: checkedAt, checkedAt, articles });
+        delete index.emptyAt[key];
+      }
       index.attempts[key] = checkedAt;
       delete index.failed[key];
       done++;
@@ -214,9 +227,9 @@ async function main() {
   // The index describes the files on disk (older ones from earlier runs included).
   for (const key of withCodes) {
     const f = await readExisting(key);
-    if (f) index.counts[key] = usableArticles(f.articles).length;
+    if (f) index.counts[key] = index.emptyAt[key] ? 0 : usableArticles(f.articles).length;
   }
-  if (!only.length) await save('index', index);
+  await save('index', index);
   const withNews = Object.values(index.counts).filter((n) => n > 0).length;
   console.log(`Done: ${done} countries refreshed this run (${Object.keys(index.failed).length} failed), ${Object.keys(index.counts).length} of ${withCodes.length} have a file, ${withNews} have articles, ${Object.keys(index.noCode).length} have no GDELT code.`);
 }
