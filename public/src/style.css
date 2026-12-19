@@ -290,3 +290,9 @@ footer a { font-size: 12px; display: flex; align-items: center; min-height: 36px
 #panel-codes { margin-top: 16px; font-size: 13px; }
 #panel-credit { margin: 6px 0; }
 #panel-close { z-index: 2; }
+#era-bar { display: flex; gap: 8px; justify-content: center; font-size: 13px; }
+#era-bar button { min-width: 60px; color: var(--gold); }
+#era-bar select { min-width: 0; max-width: 70%; }
+@media (max-width: 600px) {
+  #zoom { bottom: calc(248px + env(safe-area-inset-bottom)); }
+}
