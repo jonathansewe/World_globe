@@ -83,7 +83,8 @@ a { color: #8cc4ff; }
   border-radius: 8px;
 }
 
-#fallback { max-width: 34em; margin: 15vh auto 0; padding: 0 20px; }
+#fallback { max-width: 34em; max-height: calc(85vh - 52px - env(safe-area-inset-bottom)); overflow-y: auto; margin: 15vh auto 0; padding: 0 20px 8px; }
+#fallback a, #classroom a[href="teacher.html"] { display: inline-flex; align-items: center; min-height: 36px; }
 
 
 
@@ -339,4 +340,48 @@ dialog button { padding: 6px 14px; margin: 4px 0; }
   #layers[open] { width: 264px; }
   #zoom { right: 12px; }
   #panel { top: 68px; max-height: calc(100dvh - 84px); }
+}
+
+/* Standalone teacher sheet. The print layout needs neither ink-heavy backgrounds nor a canvas. */
+html.teacher, .teacher body { height: auto; overflow: visible; background: #0a1928; color-scheme: light; }
+.teacher body { padding: 0 18px 48px; font-size: 16px; line-height: 1.55; }
+.teacher nav, .teacher main { max-width: 52rem; margin: auto; }
+.teacher nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+.teacher nav a { text-decoration: none; padding: 10px 0; }
+.teacher #print-guide { background: var(--gold); color: #0a1928; padding: 10px 18px; font-weight: 650; }
+.teacher main { padding: clamp(20px, 5vw, 54px); background: #fcfaf3; color: #112a3d; border-top: 4px solid var(--gold); }
+.teacher .sheet-title { display: flow-root; }
+.teacher svg { float: right; margin: 0 0 8px 18px; color: #27596a; }
+.teacher strong, .teacher h2 span { color: #824407; font: 700 .78em system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.teacher h1, .teacher h2 { margin: .14em 0 .24em; font: 400 clamp(32px, 6vw, 52px)/1.1 Georgia, serif; }
+.teacher h2 { font-size: clamp(23px, 3.6vw, 29px); }
+.teacher h2 span { display: inline-block; width: 2.7em; margin-left: -2.7em; font-size: .6em; }
+.teacher p { margin: .5em 0; }
+.teacher article { border-top: 1px solid #a6b5b7; margin-top: 1.4em; padding: 1.2em 0 0 3em; break-inside: avoid; }
+.teacher .discussion { border-left: 3px solid #c18b40; margin: .85em 0; padding-left: .9em; }
+.teacher .discussion strong { margin-right: .45em; }
+.teacher main a, .teacher .credit { font-size: .88em; color: #18596b; overflow-wrap: anywhere; }
+.teacher main a:focus-visible { outline-color: #824407; }
+.teacher .credit { margin: 1.7em 0 0; border-top: 1px solid #a6b5b7; padding-top: 1em; }
+@media screen {
+  .teacher main a { display: inline-flex; align-items: center; min-height: 36px; max-width: 100%; }
+}
+@media screen and (max-width: 600px) {
+  .teacher body { padding: 0 8px 8px; }
+  .teacher nav { padding: 10px; }
+  .teacher svg { width: 65px; height: 55px; margin: 0; }
+  .teacher article { padding-left: 0; }
+  .teacher h2 span { width: auto; margin: 0 .7em 0 0; }
+}
+@media print {
+  html.teacher, .teacher body, .teacher main { margin: 0; padding: 0; max-width: none; background: white; color: black; border: 0; }
+  .teacher body { font: 12pt/1.32 Georgia, serif; }
+  .teacher nav { display: none; }
+  .teacher svg { height: 60pt; width: 72pt; }
+  .teacher h1 { font-size: 25pt; }
+  .teacher h2 { font-size: 16pt; }
+  .teacher article { margin-top: 10pt; padding-top: 8pt; }
+  .teacher .discussion, .teacher p { margin: 5pt 0; }
+  .teacher main a, .teacher .credit { font: 10pt system-ui, sans-serif; }
+  .teacher .credit { margin-top: 10pt; padding-top: 7pt; }
 }

@@ -52,6 +52,13 @@ export async function checkRelease(newPage, url) {
   await page.keyboard.press('Escape');
   await page.click('#open-classroom');
   await page.waitForSelector('#lesson-source');
+  const opened = page.waitForEvent('popup');
+  await page.screenshot({ path: 'test-results/classroom-guide.png' });
+  await page.click('#classroom a[href="teacher.html"]');
+  const sheet = await opened;
+  await sheet.waitForSelector('article .discussion');
+  assert.equal(await sheet.locator('article').count(), 3);
+  await sheet.close();
   await page.click('#next-lesson');
   await page.click('#lesson-tools summary');
   await page.click('#remove-lesson');

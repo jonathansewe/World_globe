@@ -32,7 +32,7 @@ export function setupClassroom(read, pause) {
     element('lesson-text').textContent = row.text;
     element('lesson-prompt').textContent = row.prompt;
     source.href = 'https://svs.gsfc.nasa.gov/' + encodeURIComponent(row.id) + '/';
-    source.textContent = 'Open NASA Scientific Visualization Studio #' + row.id + ' ↗';
+    source.textContent = 'Open NASA Scientific Visualization Studio #' + row.id + ' (new tab)';
   }
 
   element('open-classroom').onclick = async () => {

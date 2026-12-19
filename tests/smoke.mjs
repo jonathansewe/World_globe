@@ -1,3 +1,4 @@
+import { checkTeacher } from './teacher.mjs';
 import { checkTopicNavigation } from './topic-navigation.mjs';
 import { checkRelease } from './release.mjs';
 // Browser smoke test (M1 onwards). Starts a local server on public/, opens the page in
@@ -650,6 +651,7 @@ try {
   await noGl.goto(URL);
   await noGl.waitForTimeout(1500);
   check('WebGL off: fallback message shown', await noGl.locator('#fallback').isVisible());
+  await checkTeacher(noGl, URL, browser);
 } finally {
   await browser.close();
   server.stop();

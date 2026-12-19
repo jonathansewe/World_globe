@@ -324,6 +324,7 @@ Changed from assuming recent undated ends continue to showing the start year onl
 - [x] People examples. Three selected places with date windows. Chromium checked the last included trade year and first excluded year.
 - [x] Deep time and climate. Chromium opened both deep-time readings and checked the ozone gap. Nine topics total, with no ancient border reconstruction.
 - [x] Classroom. Chromium exercised three text lessons and optional NASA links. No hosting or playback clearance is claimed.
+  - [x] 2026-12-19 follow-up (2/2 local entry points). Provide the same readings, prompts and printable URLs without WebGL. Verify both entry points, keyboard printing, A4 and Letter output, and script-free reading in tests/release.mjs and tests/teacher.mjs.
 - [ ] Release. See HANDOFF.md for local validation and review gates. Preview, independent review, separate follow-up PRs and real-device testing remain outstanding.
 
 The checked entries describe local slices only. No earlier unfulfilled milestone or external verification has been closed.
