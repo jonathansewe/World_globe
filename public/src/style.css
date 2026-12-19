@@ -296,3 +296,7 @@ footer a { font-size: 12px; display: flex; align-items: center; min-height: 36px
 @media (max-width: 600px) {
   #zoom { bottom: calc(248px + env(safe-area-inset-bottom)); }
 }
+#topic-card { font-size: 14px; border-left: 2px solid #67fff2; padding-left: 12px; }
+#topic-title { font: 21px Georgia, serif; margin-bottom: 0; }
+#topic-status { color: #adedea; }
+#topic-card button { width: 100%; }

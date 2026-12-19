@@ -61,3 +61,9 @@ Before promotion carry #39 through #40, #41 through #42 and then this fix throug
 Validation and 52 unit checks passed. Chromium at / selected 1914, checked historical availability, toggled play and pause with Space, and forced a failed 600 map load with the present date restored. Full regression pending. Next Earth case studies.
 
 Stack review 05 at f74d21d37487df7b5a54084a429aa4a79945126d on claude/atlas-review-04-guide. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.
+
+### 06 Add a reusable source-checked case study loader and Earth examples · 39bea32863bcf8e7942c8619c573e8076f8f517a
+
+node scripts/build-topics.mjs, validation and 54 unit tests passed. Chromium at / jumped to each USGS year, checked the point and source links, then returned to the present and observed No data. Three selected events only. Next historical examples.
+
+Stack review 06 at 5ccf81a30ee4a441974afdc9d67a136e0c4bc0d0 on claude/atlas-review-05-time. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 54. Remote checks and independent review remain open.

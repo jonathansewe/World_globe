@@ -1,3 +1,4 @@
+import { setupTopics } from './topics.js';
 import { newsStatus, usableArticles } from './news.js';
 // Entry point: the globe, the country panel (M1), World Bank statistics (M2),
 // the historical borders time slider (M3), current leaders (M4) and news headlines (M5).
@@ -593,6 +594,7 @@ async function start() {
     const legend = $('legend');
     const sat = view !== 'flat';
     const parts = [];
+    if (globe.pointsData().length) parts.push(legendRow('Case study · approximate point', { background: '#67fff2' }));
     if (mode !== 'present') {
       parts.push(legendText('small', `Borders of ${mode}`));
       parts.push(legendText('small muted', 'Each colour is one ruling power. Land it controls, colonies included, shares its colour. Colours are picked from the ruler\'s name: they mean "same ruler", nothing else.'));
@@ -788,6 +790,7 @@ async function start() {
     status('');
     slider.value = String(y);
     displayed = y;
+    topics.sync();
     $('year-label').textContent = target === 'present' ? 'Present day' : String(y);
     $('year-input').value = String(y);
     slider.setAttribute('aria-valuetext', target === 'present' ? 'Present day' : `Year ${y}, showing borders of ${target}`);
@@ -1080,6 +1083,7 @@ async function start() {
     }
   }
 
+  const topics = setupTopics({ globe, read: getJSON, navigate, changeYear: setYear, year: () => displayed, refreshLegend: renderLegend });
   // ---- M6: country search and deep links (#country=DEU&year=1914) -------------------
   const searchTerms = Object.entries(countries).map(([key, c]) => ({
     key, name: fold(c.name), codes: [c.iso3, c.iso2, key].filter(Boolean).map(fold), alt: fold(c.nameFr),
