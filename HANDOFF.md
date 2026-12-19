@@ -80,6 +80,10 @@ Validation, 55 unit tests and root Chromium checks passed, including both era re
 
 Stack review 08 at e89b503c1100c800d9eb770247a8bacdded84473 on claude/atlas-review-07-people. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 55. Remote checks and independent review remain open.
 
+### Teacher guide • 2026-12-19 · 0a7650dacfb79a44dafda83f14a85adaac40c4e0
+
+Stacked on #50 (0b8fa17). Run node scripts/build-lessons.mjs to regenerate both outputs. Local npm run validate passed (242 features), npm run test:unit passed 65/65 and npm test passed 96 browser checks. Rechecked Classroom and the WebGL fallback after clarifying new-tab labels. Chromium printed one A4 and one Letter page with all readings, questions and source URLs. No media requests. Independent review, hosted preview and physical device checks remain open.
+
 ### 09 Queue three text lessons with optional NASA source links · 3e180b03bad49a28f63a00e2565b975f4e8d6b85
 
 node scripts/build-lessons.mjs, npm run validate and 55 unit checks passed. Chromium exercised the queue, next, remove, add and Escape, with zero external requests. Source playback and rights to rehost are unverified. Next release checks.
