@@ -345,3 +345,7 @@ Show this on the About page and in the footer:
 | Canals | [Panama Canal Authority](https://pancanal.com/en/panama-canal-turns-90/) | Opening in 1914. Panama City is near the Pacific entrance |
 | Urban rail | [London Transport Museum](https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/108) | Metropolitan Railway opening in 1863 |
 | Climate agreements | [UN Climate Change](https://unfccc.int/process-and-meetings/the-paris-agreement) | Adoption in Paris in 2015 through entry into force in 2016. This is a milestone window only |
+
+### TV closure check · 2026-12-19
+
+✅ The [pinned iptv-org channel register](https://github.com/iptv-org/database/blob/79dbe4b50b25768252b6172a56070db228a8811a/data/channels.csv) records 2026-09-16 as the closure date of AESTV.ml (Mali). The combined draft omits this single website listing. The other 1,634 entries are unchanged and passed `node scripts/check-tv.mjs data` with channels.csv and blocklist.csv from that revision. This check covers metadata. It does not certify broadcast availability or playback rights.
