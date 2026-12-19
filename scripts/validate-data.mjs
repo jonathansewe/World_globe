@@ -2,6 +2,7 @@
 // Usage: node scripts/validate-data.mjs
 
 import { readFile, readdir } from 'node:fs/promises';
+import { usableArticles } from '../public/src/news.js';
 import { gzipSync } from 'node:zlib';
 import { isInverted } from './lib/rewind.mjs';
 import { UN_MEMBERS } from './lib/un-members.mjs';
@@ -117,11 +118,26 @@ if (newsIndex) {
     check(countries[key], `news for unknown country key ${key}`);
     let f;
     try { f = JSON.parse(await readFile(`public/data/news/${key}.json`, 'utf8')); } catch { check(false, `news/${key}.json missing`); continue; }
-    check(f.articles.length <= 20, `news/${key}.json has ${f.articles.length} articles (max 20)`);
-    for (const a of f.articles) {
-      check(a.title && /^https?:\/\//.test(a.url) && !Number.isNaN(Date.parse(a.seen)), `news/${key}.json: bad article ${JSON.stringify(a).slice(0, 120)}`);
+    if (!Array.isArray(f?.articles) || f.key !== key) {
+      check(false, `news/${key}.json: invalid snapshot`);
+      continue;
     }
-    check(new Set(f.articles.map((a) => a.url)).size === f.articles.length, `news/${key}.json has duplicate URLs`);
+    const usable = usableArticles(f.articles);
+    check(f.articles.length <= 20, `news/${key}.json has ${f.articles.length} articles (max 20)`);
+    check(newsIndex.counts[key] === (newsIndex.emptyAt?.[key] ? 0 : usable.length),
+      `news/${key}.json: count disagrees with usable headlines`);
+    if (f.checkedAt) check(usable.length === f.articles.length, `news/${key}.json: unusable article in new snapshot`);
+    else if (usable.length !== f.articles.length) {
+      // Preserve the old archive integrity checks. Only pre-checkedAt files
+      // may keep historical HTTP rows, which never count or render.
+      for (const a of f.articles) {
+        if (usable.includes(a)) continue;
+        check(typeof a?.title === 'string' && a.title.trim() && /^http:\/\//i.test(a.url) &&
+          Number.isFinite(Date.parse(a.seen)), `news/${key}.json: malformed legacy row`);
+      }
+      console.warn(`Legacy news/${key}.json: skipped ${f.articles.length - usable.length} unusable row(s)`);
+    }
+    check(new Set(f.articles.map((a) => a?.url)).size === f.articles.length, `news/${key}.json has duplicate URLs`);
   }
 }
 

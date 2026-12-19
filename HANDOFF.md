@@ -27,3 +27,17 @@ node scripts/review-wars.mjs --write generated 1,250 records in 15 files from tw
 Follow-up on 2026-12-16. node scripts/review-wars.mjs --write produced 1,253 unique records. npm run validate passed at 0.70 MB and npm run test:unit passed 50. Chromium at the root showed exactly one matching directory entry for each 1899, 1900, 1901, 1931 and 1974 test. See DATA_SOURCES.md 12a for differing date ranges. Remaining exclusions need independent review. Reconcile this follow-up before promoting later batches.
 
 Stack review 02 at b3139e20f393ad9383eeec40ff74d65e58a1f457 on claude/atlas-01-frame. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 50. Remote checks and independent review remain open.
+
+### 03 Review follow-up · 28cd33169d2012071fc30b4118ac71739cd49d24
+
+The collector, saved counts and panel now share one HTTPS article rule. Mixed responses keep valid rows. All-invalid nonempty responses fail without replacing the last snapshot. An offline collector fixture verified the previous file was byte-identical after that failure and a genuine empty result recorded a new check.
+
+The new regression cases failed before the fix. The initial validator caught CHN counting one HTTP link. `node scripts/recount-news.mjs` changed only that count from 20 to 19 and a second run changed nothing. `npm run validate` passed (0.70 MB), `npm run test:unit` passed 55 and syntax checks passed. Chromium at / passed Search with mixed, legacy unusable and fresh empty fixtures without URL.canParse. A 390×844 emulation displayed all 19 HTTPS links from the saved CHN file. No live collection or physical phone test.
+
+Full browser and remote check outcomes go in #41. Keep the preview and independent review gates. Reconcile downstream heads before promotion, keeping both the release branch's emptyAt override and the filtered count, then retest.
+
+### 03 Separate stale, failed and missing outlet snapshots · a029239f6c5b8b2fd1056d0aa78bebdb399296b9
+
+npm run validate and npm run test:unit passed (52). Playwright at / confirmed Germany failed, Aruba stale empty, Japan absent and Albania retained articles with run time. Fixture tests cover exact successful times and invalid GDELT shapes. Live provider and CI pending. Next country guide.
+
+Stack review 03 at 1bba92a12c5518864fee7dfc400da322a7d083f6 on claude/atlas-review-02-wars. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 52. Remote checks and independent review remain open.
