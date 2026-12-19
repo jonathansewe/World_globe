@@ -37,6 +37,48 @@
       "text": "The 1964 Alaska earthquake had a magnitude of 9.2. This historical estimate locates its epicentre. Shaking extended beyond the dot.",
       "credit": "USGS earthquake table",
       "url": "https://earthquake.usgs.gov/data/sign_eqs.pdf#page=3"
+    },
+    {
+      "id": "migration",
+      "theme": "Migration",
+      "title": "A new home in Chicago",
+      "start": 1916,
+      "end": 1970,
+      "ne": 1159151491,
+      "text": "Black Americans moved from the South to cities including Chicago during the Great Migration. The park service uses this approximate span. The point shows one destination.",
+      "credit": "National Park Service · Bronzeville",
+      "url": "https://home.nps.gov/places/bronzeville-black-metropolis-national-heritage-area.htm",
+      "lng": -87.635237,
+      "lat": 41.847961,
+      "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+    },
+    {
+      "id": "cities",
+      "theme": "Cities",
+      "title": "Building Brasília",
+      "start": 1956,
+      "end": 1960,
+      "ne": 1159151443,
+      "text": "Brazil built a new inland capital around two intersecting axes. The dates mark the initial construction period. The dot shows the modern city centre.",
+      "credit": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/445/",
+      "lng": -47.917998,
+      "lat": -15.781394,
+      "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+    },
+    {
+      "id": "trade",
+      "theme": "Trade routes",
+      "title": "The Santa Fe Trail",
+      "start": 1821,
+      "end": 1880,
+      "ne": 1159150485,
+      "text": "Caravans connected Missouri with Santa Fe. The railway reached Santa Fe in 1880. This point marks the western terminus. The route changed over time.",
+      "credit": "National Park Service · trail map",
+      "url": "https://www.nps.gov/places/santa-fe-national-historic-trail.htm",
+      "lng": -105.937239,
+      "lat": 35.686929,
+      "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
     }
   ]
 }

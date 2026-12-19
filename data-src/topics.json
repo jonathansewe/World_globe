@@ -1,21 +1,81 @@
 [
   {
-    "id": "volcanoes", "theme": "Volcanoes", "title": "Mount St. Helens",
-    "start": 1980, "end": 1980, "lat": 46.20, "lng": -122.18,
+    "id": "volcanoes",
+    "theme": "Volcanoes",
+    "title": "Mount St. Helens",
+    "start": 1980,
+    "end": 1980,
+    "lat": 46.2,
+    "lng": -122.18,
     "text": "The 1980 eruption changed the shape of this Washington volcano. The dot locates the volcano, not the area affected.",
-    "credit": "USGS volcano report", "url": "https://pubs.usgs.gov/of/1990/0651/report.pdf#page=85"
+    "credit": "USGS volcano report",
+    "url": "https://pubs.usgs.gov/of/1990/0651/report.pdf#page=85"
   },
   {
-    "id": "tectonics", "theme": "Plate tectonics", "title": "The San Andreas Fault",
-    "start": 1906, "end": 1906, "lat": 37.75, "lng": -122.55,
+    "id": "tectonics",
+    "theme": "Plate tectonics",
+    "title": "The San Andreas Fault",
+    "start": 1906,
+    "end": 1906,
+    "lat": 37.75,
+    "lng": -122.55,
     "text": "The Pacific Plate moves northwest relative to North America. The dot marks the 1906 earthquake epicentre near San Francisco, one point along this long boundary.",
-    "credit": "USGS fault guide", "url": "https://pubs.usgs.gov/gip/earthq3/safaultgip.html",
+    "credit": "USGS fault guide",
+    "url": "https://pubs.usgs.gov/gip/earthq3/safaultgip.html",
     "location": "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem16957905/origin/detail"
   },
   {
-    "id": "earthquakes", "theme": "Earthquakes", "title": "Prince William Sound",
-    "start": 1964, "end": 1964, "lat": 61.02, "lng": -147.65,
+    "id": "earthquakes",
+    "theme": "Earthquakes",
+    "title": "Prince William Sound",
+    "start": 1964,
+    "end": 1964,
+    "lat": 61.02,
+    "lng": -147.65,
     "text": "The 1964 Alaska earthquake had a magnitude of 9.2. This historical estimate locates its epicentre. Shaking extended beyond the dot.",
-    "credit": "USGS earthquake table", "url": "https://earthquake.usgs.gov/data/sign_eqs.pdf#page=3"
+    "credit": "USGS earthquake table",
+    "url": "https://earthquake.usgs.gov/data/sign_eqs.pdf#page=3"
+  },
+  {
+    "id": "migration",
+    "theme": "Migration",
+    "title": "A new home in Chicago",
+    "start": 1916,
+    "end": 1970,
+    "ne": 1159151491,
+    "text": "Black Americans moved from the South to cities including Chicago during the Great Migration. The park service uses this approximate span. The point shows one destination.",
+    "credit": "National Park Service · Bronzeville",
+    "url": "https://home.nps.gov/places/bronzeville-black-metropolis-national-heritage-area.htm",
+    "lng": -87.635237,
+    "lat": 41.847961,
+    "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+  },
+  {
+    "id": "cities",
+    "theme": "Cities",
+    "title": "Building Brasília",
+    "start": 1956,
+    "end": 1960,
+    "ne": 1159151443,
+    "text": "Brazil built a new inland capital around two intersecting axes. The dates mark the initial construction period. The dot shows the modern city centre.",
+    "credit": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/445/",
+    "lng": -47.917998,
+    "lat": -15.781394,
+    "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+  },
+  {
+    "id": "trade",
+    "theme": "Trade routes",
+    "title": "The Santa Fe Trail",
+    "start": 1821,
+    "end": 1880,
+    "ne": 1159150485,
+    "text": "Caravans connected Missouri with Santa Fe. The railway reached Santa Fe in 1880. This point marks the western terminus. The route changed over time.",
+    "credit": "National Park Service · trail map",
+    "url": "https://www.nps.gov/places/santa-fe-national-historic-trail.htm",
+    "lng": -105.937239,
+    "lat": 35.686929,
+    "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
   }
 ]
