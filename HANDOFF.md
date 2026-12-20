@@ -68,6 +68,10 @@ node scripts/build-topics.mjs, validation and 54 unit tests passed. Chromium at 
 
 Stack review 06 at 5ccf81a30ee4a441974afdc9d67a136e0c4bc0d0 on claude/atlas-review-05-time. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 54. Remote checks and independent review remain open.
 
+### Environment and society • 2026-12-20 · 6434664fc6c79d9c3b972eb1a21fc9d1f55c4682
+
+Stacked on #50 (0b8fa17). All 17 Natural Earth anchors and 46 historical NASA maxima matched. NOAA and NASA separately report the 2026 peak. Local npm run validate passed, npm run test:unit passed 64/64 and npm test passed 95 browser checks. The footer overlap reproduced before the fix. Confirmed rendered Rio evidence and four shared links including the 1995 gap. The Stockholm source was checked via indexed UN text only. Review the open host and physical-device gates. Preserve newer news on main when integrating.
+
 ### 07 Map selected migration, city and trade history with date limits · fc79c21cb606b4c20a22ad340c266d574a6e59ed
 
 Ran node scripts/build-topics.mjs, validation and 54 unit checks. Chromium at / checked all three starts, inclusive 1880 trade terminus and 1881 out of range. Locations use Natural Earth city points. No speculative routes. Next deep time.
