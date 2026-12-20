@@ -26,6 +26,7 @@ After changing curated inputs, run `node scripts/build-topics.mjs` or `node scri
 |---|---|
 | [DATA_SOURCES.md](DATA_SOURCES.md) | The data sources, each with URL, license, update frequency, CORS, limits and verified gotchas |
 | [PLAN.md](PLAN.md) | Architecture decisions, hosting setup, milestones M1–M9 and atlas acceptance checks, and the risk register |
+| [Atlas maintenance](docs/ATLAS-MAINTENANCE.md) | Read-only smoke checks, diagnosis, long-session profiling and reviewed rollback path |
 | [CLAUDE.md](CLAUDE.md) | Hard rules for AI assistants working in this repo |
 | [RULES.md](RULES.md) | The full rulebook: 342 numbered rules, each with a way to check it |
 | [LICENSE](LICENSE) | GPL-3.0 |

@@ -86,6 +86,10 @@ node scripts/build-lessons.mjs, npm run validate and 55 unit checks passed. Chro
 
 Stack review 09 at a3e30a092ac571d21d2e36152f6a6416f982dc65 on claude/atlas-review-08-climate. The patch includes the preceding review changes. npm run validate passed and npm run test:unit passed 55. Remote checks and independent review remain open.
 
+### Maintenance and rollback • 2026-12-20 · 941c0779ebe81a7cc884a8c19399eb8296a12edd
+
+Stacked on #50 (0b8fa17). Local node scripts/smoke-atlas.mjs and npm run validate passed. npm run test:unit passed 65/65. On Dec 19 node tests/atlas-session.mjs completed 14 cycles in 320 seconds with active SwiftShader rendering. Post-GC heap rose 25.08 to 26.33 MiB. All samples had one document, 1,949 nodes and 90 listeners. Follow docs/ATLAS-MAINTENANCE.md for the review-only rollback path. No live check against this unpublished version. Physical device, hosted preview and independent review remain open.
+
 ### 10 Verify shared views and isolate browser test servers by checkout · ed4b59280f57aaccc3573e4a1660d301d7d6c4e1
 
 Blocked by the #39 Workers preview and independent review for f07c2785f1aa5fd7d0c2cabd894c9a3475b05bb8. GitHub run 49744078619 passed both jobs on that SHA. CI and preview remain outstanding for all follow-ups. This local tree predates f07c278 diagnostics and the separately tested batch 2 data correction at 0288181. Reconcile both when preparing sequential PRs, then rerun on each exact revision.
