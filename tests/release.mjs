@@ -16,14 +16,39 @@ export async function checkRelease(newPage, url) {
   await page.waitForFunction(() => document.querySelector('#year-label').textContent !== '1914');
   await page.press('#play', 'Space');
   assert.equal(await page.textContent('#play'), 'Play');
+  await page.uncheck('#wars-toggle');
   for (const [id, year] of Object.entries({ volcanoes: 1980, tectonics: 1906, earthquakes: 1964,
     migration: 1916, cities: 1956, trade: 1821, learning: 1401, rail: 1863, suffrage: 1893,
     canals: 1914, tsunamis: 2004, hurricanes: 2005, agreements: 2015, drought: 2018,
-    air: 2021, heat: 2023, rivers: 2022, ozone: 1979 })) {
+    air: 2021, heat: 2023, rivers: 2022, pollution: 1972, biodiversity: 1992, preparedness: 2015, ozone: 1979 })) {
     await page.selectOption('#topic', id);
     await page.waitForFunction((y) => Number(document.querySelector('#year-label').textContent) === y, year);
     assert.match(await page.innerText('#topic-status'), /Cyan/);
     assert.equal(await page.evaluate(() => window.__worldGlobe.globe.pointsData()[0]?.id), id);
+    if (['pollution', 'biodiversity', 'preparedness'].includes(id)) {
+      assert.match(await page.innerText('#topic-story'), /\?$/);
+      assert.equal(await page.locator('#topic-source a').count(), 2);
+      assert.ok(page.url().includes('topic=' + id));
+      if (id === 'biodiversity') {
+        const layers = await page.locator('#layers').boundingBox();
+        const footer = await page.locator('footer').boundingBox();
+        assert.ok(layers.y + layers.height <= footer.y, 'Topic controls must clear the footer');
+        // Resume the paused smoke renderer so the evidence includes the actual map.
+        await page.evaluate(async () => {
+          const globe = window.__worldGlobe.globe;
+          globe.resumeAnimation();
+          for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+          globe.pauseAnimation();
+        });
+        await page.screenshot({ path: 'test-results/biodiversity.png', timeout: 60000 });
+        await page.click('#year-plus');
+        await page.waitForFunction(() => document.querySelector('#year-label').textContent === '1993');
+        assert.equal(await page.evaluate(() => window.__worldGlobe.globe.pointsData()[0]?.id), id);
+      }
+      await page.click('#year-plus');
+      await page.waitForFunction(() => document.querySelector('#topic-status').textContent.includes('No data'));
+      assert.equal(await page.evaluate(() => window.__worldGlobe.globe.pointsData().length), 0);
+    }
     if (id === 'rivers') {
       assert.match(await page.innerText('#measurement'), /8 Oct 2022 · 19.59 m/);
       await page.click('#year-plus');
@@ -34,6 +59,15 @@ export async function checkRelease(newPage, url) {
     }
     assert.match(await page.locator('#topic-source a').first().getAttribute('href'), /^https:/);
   }
+  const sources = page.locator('#topic-source a');
+  assert.equal(await sources.first().getAttribute('href'), 'https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html');
+  assert.equal(await sources.nth(1).getAttribute('href'),
+    'https://www.noaa.gov/news-release/noaa-nasa-release-measurements-of-2026-ozone-hole');
+  await page.fill('#year-input', '2026');
+  await page.press('#year-input', 'Enter');
+  await page.waitForFunction(() => document.querySelector('#measurement').textContent.includes('18 September 2026'));
+  assert.match(await page.innerText('#measurement'), /Daily peak · 27.1 million km²/);
+  assert.match(await page.innerText('#topic-story'), /average was about 25 million km².*1995/);
   await page.fill('#year-input', '1995');
   await page.press('#year-input', 'Enter');
   await page.waitForFunction(() => document.querySelector('#topic-status').textContent.includes('No data'));
@@ -89,5 +123,5 @@ export async function checkRelease(newPage, url) {
   assert.equal(await phone.inputValue('#topic'), 'rivers');
   await phone.close();
   console.log('PASS  Phone selects the Rio Negro, compares samples and restores the shared year');
-  console.log('PASS  Shared views, time controls, failed jumps, twenty topics and classroom queue');
+  console.log('PASS  Shared views, time controls, failed jumps, 23 topics and classroom queue');
 }

@@ -3,4 +3,4 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { validateTopics } from '../public/src/topics.js';
 const topics = validateTopics(JSON.parse(await readFile('data-src/topics.json')));
-await writeFile('public/data/topics.json', JSON.stringify({ reviewed: '2026-12-16', topics }, null, 2) + '\n');
+await writeFile('public/data/topics.json', JSON.stringify({ reviewed: '2026-12-20', topics }, null, 2) + '\n');

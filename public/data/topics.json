@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-16",
+  "reviewed": "2026-12-20",
   "topics": [
     {
       "id": "volcanoes",
@@ -103,11 +103,11 @@
       "theme": "Antarctic ozone",
       "title": "Ozone hole area",
       "start": 1979,
-      "end": 2025,
+      "end": 2026,
       "lat": -90,
       "lng": 0,
-      "text": "Compare annual maximum areas with the time slider. The dot marks the South Pole for orientation. It does not represent the hole’s size or shape.",
-      "credit": "NASA Ozone Watch",
+      "text": "Compare the largest daily area each year. The 18 September 2026 peak was 27.1 million km². The 7 September to 13 October average was about 25 million km². NASA has no data for 1995. The dot marks the South Pole for orientation.",
+      "credit": "NASA Ozone Watch · 1979–2025",
       "url": "https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html",
       "observations": {
         "1979": 1.1,
@@ -155,9 +155,15 @@
         "2022": 26.5,
         "2023": 26,
         "2024": 22.4,
-        "2025": 22.9
+        "2025": 22.9,
+        "2026": 27.1
       },
-      "unit": "million km²"
+      "unit": "million km²",
+      "supplement": {
+        "date": "2026-09-18",
+        "credit": "NOAA and NASA · 2026",
+        "url": "https://www.noaa.gov/news-release/noaa-nasa-release-measurements-of-2026-ozone-hole"
+      }
     },
     {
       "id": "tsunamis",
@@ -168,8 +174,8 @@
       "ne": 1159149763,
       "place": "Banda Aceh",
       "text": "The Indian Ocean tsunami reached coastal villages near Banda Aceh in 2004. The city marks the region where the waves came ashore. The earthquake began offshore.",
-      "credit": "NOAA · Tsunamis",
-      "url": "https://www.noaa.gov/explainers/science-behind-tsunamis",
+      "credit": "NOAA · 2004 Indian Ocean tsunami",
+      "url": "https://www.noaa.gov/jetstream/2004tsu_max",
       "lng": 95.320011,
       "lat": 5.549983,
       "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
@@ -331,6 +337,51 @@
       "url": "https://unfccc.int/process-and-meetings/the-paris-agreement",
       "lng": 2.352992,
       "lat": 48.858092,
+      "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+    },
+    {
+      "id": "pollution",
+      "theme": "Pollution policy",
+      "title": "The Stockholm Declaration",
+      "start": 1972,
+      "end": 1972,
+      "place": "Stockholm",
+      "text": "In 1972, delegates in Stockholm adopted 26 principles on the environment. They linked economic growth with pollution and human well-being. If two towns share a river, how could they tell whether a new policy improved water quality downstream?",
+      "credit": "United Nations conference record",
+      "url": "https://www.un.org/en/conferences/environment/stockholm1972",
+      "ne": 1159151507,
+      "lng": 18.0663,
+      "lat": 59.324127,
+      "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+    },
+    {
+      "id": "biodiversity",
+      "theme": "Biodiversity",
+      "title": "A treaty for living things",
+      "start": 1992,
+      "end": 1993,
+      "place": "Rio de Janeiro",
+      "text": "The Convention on Biological Diversity opened for signature at the Rio Earth Summit in June 1992. It entered into force in December 1993. Why might a timeline of the same treaty show two different years?",
+      "credit": "Convention on Biological Diversity",
+      "url": "https://www.cbd.int/history",
+      "ne": 1159151619,
+      "lng": -43.212117,
+      "lat": -22.907308,
+      "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+    },
+    {
+      "id": "preparedness",
+      "theme": "Disaster preparedness",
+      "title": "Planning ahead in Sendai",
+      "start": 2015,
+      "end": 2015,
+      "place": "Sendai",
+      "text": "In 2015, delegates in Sendai adopted a framework for reducing disaster risk. Its priorities include understanding risk and preparing for emergencies. How could a flood map help a town choose where to build a new school?",
+      "credit": "UN Office for Disaster Risk Reduction",
+      "url": "https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030",
+      "ne": 1159149971,
+      "lng": 140.869667,
+      "lat": 38.268441,
       "location": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
     }
   ]

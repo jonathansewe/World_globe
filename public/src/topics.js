@@ -1,5 +1,14 @@
 // Case studies are local snapshots. Load them only when the visitor asks.
 function validMeasurements(row) {
+  const extra = row.supplement;
+  if (row.id === 'ozone' && row.end > 2025 && !extra) return false;
+  if (extra !== undefined) {
+    if (!extra || typeof extra.credit !== 'string' || !extra.credit.trim() ||
+        typeof extra.url !== 'string' || !extra.url.startsWith('https://') ||
+        typeof extra.date !== 'string' || !extra.date.startsWith(row.end + '-') ||
+        !Number.isFinite(Date.parse(extra.date)) || new Date(extra.date).toISOString().slice(0, 10) !== extra.date ||
+        row.unit !== 'million km²' || !Number.isFinite(row.observations?.[row.end])) return false;
+  }
   if (!('observations' in row)) return !('unit' in row || 'dates' in row);
   const { observations, dates, unit } = row;
   const pointSample = unit === 'm';
@@ -20,6 +29,11 @@ function validMeasurements(row) {
 export function observationLabel(row, year) {
   const value = row?.observations?.[year];
   if (value === undefined) return '';
+  const peak = row.supplement;
+  if (peak && Number(year) === row.end) {
+    const day = new Date(peak.date).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    return day + ' · Daily peak · ' + value.toFixed(1) + ' ' + row.unit;
+  }
   const date = row.dates?.[year];
   const label = date ? new Date(date).toLocaleDateString('en-GB',
     { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }) : year + ' maximum';
@@ -28,7 +42,7 @@ export function observationLabel(row, year) {
 
 function validCoverage(row) {
   if (row.age) return typeof row.age === 'string' && Boolean(row.age.trim()) &&
-    ['start', 'end', 'lat', 'lng', 'observations', 'unit', 'dates'].every((field) => !(field in row));
+    ['start', 'end', 'lat', 'lng', 'observations', 'unit', 'dates', 'supplement'].every((field) => !(field in row));
   return Number.isInteger(row.start) && Number.isInteger(row.end) && row.start <= row.end &&
     Number.isFinite(row.lat) && Math.abs(row.lat) <= 90 && Number.isFinite(row.lng) && Math.abs(row.lng) <= 180 &&
     (!('ne' in row) || (Number.isSafeInteger(row.ne) && row.ne > 0 && Boolean(row.location))) &&
@@ -43,7 +57,7 @@ export function validateTopics(rows) {
     if (text.some((key) => typeof row?.[key] !== 'string' || !row[key].trim()) ||
         !/^[a-z-]+$/.test(row.id) || ids.has(row.id) ||
         !validCoverage(row) ||
-        [row.url, row.location].filter(Boolean).some((url) => !URL.canParse(url) || new URL(url).protocol !== 'https:')) {
+        [row.url, row.location, row.supplement?.url].filter(Boolean).some((url) => !URL.canParse(url) || new URL(url).protocol !== 'https:')) {
       throw Error('Invalid or duplicate atlas topic ' + row?.id);
     }
     ids.add(row.id);
@@ -88,7 +102,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
   }
   function credit(label, url) {
     const link = document.createElement('a');
-    link.textContent = label + ' ↗';
+    link.textContent = label + ' (new tab)';
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -135,6 +149,7 @@ export function setupTopics({ globe, read, navigate, changeYear, year, refreshLe
       byId('topic-story').textContent = r.text;
       const links = byId('topic-source');
       links.replaceChildren(credit(r.credit, r.url));
+      if (r.supplement) links.append(' · ', credit(r.supplement.credit, r.supplement.url));
       if (r.location) links.append(' · ', credit(r.place ? r.place + ' location' : 'Location', r.location));
       byId('topic-jump').textContent = 'Show ' + r.start + (r.start === r.end ? '' : '–' + r.end);
       sync();
