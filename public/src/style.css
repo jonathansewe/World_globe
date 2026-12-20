@@ -224,7 +224,7 @@ svg, #year-label { color: var(--gold); }
 #search input::placeholder { color: #bbc9d4; }
 #search button { background: var(--gold); color: #17202c; font-weight: 600; border-radius: 10px; }
 #search-msg { padding: 6px; overflow-wrap: anywhere; }
-#layers { left: 24px; top: 96px; width: min(264px, 28vw); max-height: calc(100dvh - 172px); overflow: auto; }
+#layers { left: 24px; top: 96px; width: min(264px, 28vw); max-height: calc(100dvh - 232px); overflow: auto; }
 #layers:not([open]) { width: 140px; }
 #layers > summary { padding: 13px 16px; gap: 10px; font-weight: 600; }
 #layers > summary::-webkit-details-marker { display: none; }

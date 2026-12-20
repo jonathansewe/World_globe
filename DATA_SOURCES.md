@@ -349,3 +349,21 @@ Show this on the About page and in the footer:
 ### TV closure check · 2026-12-19
 
 ✅ The [pinned iptv-org channel register](https://github.com/iptv-org/database/blob/79dbe4b50b25768252b6172a56070db228a8811a/data/channels.csv) records 2026-09-16 as the closure date of AESTV.ml (Mali). The combined draft omits this single website listing. The other 1,634 entries are unchanged and passed `node scripts/check-tv.mjs data` with channels.csv and blocklist.csv from that revision. This check covers metadata. It does not certify broadcast availability or playback rights.
+
+### 13d. Environment and society • 2026-12-19
+
+Three classroom questions use original wording and link to institutional records. The dated markers locate host cities. Their years describe milestones, with no claim about local pollution, species counts, hazard levels or the lifespan of each agreement. No third-party media, text extracts or logos are included.
+
+| Case | Primary record | What the date means |
+|---|---|---|
+| Pollution policy | [UN conference record](https://www.un.org/en/conferences/environment/stockholm1972) | 📄 Stockholm, 1972. The conference adopted a declaration with 26 principles. Checked the UN's indexed text. Direct page access was unavailable during review. |
+| Biodiversity | [Convention secretariat](https://www.cbd.int/history) | ✅ Rio de Janeiro, June 1992. The convention opened for signature. December 1993 marks entry into force. Rio remains the summit reference point. |
+| Disaster preparedness | [United Nations Office for Disaster Risk Reduction](https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030) | ✅ Adoption in Sendai in 2015. The record lists risk knowledge and preparedness among four priorities. |
+
+✅ The public-domain Natural Earth 5.1.2 file in §13a matched all 17 city IDs and coordinates in the catalog, including Stockholm 1159151507, Rio de Janeiro 1159151619 and Sendai 1159149971. Repeat the pinned-file check in §13c. Host city dots are approximate modern references.
+
+### 13e. Ozone extent and tsunami attribution • 2026-12-20
+
+✅ The [NASA annual table](https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html) supplies 46 annual maxima of daily extent for 1979–2025, with no 1995 value. Its last listed maximum is 22.9 million km² in 2025. The [NOAA and NASA report](https://www.noaa.gov/news-release/noaa-nasa-release-measurements-of-2026-ozone-hole) separately supplies the **18 September 2026 daily peak of 27.1 million km²**. The 7 September to 13 October average was about 25 million km². Only the daily peak joins the plotted series. Keep the supplemental date and credit paired with the endpoint. Review both records before extending it again.
+
+✅ [NOAA’s 2004 Indian Ocean tsunami account](https://www.noaa.gov/jetstream/2004tsu_max) directly identifies Banda Aceh. It replaces the general explainer in the case card. These entries use facts and links only. No images, agency text or other media are reproduced.

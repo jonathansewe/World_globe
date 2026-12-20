@@ -335,3 +335,11 @@ The first nine topics remain the baseline from batch 8. The requested follow-up 
 - [x] Verify natural place references with the pinned source file and check the menu against the generated JSON. See DATA_SOURCES.md §13c and tests/topics.test.mjs.
 - [x] Exercise all eighteen dated map entries and both readings at the public root in Chromium. Verify measurement units, missing intervals and year changes. See tests/release.mjs and HANDOFF.md.
 - [ ] Establish preview success, independent review and real device performance before release.
+
+### Batch 7 editorial follow-up • 2026-12-20 (3/3 local checks)
+
+Add three environment and society questions to the existing case-study menu, bringing the catalog to 21 mapped examples and two deep-time readings. The 20-case baseline above records the earlier slice.
+
+- [x] Check the sources, menu and city references with tests/topics.test.mjs and scripts/check-topic-places.mjs. See DATA_SOURCES.md §13d.
+- [x] Check each new date jump, question and attribution at the root and remove the dot after the last supported year.
+- [x] In tests/release.mjs, distinguish the 2026 daily ozone peak from the seasonal average, check both sources and revisit the 1995 gap. Check desktop footer clearance and capture the rendered globe.
