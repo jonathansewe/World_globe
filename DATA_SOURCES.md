@@ -289,3 +289,81 @@ Show this on the About page and in the footer:
 2. CORS on `api.worldbank.org` and `query.wikidata.org`. Only needed for the optional live refresh, since the build path doesn't depend on it.
 3. The accepted `sourcecountry:` value format (`GM`, `gm` or `germany`).
 4. GDELT JSONP support.
+
+### 12a. Conflict review, 2026-12-16
+
+✅ Compared 1,377 unique Wikidata IDs at 5ea096e with 1,253 at #38 (063f9a1). All 124 omissions are reported by `node scripts/review-wars.mjs` with both revisions available. The earlier filter used class ancestry for the extra conflicts. That rule can also remove whole wars and still admit battles through the war query. A sports rivalry (Q16950684) even survived both. Defer the ten identified false positives by ID. Keep the 68 separately curated records unchanged.
+
+📄 The first seven retained IDs in data-src/war-review.json link to museum, historical or government records and UN reporting. These sources support the broader conflicts. No prose, figures or locations were imported from them. The German Historical Institute and UN ESCWA name the Peasants’ War and 2012 Gaza war. ⚠️ Suez, the coalition conflict, the 1710 conflict and the two 2026 records have differing boundaries or labels. Retain them for review as armed conflicts under the existing wider rule. No independent date, endpoint, place or ongoing-status verification. The remaining omissions stay out of this slice pending further classification. A null end now displays only at the start year.
+
+📄 Follow-up on 2026-12-16 restores three more IDs. The [Correlates of War inter-state register](https://correlatesofwar.org/wp-content/uploads/Inter-StateWarsList.pdf) by Meredith Reid Sarkees supports classifying the Boxer Rebellion (82, Q150229), the Manchuria conflict (121, Q1551794) and Cyprus (184, Q1050999) as wars. [US State Department background](https://history.state.gov/milestones/1921-1936/mukden-incident) connects the 1931 start to Manchuria. ⚠️ These matches identify conflicts, not exact spans. The register uses 1900 and 1931–1933 for the first two. The atlas retains Wikidata’s 1899–1901 and 1931–1932. The separate 2003 Iraq invasion entry (227, Q107802) falls within the existing curated Iraq War. Only classification references were used. No register data files were imported.
+
+### GDELT headline links, 2026-12-16
+
+✅ Offline check of the saved files at 377dd23 found one historical HTTP link in CHN. Running `node scripts/recount-news.mjs` from the repository root corrected the count from 20 to 19 without fetching data or changing articles or timestamps. Counts use the same HTTPS, title, outlet and UTC date checks as the panel. Mixed provider lists keep the usable rows. A nonempty list with no usable rows fails the check and leaves the saved file in place. An empty article array or blank HTTP 200 body still means no results. ⚠️ Provider responses tested with fixtures only.
+
+### 4a. Collection timestamps, 2026-12-16
+
+✅ At 5ea096e the index lists 34 snapshots, 14 with articles and 27 failures. Its 05:57:07 UTC timestamp records the start of a run. Legacy files lack per-country completion times. New files store checkedAt after the final successful response and the index records last attempts. A snapshot older than one six-hour cycle is labelled older. Failed checks retain saved articles. ⚠️ An empty HTTP 200 body still means no matches per the existing provider contract and test. Invalid JSON shapes now fail.
+
+## 13. Atlas case studies • 2026-12-16
+
+📄 [USGS terms](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) cover agency-produced information. The atlas uses facts and original text only. See data-src/topics.json for source links. ✅ One event per theme, with agency coordinates and years checked against USGS records. The San Andreas example uses the USGS epicentre for the 1906 event as a reference point, not a mapped fault. The 1964 coordinates follow the cited historical table. These are selected examples, never a hazard feed. The generated snapshot records the research date. Run node scripts/build-topics.mjs.
+
+### 13a. People and places • 2026-12-16
+
+✅ Current reference points use [Natural Earth 5.1.2, populated places 50m](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_populated_places_simple.geojson) (public domain, SHA-256 8e70756b39fae9bcdc1e332bfc510c024c5edd3a13203ffd20092ee37b61d978), IDs 1159151491, 1159151443 and 1159150485. 📄 NPS and UNESCO records are linked as evidence for dates. Only facts are used, with original summaries. ⚠️ The Great Migration spans different dates in different accounts. Here the NPS Bronzeville account supplies the window. A city anchor gives no exact historical route.
+
+### 13b. Climate and deep time • 2026-12-16
+
+✅ NASA Ozone Watch [annual table](https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html), first series, maximum daily extent, million km². 46 observations for 1979–2025, no 1995 measurement. A reference dot at the South Pole indicates the Antarctic region only. No boundary or concentration is inferred. [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) applies. Only the factual measurements and links are used. 📄 USGS and NPS deep-time readings use approximate ages before present. No positions or reconstructed coastlines are inferred.
+
+## 14. Classroom • 2026-12-16
+
+📄 Source pages at NASA Scientific Visualization Studio [31392](https://svs.gsfc.nasa.gov/31392/), [5190](https://svs.gsfc.nasa.gov/5190) and [5259](https://svs.gsfc.nasa.gov/5259) describe the Antarctic ozone series, the climate spiral and PACE observations. Only links and our own written lessons ship. No NASA media is downloaded, altered, hosted, embedded or represented as cleared. ⚠️ Playback, rights to redistribute and third-party pages are outside this check. There are no advertising scripts or ad blocking. Source material informs the summaries and prompts in data-src/lessons.json.
+
+### 4b. Retention • 2026-12-16
+
+✅ A successful empty collection over a nonempty file sets emptyAt in the index. The client shows the dated empty interval without downloading stale titles. A later nonempty result clears that override. Unit fixtures exercise the write decision. No production refresh was run.
+
+### 13c. Eleven more atlas topics • 2026-12-16
+
+✅ The expanded menu has 18 mapped cases and two reading cards. Each new case uses a linked source for the year or span and original English prose. Only facts, dates, two water levels and hyperlinks were used. No agency or museum prose, diagrams, photography, maps, video, logos or third-party datasets from the linked articles are redistributed. No endorsement or rights to reuse their media are claimed. See the individual URLs in data-src/topics.json.
+
+✅ Geographic reference points come from the public-domain Natural Earth 5.1.2 file in §13a. To verify the digest, IDs, names and coordinates, run `node scripts/check-topic-places.mjs path/to/ne_50m_populated_places_simple.geojson`. All fourteen Natural Earth coordinates matched, including the three earlier cases. These are current city points used for orientation. A dot does not locate a specific structure, political boundary, storm track, river gauge or event footprint.
+
+| Case | Evidence | Scope of the date |
+| --- | --- | --- |
+| Tsunamis | [NOAA](https://www.noaa.gov/explainers/science-behind-tsunamis) and [historical context](https://www.noaa.gov/jetstream/tsunamis/historical-context) | 2004 Indian Ocean tsunami near Banda Aceh |
+| Hurricanes | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/flooding-in-new-orleans-5806/) | 2005 comparison of New Orleans before and after Katrina |
+| Water supply | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/cape-towns-reservoirs-rebound-92428/) | Cape Town’s combined main reservoir storage on 16 July 2018 |
+| Urban heat | [NASA Photojournal](https://science.nasa.gov/photojournal/phoenix-land-surface-temperatures-documented-amid-record-heat/) | Surface heat after dark in Phoenix in July 2023 |
+| Air quality | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/a-shot-of-smoke-for-delhi-149086/) | Smoke contributing to Delhi pollution in November 2021 |
+| River levels | [NASA Earth Observatory citing Port of Manaus](https://science.nasa.gov/earth/earth-observatory/drought-on-the-rio-negro-151961/) | 19.59 m on 8 Oct 2022 and 15.14 m on 3 Oct 2023. Two samples only. No interpolation, annual mean or estimate of river depth |
+| Centres of learning | [UNESCO World Heritage Centre](https://whc.unesco.org/pg.cfm?cid=31&id_site=119) | ⚠️ 1401–1600 represents the 15th and 16th centuries in the Timbuktu account. No precise school opening or closing dates are inferred |
+| Voting rights | [NZ History](https://nzhistory.govt.nz/page/women-vote-first-general-election) | New Zealand general election in 1893. Wellington is a national reference |
+| Canals | [Panama Canal Authority](https://pancanal.com/en/panama-canal-turns-90/) | Opening in 1914. Panama City is near the Pacific entrance |
+| Urban rail | [London Transport Museum](https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/108) | Metropolitan Railway opening in 1863 |
+| Climate agreements | [UN Climate Change](https://unfccc.int/process-and-meetings/the-paris-agreement) | Adoption in Paris in 2015 through entry into force in 2016. This is a milestone window only |
+
+### TV closure check · 2026-12-19
+
+✅ The [pinned iptv-org channel register](https://github.com/iptv-org/database/blob/79dbe4b50b25768252b6172a56070db228a8811a/data/channels.csv) records 2026-09-16 as the closure date of AESTV.ml (Mali). The combined draft omits this single website listing. The other 1,634 entries are unchanged and passed `node scripts/check-tv.mjs data` with channels.csv and blocklist.csv from that revision. This check covers metadata. It does not certify broadcast availability or playback rights.
+
+### 13d. Environment and society • 2026-12-19
+
+Three classroom questions use original wording and link to institutional records. The dated markers locate host cities. Their years describe milestones, with no claim about local pollution, species counts, hazard levels or the lifespan of each agreement. No third-party media, text extracts or logos are included.
+
+| Case | Primary record | What the date means |
+|---|---|---|
+| Pollution policy | [UN Yearbook 1972, printed p. 319 (PDF)](https://cdn.un.org/unyearbook/yun/pdf/1972/1972_330.pdf) | ✅ 2026-12-21. The UN record lists 26 principles. Principle 2 addresses water and other natural resources across generations. The earlier conference overview could only be read in indexed text, so the card now links directly to the yearbook. |
+| Biodiversity | [Convention secretariat](https://www.cbd.int/history) | ✅ Rio de Janeiro, June 1992. The convention opened for signature. December 1993 marks entry into force. Rio remains the summit reference point. |
+| Disaster preparedness | [United Nations Office for Disaster Risk Reduction](https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030) | ✅ Adoption in Sendai in 2015. The record lists risk knowledge and preparedness among four priorities. |
+
+✅ The public-domain Natural Earth 5.1.2 file in §13a matched all 17 city IDs and coordinates in the catalog, including Stockholm 1159151507, Rio de Janeiro 1159151619 and Sendai 1159149971. Repeat the pinned-file check in §13c. Host city dots are approximate modern references.
+
+### 13e. Ozone extent and tsunami attribution • 2026-12-20
+
+✅ The [NASA annual table](https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html) supplies 46 annual maxima of daily extent for 1979–2025, with no 1995 value. Its last listed maximum is 22.9 million km² in 2025. The [NOAA and NASA report](https://www.noaa.gov/news-release/noaa-nasa-release-measurements-of-2026-ozone-hole) separately supplies the **18 September 2026 daily peak of 27.1 million km²**. The 7 September to 13 October average was about 25 million km². Only the daily peak joins the plotted series. Keep the supplemental date and credit paired with the endpoint. Review both records before extending it again.
+
+✅ [NOAA’s 2004 Indian Ocean tsunami account](https://www.noaa.gov/jetstream/2004tsu_max) directly identifies Banda Aceh. It replaces the general explainer in the case card. These entries use facts and links only. No images, agency text or other media are reproduced.

@@ -1,3 +1,6 @@
+import { setupClassroom } from './classroom.js';
+import { setupTopics } from './topics.js';
+import { newsStatus, usableArticles } from './news.js';
 // Entry point: the globe, the country panel (M1), World Bank statistics (M2),
 // the historical borders time slider (M3), current leaders (M4) and news headlines (M5).
 // globe.gl is loaded as a classic script before this module and exposes window.Globe.
@@ -6,7 +9,7 @@ import { SITE_NAME, GIBS_WMTS_ROOT, GIBS_LAYER, GIBS_TILE_MATRIX_SET, GIBS_MAX_L
 
 const COLORS = {
   ocean: '#0b2545',
-  land: 'rgba(120, 170, 140, 0.85)',
+  land: 'rgba(123, 171, 155, 0.93)',
   hover: 'rgba(255, 200, 90, 0.95)',
   selected: 'rgba(255, 140, 60, 0.95)',
   side: 'rgba(30, 60, 50, 0.6)',
@@ -207,6 +210,12 @@ function newsState(text, cls = '') {
   st.hidden = !text;
 }
 
+// A failed attempt changes freshness, not the last confirmed 24-hour result.
+function emptyNews(warning) {
+  const result = 'No recent articles in the 24 hours before the last successful check.';
+  newsState(warning ? warning + ' ' + result : result, warning ? 'warn' : '');
+}
+
 async function renderNews(key, name) {
   const ticket = ++newsTicket;
   const list = $('panel-news-list');
@@ -222,7 +231,14 @@ async function renderNews(key, name) {
   if (!index) { $('panel-news').hidden = true; return; }
   if (index.noCode?.[key]) return newsState(`No headlines: ${index.noCode[key]}, so its outlets can't be told apart from its neighbours'.`);
   // The index lists every country that has a file. Asking for one that isn't listed only earns a 404.
-  if (index.counts && !(key in index.counts)) return newsState(`Headlines for ${name} haven't been collected yet. Check back later.`);
+  const outlet = 'From outlets based in ' + name;
+  $('panel-news-meta').textContent = outlet;
+  if (index.emptyAt?.[key]) {
+    const { when, warning } = newsStatus(index, key, { checkedAt: index.emptyAt[key] });
+    $('panel-news-meta').textContent = outlet + ' · ' + when;
+    return emptyNews(warning);
+  }
+  if (index.counts && !(key in index.counts)) return newsState(newsStatus(index, key).warning);
   if (!newsCache.has(key)) {
     newsCache.set(key, fetch(`data/news/${encodeURIComponent(key)}.json`).then((r) => {
       if (r.status === 404) return null;
@@ -239,14 +255,16 @@ async function renderNews(key, name) {
     return;
   }
   if (ticket !== newsTicket) return;
-  // No file at all: the refresh hasn't reached this country yet (a run that is cut short
-  // carries on with the stalest countries next time). That is not the same as "no articles".
-  if (!file) return newsState(`Headlines for ${name} haven't been collected yet. Check back later.`);
-  if (!file.articles?.length) {
-    return newsState(`No recent articles from outlets based in ${name} in the last 24 hours.`);
+  const { when, warning } = newsStatus(index, key, file);
+  if (!file) return newsState(warning);
+  if (file.key !== key || !Array.isArray(file.articles)) return newsState('Headlines unavailable. Try again later.');
+  $('panel-news-meta').textContent = outlet + ' · ' + when;
+  if (!file.articles.length) return emptyNews(warning);
+  const articles = usableArticles(file.articles);
+  if (!articles.length) {
+    return newsState([warning, 'This saved snapshot has no usable HTTPS headlines.'].filter(Boolean).join(' '), 'warn');
   }
-  $('panel-news-meta').textContent = `From outlets based in ${name} · collected ${timeAgo(file.fetched)}`;
-  for (const a of file.articles) {
+  for (const a of articles) {
     const li = document.createElement('li');
     const link = document.createElement('a');
     link.href = a.url;
@@ -259,17 +277,23 @@ async function renderNews(key, name) {
     li.append(link, document.createElement('br'), meta);
     list.append(li);
   }
-  newsState('');
+  newsState(warning, 'warn');
 }
 
 async function start() {
   applySiteName();
   if (!hasWebGL() || typeof window.Globe !== 'function') {
+    for (const id of ['controls', 'layers', 'zoom', 'globe']) $(id).hidden = true;
+    document.querySelector('header').hidden = true;
     status('');
     $('fallback').hidden = false;
     return;
   }
 
+  const narrow = () => window.innerWidth <= 600;
+  const compact = matchMedia('(max-width: 600px), (max-height: 500px)');
+  $('layers').open = !compact.matches;
+  compact.addEventListener('change', () => { $('layers').open = !compact.matches; });
   const [geo, index, wb, history, leaders, warsData] = await Promise.all([
     getJSON('data/countries-50m.json'),
     getJSON('data/country-index.json'),
@@ -384,7 +408,31 @@ async function start() {
     placeHover();
   }
 
+  let tvTicket = 0;
+  const guide = $('guide');
+  const guideButtons = [...guide.querySelectorAll('button')];
+  function resetGuide(present = false) {
+    $('panel').scrollTop = 0;
+    guide.hidden = !present;
+    $('source-wdi').hidden = !present || !wb;
+    $('panel-tv-live').replaceChildren();
+    tvTicket++;
+  }
+  for (const button of guideButtons) {
+    const section = $(button.getAttribute('aria-controls'));
+    section.tabIndex = -1;
+    button.onclick = () => {
+      section.focus({ preventScroll: true });
+      if (section.id === 'panel-stats') $('panel').scrollTop = 0;
+      else section.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    const sync = () => { button.hidden = section.hidden; };
+    new MutationObserver(sync).observe(section, { attributes: true, attributeFilter: ['hidden'] });
+    sync();
+  }
+
   function showPresentPanel(f) {
+    resetGuide(true);
     const key = f.properties.key;
     const info = countries[key] || { name: f.properties.name };
     $('panel-name').textContent = info.name;
@@ -417,6 +465,7 @@ async function start() {
   }
 
   function showHistoryPanel(f) {
+    resetGuide();
     const p = f.properties;
     $('panel-name').textContent = historyName(p);
     $('panel-name-fr').textContent = `Borders of ${mode}`;
@@ -438,6 +487,7 @@ async function start() {
   // Kept as a named function: globe.gl's onPolygonClick() is a setter only, so the
   // smoke test and select() call this directly instead of reading it back.
   function handleClick(f) {
+    if (narrow()) $('layers').open = false;
     selected = f;
     openWar = null;
     focusedKey = mode === 'present' ? f.properties.key : null; // focusCountry() sets it after
@@ -449,9 +499,10 @@ async function start() {
 
   const el = $('globe');
   const globe = window.Globe()(el)
-    .backgroundColor('#02040a')
+    .backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
-    .atmosphereColor('#7fb3ff')
+    .atmosphereColor('#68bbd4')
+    .atmosphereAltitude(0.13)
     .polygonsData(presentFeatures)
     .polygonCapColor(capColor)
     .polygonSideColor(() => COLORS.side)
@@ -483,11 +534,18 @@ async function start() {
   // On a phone the controls and the panel (a bottom sheet) cover the lower screen, so the
   // globe gets only the space above them and stays centred in what can be seen.
   const resize = () => {
-    let h = window.innerHeight;
-    if (window.innerWidth <= 600) {
+    let h = Math.max(220, window.innerHeight - 82);
+    let top = 0;
+    if (narrow()) {
       const cover = [$('panel'), $('controls')].filter((x) => !x.hidden).map((x) => x.getBoundingClientRect().top);
       if (cover.length) h = Math.max(220, Math.round(Math.min(...cover)) - 8);
+      // The two-row header can cover the north edge on short portrait screens.
+      if (h < 510) {
+        top = 68;
+        h = Math.max(150, h - top - ($('panel').hidden ? 32 : 0));
+      }
     }
+    el.style.top = top + 'px';
     if (globe.width() !== window.innerWidth || globe.height() !== h) globe.width(window.innerWidth).height(h);
   };
   window.addEventListener('resize', resize);
@@ -496,16 +554,53 @@ async function start() {
   ro.observe($('controls'));
   resize();
 
+  const homeView = () => ({ lat: 21, lng: 23, altitude: narrow() ? 3.1 : 2.48 });
+  globe.pointOfView(homeView(), 0);
+  function navigate(pov) {
+    globe.controls().autoRotate = false;
+    globe.pointOfView(pov, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
+  }
+  $('home').onclick = () => navigate(homeView());
+  $('closer').onclick = () => navigate({ altitude: Math.max(0.15, globe.pointOfView().altitude / 1.4) });
+  $('farther').onclick = () => navigate({ altitude: Math.min(8, globe.pointOfView().altitude * 1.4) });
+
   const closePanel = () => {
     $('panel').hidden = true;
-    $('panel-tv-live').replaceChildren(); // removes any live player, which stops it
+    resetGuide();
+    newsTicket++;
     selected = null;
     openWar = null;
     focusedKey = null;
     refresh();
     writeHash();
   };
-  $('panel-close').addEventListener('click', closePanel);
+  $('panel-close').addEventListener('click', (event) => {
+    closePanel();
+    // Pointer users should not get a software keyboard just for closing a sheet.
+    if (event.detail === 0) $('search-input').focus();
+  });
+  // Tab can move from the open mobile overlay to a control hidden behind it.
+  $('layers').addEventListener('focusout', (event) => {
+    if (compact.matches && event.relatedTarget?.closest?.('#controls, #zoom, footer')) {
+      $('layers').open = false;
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+    // Leave native dialog dismissal, search clearing and picker cancellation to the browser.
+    if (document.querySelector('dialog[open]') || event.target.matches?.('select, textarea, input[type="number"]') ||
+        (event.target === $('search-input') && event.target.value)) return;
+    if (!$('panel').hidden) {
+      closePanel();
+      $('search-input').focus();
+    } else if ($('layers').open) {
+      $('layers').open = false;
+      $('layers').querySelector('summary').focus();
+    }
+  });
+  $('layers').addEventListener('toggle', () => {
+    if (narrow() && $('layers').open && !$('panel').hidden) closePanel();
+  });
 
   // ---- M2: colour countries by a statistic -------------------------------------------
   // The legend explains every colour on screen, in every mode, so it is always shown.
@@ -530,6 +625,7 @@ async function start() {
     const legend = $('legend');
     const sat = view !== 'flat';
     const parts = [];
+    if (globe.pointsData().length) parts.push(legendRow('Case study · approximate point', { background: '#67fff2' }));
     if (mode !== 'present') {
       parts.push(legendText('small', `Borders of ${mode}`));
       parts.push(legendText('small muted', 'Each colour is one ruling power. Land it controls, colonies included, shares its colour. Colours are picked from the ruler\'s name: they mean "same ruler", nothing else.'));
@@ -558,7 +654,7 @@ async function start() {
       parts.push(legendRow('Red dot: a major war in the chosen year', { background: '#ff6b5a', border: '2px solid #fff', borderRadius: '50%' }));
     }
     if (wikiActive.length) {
-      parts.push(legendRow('Purple dot: a war recorded in Wikidata, approximate place (one dot per country involved)', { background: '#b48cff', border: '2px solid #fff', borderRadius: '50%' }));
+      parts.push(legendRow('Purple dot: a war recorded in Wikidata, approximate place (nearby dots may be combined)', { background: '#b48cff', border: '2px solid #fff', borderRadius: '50%' }));
     }
     if (view === 'satellite') parts.push(legendText('small muted', 'Satellite image: NASA Blue Marble (credit: NASA). A still image, not a live view.'));
     if (view === 'gibs') parts.push(legendText('small muted', 'Zoomable imagery: NASA GIBS, "Blue Marble, shaded relief and bathymetry". A fixed mosaic, not a single day and not live. Zoom in for more detail (up to about 600 m per pixel).'));
@@ -568,6 +664,7 @@ async function start() {
 
   function setColorBy(value) {
     colorBy = value;
+    writeHash();
     if (value === 'none' || !wb) {
       breaks = null;
     } else {
@@ -654,44 +751,90 @@ async function start() {
   }
 
   let pending = 0;
-  async function setYear(year) {
+  let displayed = PRESENT;
+  let playbackSession = null;
+  const play = $('play');
+  const interval = 2400;
+  const loadingMap = 'Loading map…';
+  function pause() {
+    if (!playbackSession) return;
+    clearTimeout(playbackSession.timer);
+    playbackSession = null;
+    ++pending; // Ignore the in-flight map even if no new year is requested.
+    if ($('status').textContent === loadingMap) status('');
+    play.textContent = 'Play';
+    play.setAttribute('aria-pressed', 'false');
+  }
+  async function advance(session) {
+    if (session !== playbackSession) return;
+    const next = stops().find((year) => year > displayed) ?? years[0];
+    await setYear(next, true);
+    // A restart may be awaiting the very same cached snapshot promise.
+    if (session !== playbackSession) return;
+    if (displayed < PRESENT) session.timer = setTimeout(() => advance(session), interval);
+    else pause();
+  }
+  play.disabled = !years.length;
+  play.onclick = () => {
+    if (playbackSession) return pause();
+    playbackSession = {};
+    play.textContent = 'Pause';
+    play.setAttribute('aria-pressed', 'true');
+    advance(playbackSession);
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  $('era').onchange = ({ target }) => {
+    if (['drift', 'ice', 'ozone'].includes(target.value)) {
+      pause();
+      $('layers').open = true;
+      topics.choose(target.value);
+    } else if (target.value) setYear(target.value === 'present' ? PRESENT : Number(target.value));
+    target.value = '';
+  };
+
+  // A failed request must never pair another year's map with the new date.
+  async function setYear(year, playback = false) {
+    if (!playback) pause();
+    const ticket = ++pending;
     const y = Math.max(Number(slider.min), Math.min(PRESENT, Math.round(year)));
-    slider.value = String(y);
+    // During playback the slider and manual step buttons follow the visible map.
+    slider.value = String(playback ? displayed : y);
     const target = snapshotFor(y);
-    const label = target === 'present' ? 'Present day' : String(y);
-    $('year-label').textContent = label;
-    if (document.activeElement !== $('year-input')) $('year-input').value = String(y);
+    if (target !== mode) {
+      status(loadingMap);
+      let features;
+      try {
+        features = target === 'present' ? presentFeatures : await loadSnapshot(target);
+      } catch {
+        snapshotCache.delete(target);
+        if (ticket !== pending) return;
+        pause();
+        slider.value = $('year-input').value = String(displayed);
+        status('Map unavailable for ' + y + '. Still showing ' + displayed + '.');
+        return;
+      }
+      if (ticket !== pending) return;
+      mode = target;
+      hovered = null;
+      $('hover-label').hidden = true;
+      closePanel();
+      colorSelect.disabled = mode !== 'present' || !wb;
+      $('availability').hidden = mode === 'present';
+      globe.polygonsData(features);
+      refresh();
+    }
+    status('');
+    slider.value = String(y);
+    displayed = y;
+    topics.sync();
+    $('year-label').textContent = target === 'present' ? 'Present day' : String(y);
+    $('year-input').value = String(y);
     slider.setAttribute('aria-valuetext', target === 'present' ? 'Present day' : `Year ${y}, showing borders of ${target}`);
     $('snapshot-note').textContent = target === 'present'
       ? 'Borders: Natural Earth (2022)'
       : `Showing borders of ${target}${target !== y ? ` (nearest earlier map to ${y})` : ''}`;
     showWarsAt(y);
     writeHash();
-    if (target === mode) return;
-
-    const ticket = ++pending;
-    let features;
-    if (target === 'present') {
-      features = presentFeatures;
-    } else {
-      status('Loading map…');
-      try {
-        features = await loadSnapshot(target);
-      } catch (err) {
-        snapshotCache.delete(target);
-        status(`Could not load the ${target} map: ${err.message}`);
-        return;
-      }
-    }
-    if (ticket !== pending) return; // a newer slider move won
-    status('');
-    mode = target;
-    hovered = null;
-    closePanel();
-    colorSelect.disabled = mode !== 'present' || !wb;
-    renderLegend();
-    globe.polygonsData(features);
-    refresh();
   }
 
   slider.addEventListener('input', () => setYear(Number(slider.value)));
@@ -744,8 +887,7 @@ async function start() {
   // ---- M9: all recorded wars (Wikidata), off by default ---------------------------------
   // Century files load only when the toggle is on. A record is
   // [qid, title, start, end|null, points, kind, sitelinks]; every point becomes a marker, so a
-  // war in several countries is marked in each. An unknown end counts as the start year, except
-  // for a war that started in the last few years, which is shown as still going.
+  // war in several countries is marked in each. An unknown end counts as the start year, without assuming it continues.
   const ALL_MAX = 60; // wars shown at once, most widely documented first
   const allToggle = $('allwars-toggle');
   let conflictsIndex; // Promise of data/conflicts/index.json
@@ -753,13 +895,13 @@ async function start() {
   let allTicket = 0;
   let wikiActive = []; // records shown now
   let curatedActive = [];
-  const lastYear = (r) => r[3] ?? (r[2] >= PRESENT - 3 ? PRESENT : r[2]);
+  const lastYear = (r) => r[3] ?? r[2];
   function recYears(r) {
-    if (r[3] === null) return r[2] >= PRESENT - 3 ? `${r[2]}–present (no end year recorded)` : `${r[2]} (end year not recorded)`;
+    if (r[3] === null) return `${r[2]} (end year not recorded)`;
     return r[2] === r[3] ? String(r[2]) : `${r[2]}–${r[3]}`;
   }
   async function loadConflicts(y) {
-    conflictsIndex ??= getJSON('data/conflicts/index.json').catch(() => null);
+    conflictsIndex ??= getJSON('data/conflicts/index.json').catch(() => { conflictsIndex = null; return null; });
     const idx = await conflictsIndex;
     if (!idx) return null;
     const c = Math.floor(Math.min(y, PRESENT) / 100) * 100;
@@ -772,7 +914,30 @@ async function start() {
   const wikiItems = () => wikiActive.flatMap((r) => r[4].map(([lat, lon], i) => ({ id: `q${r[0]}-${i}`, lat, lon, rec: r, first: i === 0 })));
   const stillShown = (x) => curatedActive.includes(x) || wikiActive.includes(x);
   function renderMarkers() {
-    globe.htmlElementsData([...curatedActive, ...wikiItems()]);
+    // Coincident markers obscure one another. Keep a keyboard list for every active
+    // record, even when the globe reaches its marker budget or points overlap.
+    const seen = new Set();
+    const markers = [];
+    for (const item of [...curatedActive, ...wikiItems()]) {
+      const cell = [Math.round(item.lat / 3), Math.round(item.lon / 3)].join(',');
+      if (item.rec && (seen.has(cell) || markers.length >= ALL_MAX)) continue;
+      seen.add(cell);
+      markers.push(item);
+    }
+    globe.htmlElementsData(markers);
+    const options = [...curatedActive, ...wikiActive];
+    $('war-directory').hidden = !options.length;
+    $('war-options').replaceChildren(...options.map((record) => {
+      const button = document.createElement('button');
+      button.textContent = record.name ?? record[1];
+      button.onclick = () => {
+        if (narrow()) $('layers').open = false;
+        if (record.name) showWarPanel(record);
+        else showRecordedWarPanel(record);
+        $('panel-close').focus();
+      };
+      return button;
+    }));
     if (openWar && !stillShown(openWar)) closePanel();
     if (legendReady) renderLegend();
   }
@@ -795,10 +960,10 @@ async function start() {
       return;
     }
     const active = list.filter((r) => r[2] <= y && lastYear(r) >= y).sort((a, b) => b[6] - a[6] || a[0] - b[0]);
-    wikiActive = active.slice(0, ALL_MAX);
+    wikiActive = active;
     const label = y >= PRESENT ? 'today' : `in ${y}`;
     note.textContent = active.length
-      ? `${active.length > ALL_MAX ? `Showing ${ALL_MAX} of ${active.length}` : `${active.length}`} recorded wars ${label}, most widely documented first. Places are approximate.`
+      ? `${active.length} recorded wars ${label}, most widely documented first. Approximate places. Nearby markers may overlap. Use Find a marker for the full list.`
       : `No recorded war ${label}.`;
     renderMarkers();
   }
@@ -828,17 +993,18 @@ async function start() {
 
   function showWarsAt(y) {
     warYear = y;
-    if (!wars.length) return;
+    wikiActive = [];
     const on = toggle.checked;
     curatedActive = on ? activeAt(y) : [];
     const label = y >= PRESENT ? 'today' : `in ${y}`;
     $('wars-note').textContent = !on ? 'Wars hidden'
       : curatedActive.length ? `Wars ${label}: ${curatedActive.map((w) => w.name).join(', ')}` : `No listed war ${label}`;
     renderMarkers();
-    updateWiki(y);
+    if (allToggle.checked) updateWiki(y);
   }
 
   function showRecordedWarPanel(r) {
+    resetGuide();
     selected = null;
     openWar = r;
     refresh();
@@ -847,7 +1013,7 @@ async function start() {
     $('panel-name-fr').textContent = `War · ${recYears(r)} · from Wikidata`;
     fillRows($('panel-stats'), [
       ['Years', recYears(r)],
-      ['Place', kind === 0 ? 'Coordinates from Wikidata' : `Approximate: ${points.length === 1 ? 'the centre of its location or country' : `${points.length} markers, one at the centre of each location or country involved`}`],
+      ['Place', kind === 0 ? 'Coordinates from Wikidata' : `Approximate: ${points.length === 1 ? 'the centre of its location or country' : `${points.length} representative locations or countries`}`],
     ]);
     $('panel-leaders').hidden = true;
     $('panel-news').hidden = true;
@@ -862,6 +1028,7 @@ async function start() {
   }
 
   function showWarPanel(w) {
+    resetGuide();
     selected = null;
     openWar = w;
     refresh();
@@ -891,8 +1058,8 @@ async function start() {
       .htmlElementVisibilityModifier((elm, visible) => {
         elm.style.display = visible ? '' : 'none';
       });
-    toggle.addEventListener('change', () => showWarsAt(warYear));
-    allToggle.addEventListener('change', () => { updateWiki(warYear); });
+    toggle.addEventListener('change', () => { showWarsAt(warYear); writeHash(); });
+    allToggle.addEventListener('change', () => { updateWiki(warYear); writeHash(); });
     showWarsAt(PRESENT);
   } else {
     $('warsbar').hidden = true;
@@ -901,7 +1068,7 @@ async function start() {
   // ---- M6: TV channels, links only ------------------------------------------------
   let tvData; // Promise of data/tv.json, loaded the first time a panel opens
   let liveData; // Promise of data/tv-embeds.json (M8), loaded with it
-  let tvTicket = 0;
+
   async function renderTv(key, name) {
     const ticket = ++tvTicket;
     const list = $('panel-tv-list');
@@ -952,6 +1119,9 @@ async function start() {
     }
   }
 
+  $('topic').addEventListener('change', pause);
+  setupClassroom(getJSON, pause);
+  const topics = setupTopics({ globe, read: getJSON, navigate, changeYear: setYear, year: () => displayed, refreshLegend: renderLegend, changed: writeHash });
   // ---- M6: country search and deep links (#country=DEU&year=1914) -------------------
   const searchTerms = Object.entries(countries).map(([key, c]) => ({
     key, name: fold(c.name), codes: [c.iso3, c.iso2, key].filter(Boolean).map(fold), alt: fold(c.nameFr),
@@ -997,37 +1167,73 @@ async function start() {
     const input = $('search-input');
     const key = findCountry(input.value);
     $('search-msg').textContent = key ? '' : `No country matches "${input.value}".`;
-    if (key) { focusCountry(key); input.value = ''; }
+    if (key) {
+      focusCountry(key);
+      input.value = '';
+      if (!$('panel').hidden) $('panel-close').focus({ preventScroll: true });
+    }
   });
 
   // The address bar mirrors the open country and the year, so a view can be shared.
   let applyingHash = false;
+  let hashSequence = 0;
+  $('share-map').onclick = async () => {
+    writeHash();
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $('share-state').textContent = 'Link copied.';
+    } catch {
+      $('share-state').textContent = 'Copy the link from the address bar.';
+    }
+  };
   function writeHash() {
     if (applyingHash) return;
     const p = new URLSearchParams();
     if (focusedKey && !$('panel').hidden) p.set('country', focusedKey);
-    const y = Number(slider.value);
+    const y = displayed;
+    if (topics.id()) p.set('topic', topics.id());
+    if (!toggle.checked) p.set('major', 'off');
+    if (allToggle.checked) p.set('recorded', 'on');
+    if (colorBy !== 'none') p.set('color', colorBy);
     if (y < PRESENT) p.set('year', String(y));
     if (view !== 'flat') p.set('view', view);
     const h = p.toString();
     // window.history: inside start(), "history" is the borders index.
+    if (h !== location.hash.slice(1)) $('share-state').textContent = '';
     if (h !== location.hash.slice(1)) window.history.replaceState(null, '', h ? `#${h}` : `${location.pathname}${location.search}`);
   }
   async function applyHash() {
+    const ticket = ++hashSequence;
     const p = new URLSearchParams(location.hash.slice(1));
-    const v = p.get('view');
-    if ((v === 'satellite' || v === 'gibs') && v !== view) setView(v);
-    if (!p.has('country') && !p.has('year')) return;
     applyingHash = true;
     try {
+      // Cancel even a still-loading selection before waiting for the new map.
+      topics.clear();
+      const v = p.get('view');
+      const style = ['satellite', 'gibs'].includes(v) ? v : 'flat';
+      if (view !== style) setView(style);
+      const color = p.get('color');
+      colorSelect.value = wb && ['cbr', 'pop'].includes(color) ? color : 'none';
+      if (colorBy !== colorSelect.value) setColorBy(colorSelect.value);
+      toggle.checked = p.get('major') !== 'off';
+      allToggle.checked = p.get('recorded') === 'on';
       const y = Number(p.get('year'));
-      await setYear(Number.isFinite(y) && y > 0 ? y : PRESENT);
+      const requested = Number.isInteger(y) && y >= Number(slider.min) && y <= PRESENT ? y : PRESENT;
+      await setYear(requested);
+      if (ticket !== hashSequence || requested !== displayed) return;
+      const topic = p.get('topic');
+      const id = [...$('topic').options].find((option) => option.value === topic)?.value ?? '';
+      if (id) await topics.choose(id, false);
+      if (ticket !== hashSequence) return;
       const key = p.get('country') ? findCountry(p.get('country')) : null;
       if (key) focusCountry(key);
+      else if (!$('panel').hidden) closePanel();
     } finally {
-      applyingHash = false;
+      if (ticket === hashSequence) {
+        applyingHash = false;
+        writeHash();
+      }
     }
-    writeHash();
   }
   window.addEventListener('hashchange', applyHash);
 
@@ -1041,6 +1247,7 @@ async function start() {
   // Exposed for the smoke test and for debugging in the console.
   window.__worldGlobe = {
     globe, countries, features: presentFeatures, wb, years, leaders, wars,
+    topics,
     activeWars: () => (toggle.checked ? activeAt(warYear) : []),
     select: (key) => {
       const f = (mode === 'present' ? presentFeatures : globe.polygonsData()).find((x) => (x.properties.key ?? x.properties.NAME) === key);

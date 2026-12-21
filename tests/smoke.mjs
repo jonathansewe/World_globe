@@ -1,18 +1,30 @@
+import { checkTeacher } from './teacher.mjs';
+import { checkTopicNavigation } from './topic-navigation.mjs';
+import { checkRelease } from './release.mjs';
 // Browser smoke test (M1 onwards). Starts a local server on public/, opens the page in
 // headless Chromium and checks the globe, the panel, the phone layout and the WebGL fallback.
 // Usage: node tests/smoke.mjs
 
-import { spawn } from 'node:child_process';
+import { startServer } from './server.mjs';
 import { existsSync, readFileSync } from 'node:fs';
+import { checkNewsPanel } from './news-panel.mjs';
 import { chromium } from 'playwright';
+import { checkAtlas } from './atlas.mjs';
+import { checkPlayback } from './playback.mjs';
 
-const PORT = 8123;
-const URL = `http://localhost:${PORT}/`;
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '-d', 'public'], { stdio: 'ignore' });
-await new Promise((r) => setTimeout(r, 800));
+const server = await startServer();
+const URL = server.url;
 
 const results = [];
-const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); };
+// Include failed expectations in the check annotations, so the cause is
+// visible even when GitHub's separate log download host is inaccessible.
+const check = (name, ok, detail = '') => {
+  results.push({ name, ok, detail });
+  if (!ok && process.env.GITHUB_ACTIONS) {
+    const message = (name + ' ' + detail).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+    console.error('::error file=tests/smoke.mjs::' + message);
+  }
+};
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
 // The test machine has no GPU, so WebGL runs in software (SwiftShader) and frames are
@@ -111,6 +123,8 @@ try {
     check('M4: leaders.json present', false, 'not created yet by the leaders refresh Action; M4 UI checks skipped');
   }
 
+  await checkNewsPanel(newPage, URL);
+
   // M5: news headlines. Real files exist only after the news refresh Action has run on
   // main; until then the test serves fixtures so the UI states can still be checked.
   {
@@ -144,6 +158,8 @@ try {
     const XSS = '<img src=x onerror="window.__xss=1">Title';
     await np.route('**/data/news/DEU.json', (route) => route.fulfill({ json: { key: 'DEU', codes: ['GM'], fetched: new Date().toISOString(), articles: [{ title: XSS, url: 'https://example.org/x', domain: 'example.org', lang: 'German', seen: new Date().toISOString() }] } }));
     await np.route('**/data/news/FRA.json', (route) => route.fulfill({ status: 503, body: 'Service Unavailable' }));
+    // The random sweep can select Italy and cache the generic fixture before the 404 check.
+    await np.route('**/data/news/ITA.json', (route) => route.fulfill({ status: 404, body: 'Not Found' }));
     await np.goto(URL);
     await np.waitForFunction(() => window.__worldGlobe, null, { timeout: 30000 });
 
@@ -188,7 +204,6 @@ try {
     const fra = await newsOf('FRA');
     const fraCodes = await np.locator('#panel-codes dd').first().textContent();
     check('M5: a failed news file load (mocked 503) shows "unavailable" and the panel keeps working', /unavailable/i.test(fra.state) && fraCodes === 'FRA' && await np.locator('#panel-news-title').isVisible(), `${fra.state} | ISO cell: ${fraCodes}`);
-    await np.route('**/data/news/ITA.json', (route) => route.fulfill({ status: 404, body: 'Not Found' }));
     const ita = await newsOf('ITA');
     check('News: a country whose file does not exist yet says "not collected yet", not "no articles"', /haven't been collected yet/.test(ita.state), ita.state);
 
@@ -624,6 +639,11 @@ try {
   check('Phone: the globe is framed above the open bottom sheet', fit.globe <= fit.sheetTop && fit.globe >= 200, JSON.stringify(fit));
   await phone.screenshot({ path: 'test-results/phone.png' });
 
+  await checkPlayback(newPage, URL);
+  await checkAtlas(browser, URL);
+  await checkRelease(newPage, URL);
+  await checkTopicNavigation(newPage, URL);
+
   // WebGL disabled
   const ctx = await browser.newContext();
   await ctx.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
@@ -631,9 +651,10 @@ try {
   await noGl.goto(URL);
   await noGl.waitForTimeout(1500);
   check('WebGL off: fallback message shown', await noGl.locator('#fallback').isVisible());
+  await checkTeacher(noGl, URL, browser);
 } finally {
   await browser.close();
-  server.kill();
+  server.stop();
 }
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? '  (' + r.detail + ')' : ''}`);
