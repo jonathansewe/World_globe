@@ -256,11 +256,12 @@ try {
     // Markers are buttons with a text label; a real click on one opens its panel.
     // HTML markers are placed on render, and newPage() pauses the render loop: resume it here.
     await wp.evaluate(() => { const g = window.__worldGlobe.globe; g.controls().autoRotate = false; g.resumeAnimation(); g.pointOfView({ lat: 38.3, lng: 127, altitude: 2 }, 0); });
-    await wp.waitForTimeout(500);
+    const marker = wp.locator('.war-marker[aria-label^="War: Korean War"]');
+    // A fixed delay can pause software WebGL before the first marker frame.
+    await marker.waitFor({ state: 'visible' });
     // Pause again once the markers are placed: a marker that moves by a sub-pixel each
     // frame never counts as "stable" for Playwright, which made this click flaky in CI.
     await wp.evaluate(() => window.__worldGlobe.globe.pauseAnimation());
-    const marker = wp.locator('.war-marker[aria-label^="War: Korean War"]');
     check('M3b: markers are buttons with a screen-reader label', await marker.count() === 1 && await marker.evaluate((b) => b.tagName === 'BUTTON'), await marker.getAttribute('aria-label'));
     await marker.click();
     // Resume the loop: the sweep below compares frames with the globe rendering, as before.
