@@ -1,3 +1,4 @@
+import { checkStartup } from './startup.mjs';
 import { checkTeacher } from './teacher.mjs';
 import { checkTopicNavigation } from './topic-navigation.mjs';
 import { checkRelease } from './release.mjs';
@@ -640,6 +641,7 @@ try {
   await phone.screenshot({ path: 'test-results/phone.png' });
 
   await checkPlayback(newPage, URL);
+  await checkStartup(newPage, URL);
   await checkAtlas(browser, URL);
   await checkRelease(newPage, URL);
   await checkTopicNavigation(newPage, URL);
