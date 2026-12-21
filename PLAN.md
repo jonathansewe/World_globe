@@ -350,3 +350,9 @@ Add three environment and society questions to the existing case-study menu, bri
 - [x] Check the sources, menu and city references with tests/topics.test.mjs and scripts/check-topic-places.mjs. See DATA_SOURCES.md §13d.
 - [x] Check each new date jump, question and attribution at the root and remove the dot after the last supported year.
 - [x] In tests/release.mjs, distinguish the 2026 daily ozone peak from the seasonal average, check both sources and revisit the 1995 gap. Check desktop footer clearance and capture the rendered globe.
+
+### Combined release review • 2026-12-21
+
+- [x] Integrate #50–54 on 305538f, preserve scheduled updates, recount news and check the Stockholm source.
+- [x] Recheck local static assets, history data and inverse patch. Pass validation, 70 unit and 96 browser checks including narrow screens and keyboard focus.
+- [ ] Verify current base, exact-head CI, independent review and hosted preview. Capture device and performance evidence, then verify the public site after an authorized release. See docs/ATLAS-MAINTENANCE.md.

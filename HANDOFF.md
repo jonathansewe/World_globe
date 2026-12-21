@@ -1,3 +1,11 @@
+## Combined review • 2026-12-21
+
+Implementation `973cf7092685e38977f43aecb87e0c12df218fc1` includes #50–54 on main `305538f7a08379e01d6e5ec03e14d3f2d5072f94`. Kept the World Bank refresh and all 219 locality files as published. The offline HTTPS recount corrected nine counts, preserving freshness, empty intervals and all 21 failures for the 15:20:42 UTC index. A second recount was clean. The Stockholm case study links to the 1972 UN Yearbook, p. 319.
+
+Main passed validation and 49 unit tests. Its browser run passed 86/87 because Italy's missing-file test could reuse a cached fixture. The combined candidate installs the route before sampling. Checked keyboard entry, dismissal and focus with Layers, phone rotation, and the missing-renderer regression. Local `npm ci --offline`, `npm run validate` (242 features), `npm run test:unit` (70), `npm test` (96), `node scripts/smoke-atlas.mjs`, the 17-place check and `git apply --reverse --check --cached` passed. No inverse patch was applied.
+
+Next use docs/ATLAS-MAINTENANCE.md to check the final PR head, base and independent review. Public requests stopped at the network proxy. A hosted preview and physical iPhone and Android tests remain open. For a failed preview obtain the first error, phase, root, commands and asset directory from authorized build logs.
+
 # Atlas review • 2026-12-16
 
 Base 5ea096e on main. Only open PR was the automated #38, reviewed separately. No active builder found. Ordered work list: foundation, wars, news, guide, time, Earth, people, deep time, classroom, release. Each section records the implementation commit before this log update.
