@@ -3,7 +3,7 @@
  "url": "https://www.gdeltproject.org/",
  "terms": "Free for any use; citation of the GDELT Project and a link to gdeltproject.org required.",
  "meaning": "Recent articles from news outlets based in each country (GDELT sourcecountry), last 24 hours.",
- "fetched": "2026-12-21T05:40:33Z",
+ "fetched": "2026-12-21T15:20:42Z",
  "counts": {
   "ABW": 0,
   "AFG": 2,
@@ -164,6 +164,7 @@
   "NLD": 17,
   "NOR": 5,
   "NPL": 3,
+  "NZL": 2,
   "OMN": 0,
   "PAK": 2,
   "PAN": 1,
@@ -202,6 +203,7 @@
   "SVN": 1,
   "SWE": 16,
   "SWZ": 0,
+  "SXM": 0,
   "SYC": 0,
   "SYR": 7,
   "TCA": 0,
@@ -214,8 +216,14 @@
   "TUR": 20,
   "TZA": 0,
   "UGA": 0,
+  "URY": 9,
+  "USA": 20,
+  "VEN": 9,
   "VIR": 0,
-  "VUT": 0
+  "VUT": 0,
+  "WLF": 0,
+  "XKX": 7,
+  "ZWE": 0
  },
  "noCode": {
   "ALA": "GDELT has no separate country code for Åland",
@@ -227,31 +235,28 @@
  "failed": {
   "NER": "rate limited",
   "NRU": "rate limited",
-  "NZL": "rate limited",
   "QAT": "rate limited",
-  "SXM": "rate limited",
-  "THA": "rate limited",
-  "TLS": "rate limited",
-  "TON": "rate limited",
+  "THA": "fetch failed",
+  "TLS": "fetch failed",
+  "TON": "fetch failed",
   "TUV": "rate limited",
   "TWN": "rate limited",
   "UKR": "fetch failed",
-  "URY": "fetch failed",
-  "USA": "fetch failed",
-  "UZB": "fetch failed",
+  "UZB": "rate limited",
   "VAT": "fetch failed",
   "VCT": "rate limited",
-  "VEN": "fetch failed",
   "VGB": "rate limited",
   "VNM": "rate limited",
-  "WLF": "fetch failed",
   "WSM": "rate limited",
-  "XKX": "rate limited",
   "YEM": "rate limited",
-  "ZAF": "rate limited"
+  "ZAF": "rate limited",
+  "ZMB": "rate limited",
+  "ABW": "rate limited",
+  "AGO": "rate limited",
+  "AIA": "rate limited"
  },
  "sourcecountryCheck": {
-  "GM": "error: fetch failed",
-  "germany": 20
+  "GM": "error: rate limited",
+  "germany": "error: rate limited"
  }
 }
