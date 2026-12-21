@@ -356,3 +356,8 @@ Add three environment and society questions to the existing case-study menu, bri
 - [x] Integrate #50–54 on 305538f, preserve scheduled updates, recount news and check the Stockholm source.
 - [x] Recheck local static assets, history data and inverse patch. Pass validation, 70 unit and 96 browser checks including narrow screens and keyboard focus.
 - [ ] Verify current base, exact-head CI, independent review and hosted preview. Capture device and performance evidence, then verify the public site after an authorized release. See docs/ATLAS-MAINTENANCE.md.
+
+### M6 startup follow-up • 2026-12-21
+
+- [x] Compare #55 and the startup change in the same mobile Lighthouse profile. Cover delayed and missing renderer responses, keyboard search and a single WebGL context. See HANDOFF.md for results and limits.
+- [ ] Reach Performance ≥ 80 with Accessibility and Best Practices ≥ 90. Local software WebGL medians were 64, 100 and 100. Verify the hosted build with live PageSpeed and physical devices before closing this item.

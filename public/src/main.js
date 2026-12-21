@@ -3,7 +3,8 @@ import { setupTopics } from './topics.js';
 import { newsStatus, usableArticles } from './news.js';
 // Entry point: the globe, the country panel (M1), World Bank statistics (M2),
 // the historical borders time slider (M3), current leaders (M4) and news headlines (M5).
-// globe.gl is loaded as a classic script before this module and exposes window.Globe.
+// The deferred renderer and this module download together. Start the map
+// requests here, then wait for both scripts before using window.Globe.
 
 import { SITE_NAME, GIBS_WMTS_ROOT, GIBS_LAYER, GIBS_TILE_MATRIX_SET, GIBS_MAX_LEVEL } from './config.js';
 
@@ -109,12 +110,13 @@ function applySiteName() {
   for (const node of document.querySelectorAll('.site-name')) node.textContent = SITE_NAME;
 }
 
-function hasWebGL() {
+function globeCanvas() {
   try {
     const c = document.createElement('canvas');
-    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+    // Keep the context we probe, with the same attributes as globe.gl.
+    return c.getContext('webgl2', { alpha: true, antialias: true }) ? c : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -282,13 +284,22 @@ async function renderNews(key, name) {
 
 async function start() {
   applySiteName();
-  if (!hasWebGL() || typeof window.Globe !== 'function') {
+  $('about-link').inert = false;
+  $('about-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('about').showModal();
+  });
+  function showFallback(reason) {
+    if (reason) {
+      $('fallback-reason').textContent = reason;
+      $('webgl-tip').hidden = true;
+    }
     for (const id of ['controls', 'layers', 'zoom', 'globe']) $(id).hidden = true;
     document.querySelector('header').hidden = true;
     status('');
     $('fallback').hidden = false;
-    return;
   }
+  if (!window.WebGL2RenderingContext) return showFallback();
 
   const narrow = () => window.innerWidth <= 600;
   const compact = matchMedia('(max-width: 600px), (max-height: 500px)');
@@ -301,7 +312,12 @@ async function start() {
     getOptionalJSON('data/history-index.json'),
     getOptionalJSON('data/leaders.json'), // created by the leaders refresh Action
     getOptionalJSON('data/wars.json'), // built from data-src/wars.csv (M3b)
+    // DOMContentLoaded waits for the deferred renderer, even on a cold cache.
+    new Promise((resolve) => document.addEventListener('DOMContentLoaded', resolve, { once: true })),
   ]);
+  if (typeof window.Globe !== 'function') return showFallback('The map renderer did not load. Try reloading the page.');
+  const canvas = globeCanvas();
+  if (!canvas) return showFallback();
   const countries = index.countries;
   const presentFeatures = geo.features;
   const years = history?.years ?? [];
@@ -498,7 +514,7 @@ async function start() {
   }
 
   const el = $('globe');
-  const globe = window.Globe()(el)
+  const globe = window.Globe({ rendererConfig: { canvas }, animateIn: false })(el)
     .backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
     .atmosphereColor('#68bbd4')
@@ -1237,12 +1253,9 @@ async function start() {
   }
   window.addEventListener('hashchange', applyHash);
 
-  // ---- About dialog ------------------------------------------------------------------
+  // Only enable map controls after their event handlers are registered.
   if (history) $('about-history-source').href = `${history.folder}/SOURCE.md`;
-  $('about-link').addEventListener('click', (e) => {
-    e.preventDefault();
-    $('about').showModal();
-  });
+  for (const id of ['search', 'controls', 'layers', 'zoom']) $(id).inert = false;
 
   // Exposed for the smoke test and for debugging in the console.
   window.__worldGlobe = {
