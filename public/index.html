@@ -21,18 +21,26 @@
     <button id="panel-close" type="button" aria-label="Close panel">×</button>
     <h2 id="panel-name"></h2>
     <p id="panel-name-fr" class="muted"></p>
+    <nav id="guide" aria-label="Country guide" hidden>
+      <button aria-controls="panel-stats">Facts</button>
+      <button aria-controls="panel-leaders">Leaders</button>
+      <button aria-controls="panel-news">News</button>
+      <button aria-controls="panel-tv">TV</button>
+    </nav>
     <dl id="panel-stats"></dl>
+    <p id="panel-credit" class="muted small"></p>
+    <a id="source-wdi" class="small" hidden href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener noreferrer">World Bank indicators ↗</a>
     <section id="panel-leaders" hidden aria-labelledby="panel-leaders-title">
       <h3 id="panel-leaders-title">Leaders</h3>
       <dl id="panel-leaders-list"></dl>
       <p class="muted small">Current holders of each office, from Wikidata (CC0), refreshed daily. Some are monarchs or appointed, not chosen by vote.</p>
     </section>
     <section id="panel-news" hidden aria-labelledby="panel-news-title">
-      <h3 id="panel-news-title">Latest headlines</h3>
+      <h3 id="panel-news-title">Headlines</h3>
       <p id="panel-news-meta" class="muted small"></p>
       <ol id="panel-news-list"></ol>
       <p id="panel-news-state" class="small" role="status"></p>
-      <p class="muted small">News data: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">The GDELT Project</a>. Headlines from outlets based in this country, collected every 6 hours. Titles are shown as published; they are not checked or endorsed by this site.</p>
+      <p class="muted small">News data: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">The GDELT Project</a>. Headlines from outlets based in this country, collection attempted every 6 hours. Titles are shown as published; they are not checked or endorsed by this site.</p>
     </section>
     <section id="panel-tv" hidden aria-labelledby="panel-tv-title">
       <h3 id="panel-tv-title">TV channels</h3>
@@ -42,40 +50,117 @@
       <p class="muted small">Links go to each channel's own website. "Watch live" appears only for streams the broadcaster itself publishes, checked by hand; nothing plays until you press it, and this site hosts no video. Public broadcasters first. List: <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener noreferrer">iptv-org</a> (public domain).</p>
     </section>
     <dl id="panel-codes"></dl>
-    <p id="panel-credit" class="muted small"></p>
   </aside>
 
   <div id="fallback" hidden>
     <h1 class="site-name">Interactive world globe</h1>
     <p>This page needs WebGL to draw the globe, and your browser has it turned off or doesn't support it.</p>
     <p>Try the latest Chrome, Firefox or Safari, or turn on hardware acceleration in your browser's settings.</p>
+    <a href="teacher.html">Read or print the teacher guide</a>
   </div>
 
   <div id="status" role="status">Loading the globe…</div>
 
-  <div id="controls">
+  <header>
+    <div id="mast"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor">
+      <circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8" ry="16"/>
+      <path d="M4 20h32M7 11q13 6 26 0M7 29q13-6 26 0M20 1v38"/>
+    </svg><span class="site-name"></span></div>
     <form id="search" role="search">
       <label for="search-input" class="visually-hidden">Find a country</label>
-      <input id="search-input" type="search" list="country-names" placeholder="Find a country…" autocomplete="off" enterkeyhint="search">
+      <input id="search-input" type="search" list="country-names" placeholder="Search countries or codes" autocomplete="off" enterkeyhint="search">
       <datalist id="country-names"></datalist>
-      <button type="submit">Go</button>
+      <button type="submit">Search</button>
       <span id="search-msg" class="small warn" role="status"></span>
     </form>
+  </header>
+  <div id="controls">
     <div id="timebar">
-      <label for="year" class="small muted">Year</label>
+      <label for="year" class="small muted">Time</label>
       <input id="year" type="range" min="600" max="2026" step="1" value="2026"
              aria-label="Year of the borders shown" aria-valuetext="Present day">
       <output id="year-label" for="year">Present day</output>
     </div>
     <div id="yearsteps" class="small">
-      <button type="button" id="prev-map" aria-label="Previous border map" title="Previous border map">&#9664;&#9664; Map</button>
+      <button type="button" id="prev-map" aria-label="Previous border map" title="Previous border map">« Map</button>
       <button type="button" id="year-minus" aria-label="One year earlier" title="One year earlier">&minus;1</button>
       <label for="year-input" class="muted">Go to year</label>
       <input id="year-input" type="number" inputmode="numeric" min="600" max="2026" step="1" value="2026">
       <button type="button" id="year-plus" aria-label="One year later" title="One year later">+1</button>
-      <button type="button" id="next-map" aria-label="Next border map" title="Next border map">Map &#9654;&#9654;</button>
+      <button type="button" id="next-map" aria-label="Next border map" title="Next border map">Map »</button>
+    </div>
+    <div id="era-bar">
+      <button id="play" aria-pressed="false" title="Play through available border maps">Play</button>
+      <select id="era" aria-label="Jump to era">
+        <option value="">Jump to era</option>
+        <option value="drift">Pangea</option>
+        <option value="ice">Last glacial maximum</option>
+        <option value="600">600 · Early medieval</option>
+        <option value="1500">1500 · Early modern</option>
+        <option value="1800">1800 · Industrial era</option>
+        <option value="1914">1914 · World War I</option>
+        <option value="1945">1945 · Postwar transition</option>
+        <option value="ozone">1979 · Ozone record</option>
+        <option value="present">Present day</option>
+      </select>
     </div>
     <p id="snapshot-note" class="small muted" aria-live="polite">Borders: Natural Earth (2022)</p>
+  </div>
+  <details id="layers" open>
+    <summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+    </svg>Layers</summary>
+    <div id="layer-content">
+    <div id="atlas-tools">
+      <button id="open-classroom" aria-haspopup="dialog">Classroom</button>
+      <button id="share-map">Copy link</button>
+    </div>
+    <span class="small" id="share-state" role="status"></span>
+    <label for="topic">Explore a case study</label>
+    <select id="topic">
+      <option value="">Choose a topic</option>
+      <optgroup label="Earth and oceans">
+        <option value="volcanoes">Volcanoes</option>
+        <option value="tectonics">Plate tectonics</option>
+        <option value="earthquakes">Earthquakes</option>
+        <option value="tsunamis">Tsunamis</option>
+        <option value="hurricanes">Hurricanes</option>
+        <option value="rivers">River levels</option>
+      </optgroup>
+      <optgroup label="Climate and atmosphere">
+        <option value="ozone">Antarctic ozone</option>
+        <option value="drought">Water supply</option>
+        <option value="heat">Urban heat</option>
+        <option value="air">Air quality</option>
+        <option value="agreements">Climate agreements</option>
+      </optgroup>
+      <optgroup label="People and places">
+        <option value="migration">Migration</option>
+        <option value="cities">Cities</option>
+        <option value="trade">Trade routes</option>
+        <option value="learning">Centres of learning</option>
+        <option value="suffrage">Voting rights</option>
+        <option value="canals">Canals</option>
+        <option value="rail">Urban rail</option>
+      </optgroup>
+      <optgroup label="Environment and society">
+        <option value="pollution">Pollution policy</option>
+        <option value="biodiversity">Biodiversity</option>
+        <option value="preparedness">Disaster preparedness</option>
+      </optgroup>
+      <optgroup label="Deep time">
+        <option value="drift">Continental drift</option>
+        <option value="ice">Ice ages</option>
+      </optgroup>
+    </select>
+    <section id="topic-card" hidden>
+      <h3 id="topic-title"></h3>
+      <output id="measurement" hidden></output>
+      <p id="topic-story"></p>
+      <p id="topic-source"></p>
+      <button id="topic-jump"></button>
+    </section>
+    <p class="small" role="status" id="topic-status"></p>
     <div id="warsbar">
       <label class="small"><input id="wars-toggle" type="checkbox" checked
              aria-label="Show major wars on the globe" aria-describedby="wars-note"> Major wars</label>
@@ -86,6 +171,10 @@
              aria-label="Show all recorded wars from Wikidata on the globe" aria-describedby="allwars-note"> All recorded wars (Wikidata)</label>
       <span id="allwars-note" class="small muted" aria-live="polite"></span>
     </div>
+    <details id="war-directory" hidden>
+      <summary>Find a marker</summary>
+      <div id="war-options"></div>
+    </details>
     <div id="viewbar">
       <label for="view" class="small muted">Map style</label>
       <select id="view" aria-label="Map style">
@@ -94,6 +183,7 @@
         <option value="gibs">Satellite, zoomable (NASA GIBS)</option>
       </select>
     </div>
+    <p id="availability" class="small warn" hidden>Statistics, leaders, news and TV are unavailable for historical years. Satellite imagery is a modern reference.</p>
     <div id="colorbar">
       <label for="color-by" class="small muted">Colour by</label>
       <select id="color-by" aria-label="Colour countries by">
@@ -106,8 +196,47 @@
         <div id="legend" hidden></div>
       </details>
     </div>
-  </div>
+    </div>
+  </details>
+  <nav id="zoom" aria-label="Globe controls">
+    <button id="closer" aria-label="Zoom in">+</button>
+    <button id="farther" aria-label="Zoom out">−</button>
+    <button id="home" aria-label="Reset view" title="Reset view">↺</button>
+  </nav>
 
+  <dialog id="classroom" aria-labelledby="classroom-title">
+    <form method="dialog"><button aria-label="Close classroom">Close</button></form>
+    <h2 id="classroom-title">Classroom</h2>
+    <a href="teacher.html" target="_blank" rel="noopener noreferrer">Printable teacher guide · All lessons (new tab)</a>
+    <p id="lesson-message" role="status"></p>
+    <section id="lesson-content" hidden aria-live="polite">
+      <h3 id="lesson-title" tabindex="-1"></h3>
+      <p id="lesson-text"></p>
+      <p id="lesson-prompt"></p>
+      <a id="lesson-source" target="_blank" rel="noopener noreferrer"></a>
+      <p class="small muted">Read the text lesson here or open the original visualization on NASA’s site.</p>
+    </section>
+    <div id="lesson-tools" hidden>
+      <button id="previous-lesson">Previous</button>
+      <button id="next-lesson">Next</button>
+      <details>
+        <summary>Lesson queue</summary>
+        <ol id="lesson-order"></ol>
+        <button id="remove-lesson">Remove current lesson</button>
+        <select id="lesson-picker" aria-label="Lesson to add"></select>
+        <button id="add-lesson">Add to queue</button>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="deep-time" aria-labelledby="deep-title">
+    <p id="deep-age"></p>
+    <h2 id="deep-title"></h2>
+    <p id="deep-text"></p>
+    <p id="deep-source"></p>
+    <p class="small muted">No reconstructed globe is available for this era. The border timeline begins in 600.</p>
+    <button id="deep-next"></button>
+    <form method="dialog"><button>Return to map</button></form>
+  </dialog>
   <dialog id="about" aria-labelledby="about-title">
     <h2 id="about-title">About this site</h2>
     <p>This site's source code and its historical border files are free software under the
@@ -125,11 +254,15 @@
       <li>Major wars: a list curated for this site (<a href="https://github.com/jonathansewe/World_globe/blob/main/data-src/wars.csv">wars.csv</a>, with its selection rule), facts only and no casualty figures. Each war links to
         <a href="https://en.wikipedia.org/">English Wikipedia</a> (CC BY-SA 4.0) and <a href="https://www.wikidata.org/">Wikidata</a> (CC0), whose years are cross-checked weekly.</li>
       <li>All recorded wars (optional layer, off by default): <a href="https://www.wikidata.org/">Wikidata</a> (CC0), refreshed weekly after review. Includes widely documented uprisings and other armed conflicts that Wikidata does not class as wars (the Intifadas, for example). Machine-collected, so names, years and places can be wrong or missing; places are approximate (the centre of each country or location involved). No casualty figures. Each war links to <a href="https://en.wikipedia.org/">English Wikipedia</a> (CC BY-SA 4.0) and its Wikidata item.</li>
-      <li>News data: <a href="https://www.gdeltproject.org/">The GDELT Project</a>. Headlines from the DOC 2.0 API, collected every 6 hours from outlets based in each country.</li>
+      <li>News data: <a href="https://www.gdeltproject.org/">The GDELT Project</a>. Headlines from the DOC 2.0 API, collection attempted every 6 hours from outlets based in each country.</li>
       <li>TV channels: the <a href="https://github.com/iptv-org/database">iptv-org database</a> (public domain, Unlicense), refreshed weekly; public broadcasters chosen by hand. Live TV comes in three tiers: (1) links to each channel's own website; (2) official live streams on a broadcaster's own YouTube channel, shown in YouTube's privacy-enhanced player; (3) free streams the broadcaster itself publishes. Tiers 2 and 3 appear only after the site owner checks the broadcaster's own page and records the date. Nothing plays until you press "Watch live", and this site hosts no video.</li>
       <li>Present-day borders and codes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), version 5.1.2 (2022), de facto borders.</li>
       <li>Satellite view: NASA Blue Marble imagery. NASA material is not protected by copyright unless noted; credit: NASA. Loaded only when you pick the satellite style.</li>
       <li>Zoomable satellite view: imagery from NASA's <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, part of NASA's Earth Science Data and Information System (ESDIS), layer "Blue Marble, shaded relief and bathymetry". Loaded tile by tile from NASA only when you pick this style.</li>
+      <li>People and places use Natural Earth 5.1.2 city points, National Park Service history and UNESCO World Heritage records. Dots show approximate locations.</li>
+      <li>Classroom lessons link to the NASA Scientific Visualization Studio. No video is hosted here.</li>
+      <li>Ozone measurements come from NASA Ozone Watch. Deep time readings link to USGS and the National Park Service.</li>
+      <li>Earth case studies use USGS public-domain facts. Each example links to its source. These selected points do not give global coverage.</li>
       <li>Globe drawing: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT).</li>
     </ul>
     <form method="dialog"><button type="submit">Close</button></form>
@@ -138,7 +271,7 @@
   <footer>
     <a href="#about" id="about-link">About</a> ·
     <a href="tools/cors-check.html">Data source check</a> ·
-    <a href="https://github.com/jonathansewe/World_globe">Source code (GPL-3.0)</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/jonathansewe/World_globe">Source code (GPL-3.0)</a>
   </footer>
 
   <script src="vendor/globe.gl-2.46.2.min.js"></script>

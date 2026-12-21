@@ -83,3 +83,20 @@ test('otherConflictsQuery takes armed conflicts that are not wars or battles, on
   assert.ok(!q.includes('VALUES'), 'VALUES inside NOT EXISTS made WDQS return HTTP 500');
   assert.ok(!q.includes('UNION') && !q.includes('#'));
 });
+
+test('reviewed IDs survive the filter, deferred IDs and duplicate century records stay out', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (p) => JSON.parse(readFileSync(p));
+  const review = read('data-src/war-review.json');
+  const ids = new Set();
+  for (const c of Object.keys(read('public/data/conflicts/index.json').centuries)) {
+    const rows = read('public/data/conflicts/' + c + '.json').wars;
+    assert.equal(new Set(rows.map((r) => r[0])).size, rows.length);
+    for (const row of rows) ids.add(row[0]);
+  }
+  // COW inter-state wars 82, 121 and 184. Do not lose them if the register changes.
+  for (const id of [150229, 1551794, 1050999]) assert.ok(ids.has(id), 'missing Q' + id);
+  for (const id of Object.keys(review.retain)) assert.ok(ids.has(Number(id)));
+  for (const id of Object.values(review.defer).flat()) assert.ok(!ids.has(id));
+  assert.ok(!ids.has(83055) && !ids.has(25906338));
+});

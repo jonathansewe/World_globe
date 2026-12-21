@@ -34,3 +34,12 @@
 # Headlines change every 6 hours.
 /data/news/*
   Cache-Control: public, max-age=900
+
+/data/topics.json
+  Cache-Control: public, max-age=3600
+/data/lessons.json
+  Cache-Control: public, max-age=3600
+/data/conflicts/*
+  Cache-Control: public, max-age=3600
+/data/tv-embeds.json
+  Cache-Control: public, max-age=3600
