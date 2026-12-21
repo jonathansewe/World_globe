@@ -1,3 +1,11 @@
+## Mobile startup review • 2026-12-21
+
+Stacked on #55 at `942f6a810ad8722f5e2362267a25c81522377c73`. Implementation `f5b3be06381cebe2ae0dfc02af4ce8dd4cc7803b` overlaps map requests with the renderer, starts Layers closed on phones and reuses one WebGL 2 context. No data changes. The first browser run paused before a marker appeared, reproduced twice in three trials. Test fix `7d59065866f1ee077754463489e8c84de7729dd9` waits for visibility before pausing. Local `node scripts/smoke-atlas.mjs`, `npm ci --offline`, `npm run validate` (242 features, 0.73 MB), `npm run test:unit` (70) and `npm test` (98) passed. See startup.png in the screenshots artifact.
+
+At the root, three fresh mobile Lighthouse 13.9.1 runs per version scored 25, 14, 25 on #55 and 64, 64, 64 here. Chromium 156 used SwiftShader with simulated mobile throttling and an uncompressed loopback server. Median first paint improved from 11.76 to 0.91 s. Total blocking time remained high at 7.39 s. In four alternating pairs at 4 Mbps, the first observed complex map draw was slower (7.52 to 8.15 s). A second rotating test recorded a full-size oriented globe sooner (10.03 to 7.93 s, three runs each). First-draw gains are inconclusive.
+
+Next check exact-head CI and preview, then profile the renderer and map construction on a compressed hosted build and physical phones. M6 Performance remains 16 points short locally. Independent review and live verification remain open.
+
 ## Combined review • 2026-12-21
 
 Implementation `973cf7092685e38977f43aecb87e0c12df218fc1` includes #50–54 on main `305538f7a08379e01d6e5ec03e14d3f2d5072f94`. Kept the World Bank refresh and all 219 locality files as published. The offline HTTPS recount corrected nine counts, preserving freshness, empty intervals and all 21 failures for the 15:20:42 UTC index. A second recount was clean. The Stockholm case study links to the 1972 UN Yearbook, p. 319.
