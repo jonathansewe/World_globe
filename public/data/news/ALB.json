@@ -3,147 +3,119 @@
  "codes": [
   "AL"
  ],
- "fetched": "2026-12-15T10:05:01Z",
+ "fetched": "2026-12-22T00:36:33Z",
  "articles": [
   {
-   "title": "Cody Rhodes mund Zilla Fatu në ndeshjen kryesore , Liv Morgan dhe Kevin Owens fitojnë : rezultatet e plota të John Cena Classic",
-   "url": "https://24-ore.com/cody-rhodes-mund-zilla-fatu-ne-ndeshjen-kryesore-liv-morgan-dhe-kevin-owens-fitojne-rezultatet-e-plota-te-john-cena-classic/",
+   "title": "A do të kandidojë për Bashkinë e Tiranës ? Ja si përgjigjet Blendi Klosi",
+   "url": "https://mapo.al/a-do-te-kandidoje-per-bashkine-e-tiranes-ja-si-pergjigjet-blendi-klosi-i7273292",
+   "domain": "mapo.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:30:00Z"
+  },
+  {
+   "title": "Besnik Berisha Calls for Reflection After Serious Incident in Malisheva",
+   "url": "https://albeu.com/english/besnik-berisha-calls-for-reflection-after-serious-incident-in-malisheva/1149960/",
+   "domain": "albeu.com",
+   "lang": "English",
+   "seen": "2026-12-21T23:30:00Z"
+  },
+  {
+   "title": "Donika Kadaj - Bujupi calls for Qëndresa immediate release : She is a victim of violence",
+   "url": "https://albeu.com/english/donika-kadaj-bujupi-calls-for-qendresas-immediate-release-she-is-a-victim-of-violence/1149964/",
+   "domain": "albeu.com",
+   "lang": "English",
+   "seen": "2026-12-21T23:30:00Z"
+  },
+  {
+   "title": "Holiday Leftovers ? Get Them in the Fridge Within Two Hours",
+   "url": "http://fax.al/news/49400346/holiday-leftovers-get-them-in-the-fridge-within-two-hours",
+   "domain": "fax.al",
+   "lang": "English",
+   "seen": "2026-12-21T23:30:00Z"
+  },
+  {
+   "title": "IGJEO : Reshje intensive shiu në Vlorë e Shkodër",
+   "url": "https://ata.gov.al/2026/12/21/igjeo-reshje-intensive-shiu-ne-vlore-e-shkoder/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "KIEV – Zelensky paralajmëron për sulm të ri raketor rus , pas bombardimeve vdekjeprurëse me dronë",
+   "url": "https://ata.gov.al/2026/12/21/kiev-zelensky-paralajmeron-per-sulm-te-ri-raketor-rus-pas-bombardimeve-vdekjeprurese-me-drone/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "Bardhi : Projektligji për financimin e partive nuk trajton paratë e padeklaruara",
+   "url": "https://ata.gov.al/2026/12/21/bardhi-projektligji-per-financimin-e-partive-nuk-trajton-parate-e-padeklaruara/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "SUDAN – Të paktën 43 të vdekur dhe 47 të plagosur nga shembja e tunelit në një minierë ari",
+   "url": "https://ata.gov.al/2026/12/21/sudan-te-pakten-43-te-vdekur-dhe-47-te-plagosur-nga-shembja-e-tunelit-ne-nje-miniere-ari/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "Gjiknuri : Kufizime për financim të partive",
+   "url": "https://ata.gov.al/2026/12/21/gjiknuri-kufizime-per-financim-te-partive/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "KIEV – Kanadaja akordon 3 , 15 miliardë dollarë ndihmë financiare për Ukrainën për 2027 - n",
+   "url": "https://ata.gov.al/2026/12/21/kiev-kanadaja-akordon-315-miliarde-dollare-ndihme-financiare-per-ukrainen-per-2027-n/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "Përmbytje për herë të shtatë në Pogradec / 3 banesa sërish nën ujë , banorët : Investimi i ri nuk e zgjidhi problemin",
+   "url": "https://mapo.al/permbytje-per-here-te-shtate-ne-pogradec-3-banesa-serish-nen-uje-banoret-investimi-i-ri-nuk-e-zgjidhi-problemin-i7273294",
+   "domain": "mapo.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "ROMË – Antonelli rikthen titullin e Formula 1 në Itali pas 73 vitesh , Meloni e pret në Palazzo Chigi – ATSH",
+   "url": "https://ata.gov.al/2026/12/21/rome-antonelli-rikthen-titullin-e-formula-1-ne-itali-pas-73-vitesh-meloni-e-pret-ne-palazzo-chigi/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "Nufi : Forcim i bashkëpunimit me NATO kundër kërcënimeve hibride dhe dezinformimit",
+   "url": "https://ata.gov.al/2026/12/21/nufi-forcim-i-bashkepunimit-me-nato-kunder-kercenimeve-hibride-dhe-dezinformimit/",
+   "domain": "ata.gov.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T23:15:00Z"
+  },
+  {
+   "title": "Kosova dhe Shqipëria bëhen bashkë në Eurovizion , Erdi Teheci : Jehonë ndërkombëtare për Fest 65 , optimist për rrugëtimin evropian",
+   "url": "https://rtsh.al/kosova-dhe-shqiperia-behen-bashke-ne-eurovizion-erdi-teheci-jehone-nderkombetare-per-fest-65-optimist-per-rrugetimin-evropian/",
+   "domain": "rtsh.al",
+   "lang": "Albanian",
+   "seen": "2026-12-21T13:15:00Z"
+  },
+  {
+   "title": "Drafti i reformës së pensioneve : mosha e daljes në pension barazohet në 67 vjeç për burrat dhe gratë në vitin 2043",
+   "url": "https://24-ore.com/drafti-i-reformes-se-pensioneve-mosha-e-daljes-ne-pension-barazohet-ne-67-vjec-per-burrat-dhe-grate-ne-vitin-2043/",
    "domain": "24-ore.com",
    "lang": "Albanian",
-   "seen": "2026-12-15T04:30:00Z"
+   "seen": "2026-12-21T13:15:00Z"
   },
   {
-   "title": "Trump në G20 : negociatat me Turqinë për F - 35 vazhdojnë , Ankaraja ka pranuar të largojë S - 400 - ët",
-   "url": "https://24-ore.com/trump-ne-g20-negociatat-me-turqine-per-f-35-vazhdojne-ankaraja-ka-pranuar-te-largoje-s-400-et/",
+   "title": "Rifillon sot në Athinë gjyqi i apelit për shtjen Predator",
+   "url": "https://24-ore.com/rifillon-sot-ne-athine-gjyqi-i-apelit-per-ceshtjen-predator/",
    "domain": "24-ore.com",
    "lang": "Albanian",
-   "seen": "2026-12-15T04:30:00Z"
-  },
-  {
-   "title": "Ricardo Falla fiton në moshën 94 - vjeçare çmimin kombëtar të letërsisë Miguel Ángel Asturias 2026 të Guatemalës – 24 ore",
-   "url": "https://24-ore.com/ricardo-falla-fiton-ne-moshen-94-vjecare-cmimin-kombetar-te-letersise-miguel-angel-asturias-2026-te-guatemales/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-15T03:30:00Z"
-  },
-  {
-   "title": "Senatorët Banks dhe Kim paraqesin projektligjin dypartiak që i jep Departamentit të Tregtisë fuqi të ndalojë përkohësisht modelet më të fuqishme të inteligjencës artificiale",
-   "url": "https://24-ore.com/senatoret-banks-dhe-kim-paraqesin-projektligjin-dypartiak-qe-i-jep-departamentit-te-tregtise-fuqi-te-ndaloje-perkohesisht-modelet-me-te-fuqishme-te-inteligjences-artificiale/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-15T03:30:00Z"
-  },
-  {
-   "title": "Demokratët e Komitetit të Mbikëqyrjes kërkojnë hetim të plotë për rrjetin e Epstein - it pas raportit të ri të New York Times",
-   "url": "https://24-ore.com/demokratet-e-komitetit-te-mbikeqyrjes-kerkojne-hetim-te-plote-per-rrjetin-e-epstein-it-pas-raportit-te-ri-te-new-york-times/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-15T03:30:00Z"
-  },
-  {
-   "title": "Një kapitull i ri për futbollin italian , Armand Duka uron Gallianin për zgjedhjen në krye të FIGC - së",
-   "url": "https://24-ore.com/nje-kapitull-i-ri-per-futbollin-italian-armand-duka-uron-gallianin-per-zgjedhjen-ne-krye-te-figc-se/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Arinj pelushi në Miami simbolizojnë fëmijët ukrainas",
-   "url": "https://kohajone.com/bota/arinj-pelushi-miami-simbolizojne-femijet-ukrainas/",
-   "domain": "kohajone.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Qyteti i Gjelbër Human : Ndryshimet ligjore u lejojnë ndotësve të veprojnë në kushte të vjetruara – 24 ore",
-   "url": "https://24-ore.com/qyteti-i-gjelber-human-ndryshimet-ligjore-u-lejojne-ndotesve-te-veprojne-ne-kushte-te-vjetruara/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Ano Kipseli : hetim administrativ për policin që lidhi me pranga në kangjella gruan astmatike , 41 - vjeçarja rrëfen dëmtimin dhe krizën e astmës",
-   "url": "https://24-ore.com/ano-kipseli-hetim-administrativ-per-policin-qe-lidhi-me-pranga-ne-kangjella-gruan-astmatike-41-vjecarja-rrefen-demtimin-dhe-krizen-e-astmes/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "​Supremja anulon dënimet me burgim të përjetshëm për vrasjen e rëndë të Bedri Rexhepit , shtjen e kthen në rigjykim",
-   "url": "https://24-ore.com/supremja-anulon-denimet-me-burgim-te-perjetshem-per-vrasjen-e-rende-te-bedri-rexhepit-ceshtjen-e-kthen-ne-rigjykim/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Ujësjellës - Kanalizimet Durrës njoftim për qytetarët : Nesër ndërprerje e përkohshme e furnizimit me ujë",
-   "url": "https://kohajone.com/aktualitet/ujesjelles-kanalizimet-durres-njoftim-per-qytetaret-neser-nderprerje-e-perkohshme-e-furnizimit-me-uje/",
-   "domain": "kohajone.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Irani po përgatit sulme terroriste në Europë ? Zbulohet plani sekret , ja kush është grupi i rrezikshëm HAYI",
-   "url": "https://24-ore.com/irani-po-pergatit-sulme-terroriste-ne-europe-zbulohet-plani-sekret-ja-kush-eshte-grupi-i-rrezikshem-hayi/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Princi saudit i kurorës në G20 : të rikthehet lundrimi normal në Hormuz , korridoret e energjisë janë thelbësore për ekonominë botërore",
-   "url": "https://24-ore.com/princi-saudit-i-kurores-ne-g20-te-rikthehet-lundrimi-normal-ne-hormuz-korridoret-e-energjise-jane-thelbesore-per-ekonomine-boterore/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Policia Rrugore në aksion në Tiranë , mbi 9 mijë gjoba në një javë dhe 25 shoferë të arrestuar e të proceduar",
-   "url": "https://24-ore.com/policia-rrugore-ne-aksion-ne-tirane-mbi-9-mije-gjoba-ne-nje-jave-dhe-25-shofere-te-arrestuar-e-te-proceduar/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Kryeministri estonez Michal nuk do të kandidojë për një mandat të ri , Urmas Paet bëhet kandidati kryesor i Partisë së Reformës",
-   "url": "https://24-ore.com/kryeministri-estonez-michal-nuk-do-te-kandidoje-per-nje-mandat-te-ri-urmas-paet-behet-kandidati-kryesor-i-partise-se-reformes/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Një çelës i fshehur i dhimbjes në mbaresat nervore e ktheu plotësisht dhimbjen e artritit te minjtë për dy ditë , tregon një studim – 24 ore",
-   "url": "https://24-ore.com/nje-celes-i-fshehur-i-dhimbjes-ne-mbaresat-nervore-e-ktheu-plotesisht-dhimbjen-e-artritit-te-minjte-per-dy-dite-tregon-nje-studim/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Plagosja e deputetit në protestë nga efektivi , Prokuroria : Është qëlluar pa urdhër eprorësh",
-   "url": "https://kohajone.com/aktualitet/plagosja-e-deputetit-ne-proteste-nga-efektivi-prokuroria-eshte-qelluar-pa-urdher-eproresh/",
-   "domain": "kohajone.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Masa sigurie për 6 efektivë policie për dhunën në protesta , 5 në arrest shtëpie",
-   "url": "https://24-ore.com/masa-sigurie-per-6-efektive-policie-per-dhunen-ne-protesta-5-ne-arrest-shtepie/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Ligji për punëtorët sërish në Kuvend , Mickoski i bën thirrje opozitës ta votojë",
-   "url": "https://24-ore.com/ligji-per-punetoret-serish-ne-kuvend-mickoski-i-ben-thirrje-opozites-ta-votoje/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
-  },
-  {
-   "title": "Elbasan , nëna e dy fëmijëve në betejë me tumorin e rrallë kërkon ndihmë për kurimin 100 mijë euro",
-   "url": "https://24-ore.com/elbasan-nena-e-dy-femijeve-ne-beteje-me-tumorin-e-rralle-kerkon-ndihme-per-kurimin-100-mije-euro/",
-   "domain": "24-ore.com",
-   "lang": "Albanian",
-   "seen": "2026-12-14T17:45:00Z"
+   "seen": "2026-12-21T06:15:00Z"
   }
  ]
 }
