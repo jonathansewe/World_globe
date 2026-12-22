@@ -361,3 +361,8 @@ Add three environment and society questions to the existing case-study menu, bri
 
 - [x] Compare #55 and the startup change in the same mobile Lighthouse profile. Cover delayed and missing renderer responses, keyboard search and a single WebGL context. See HANDOFF.md for results and limits.
 - [ ] Reach Performance ≥ 80 with Accessibility and Best Practices ≥ 90. Local software WebGL medians were 64, 100 and 100. Verify the hosted build with live PageSpeed and physical devices before closing this item.
+
+### M6 renderer follow-up • 2026-12-22
+
+- [x] Profile startup and the first country selection on #56, retain all present-day polygon parts and compare paired mobile browser runs. See HANDOFF.md for evidence and limitations.
+- [ ] Verify physical phone responsiveness, hosted preview and live PageSpeed. Local software WebGL Performance stayed at 63. Keep the target of 80.

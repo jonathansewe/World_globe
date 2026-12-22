@@ -1,3 +1,11 @@
+## Renderer review • 2026-12-22
+
+Implementation `b2140864417e587597b163a1a2e2ac06f8b78155` on #56 `923d2c4c26e8138dfba94050769f35008bf97f2d`. CPU profiling found the longest startup callback in polygon construction and a larger resize stall opening a country on mobile. Draw both faces of the transparent country materials together. The first phone map retains 242 features and 711 meshes in 2,135 draws, down from 3,557.
+
+Three paired Chromium 156 SwiftShader runs at 412 × 823, 1.75 DPR, 4 Mbps and 120 ms latency tapped Libya on the first frame with visible land. Median time from touch dispatch to the first frame with the panel title fell from 9.724 to 5.920 s. First visible land was effectively unchanged at 7.821 versus 7.779 s. Three separate Lighthouse 13.9.1 mobile runs per revision had the same Performance median of 63. Startup blocking time rose from 7.190 to 7.298 s. No physical phone result.
+
+Local `node scripts/smoke-atlas.mjs`, `npm ci --offline`, `npm run validate` (242 features), `npm run test:unit` (70) and `npm test` (99) passed. Next review the exact head, preview, real-device GPU and resize behavior. Performance remains below the target of 80. No deployment.
+
 ## Mobile startup review • 2026-12-21
 
 Stacked on #55 at `942f6a810ad8722f5e2362267a25c81522377c73`. Implementation `f5b3be06381cebe2ae0dfc02af4ce8dd4cc7803b` overlaps map requests with the renderer, starts Layers closed on phones and reuses one WebGL 2 context. No data changes. The first browser run paused before a marker appeared, reproduced twice in three trials. Test fix `7d59065866f1ee077754463489e8c84de7729dd9` waits for visibility before pausing. Local `node scripts/smoke-atlas.mjs`, `npm ci --offline`, `npm run validate` (242 features, 0.73 MB), `npm run test:unit` (70) and `npm test` (98) passed. See startup.png in the screenshots artifact.
