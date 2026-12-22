@@ -43,6 +43,23 @@ export async function checkAtlas(browser, url) {
       for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
       window.__worldGlobe.globe.pauseAnimation();
     });
+    if (width === 390) {
+      const frame = await page.evaluate(() => {
+        const g = window.__worldGlobe.globe;
+        const shapes = g.polygonsData().reduce((count, { geometry }) =>
+          count + (geometry.type === 'MultiPolygon' ? geometry.coordinates.length : 1), 0);
+        let shells = 0;
+        g.scene().traverse((mesh) => {
+          if (mesh.geometry?.type === 'ConicPolygonGeometry') shells++;
+        });
+        return { features: g.polygonsData().length, shapes, shells, calls: g.renderer().info.render.calls };
+      });
+      assert.equal(frame.features, 242);
+      assert.equal(frame.shells, frame.shapes, 'Every map part keeps its mesh');
+      // One draw each for the cap, side and outline, with room for the globe and atmosphere.
+      assert.ok(frame.calls > 0 && frame.calls <= frame.shapes * 3 + 10, JSON.stringify(frame));
+      console.log('PASS  Phone map retains all ' + frame.shells + ' polygon meshes in ' + frame.calls + ' draws');
+    }
     await page.screenshot({ path: 'test-results/atlas-' + width + '.png', timeout: 60000 });
     const fit = await page.evaluate(() => {
       const boxes = ['#mast', '#search', '#layers', '#controls', '#zoom', 'footer']
