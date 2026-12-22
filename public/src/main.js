@@ -536,6 +536,21 @@ async function start() {
     })
     .onPolygonClick((f) => handleClick(f));
 
+  // Three normally draws transparent double-sided materials twice. The thin
+  // country shells can draw both faces in one pass. globe.gl creates new
+  // meshes asynchronously on map changes, so include them at render time.
+  const scene = globe.scene();
+  const beforeRender = scene.onBeforeRender;
+  const drawShellOnce = (mesh) => {
+    if (mesh.geometry?.type !== 'ConicPolygonGeometry' || !Array.isArray(mesh.material)) return;
+    for (const material of mesh.material) {
+      if (material.forceSinglePass === false) material.forceSinglePass = true;
+    }
+  };
+  scene.onBeforeRender = function (...args) {
+    beforeRender.apply(this, args);
+    scene.traverse(drawShellOnce);
+  };
   globe.globeMaterial().color.set(COLORS.ocean);
   el.addEventListener('pointermove', (e) => {
     pointer = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
