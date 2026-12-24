@@ -3,147 +3,126 @@
  "codes": [
   "CA"
  ],
- "fetched": "2026-12-17T13:04:41Z",
+ "fetched": "2026-12-24T13:52:53Z",
  "articles": [
   {
-   "title": "Beyond the Numbers : The Real Cost of Public Safety in Kelowna",
-   "url": "https://www.kelownadailycourier.ca/article_ab8fc027-9475-4f10-ad5e-49a1504a5c66.html",
-   "domain": "kelownadailycourier.ca",
-   "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "First Hydrogen Secures Interest in RoboticsCo",
-   "url": "https://www.theobserver.ca/press-releases/newsfile/first-hydrogen-secures-interest-in-roboticsco/",
-   "domain": "theobserver.ca",
-   "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Police faced major allegations in 2026 . One expert says it the tip of the iceberg – Winnipeg Free Press",
-   "url": "https://www.winnipegfreepress.com/canada/2026/12/17/police-faced-major-allegations-in-2026-one-expert-says-its-the-tip-of-the-iceberg",
-   "domain": "winnipegfreepress.com",
-   "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Porter : les pilotes concluent un accord avec la compagnie aérienne , évitant une grève",
-   "url": "https://www.granbyexpress.com/nouvelles-nationales/porter-les-pilotes-concluent-un-accord-avec-la-compagnie-aerienne-evitant-une-greve/",
-   "domain": "granbyexpress.com",
-   "lang": "French",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Sauna bathing has positive effects on lipid metabolism",
-   "url": "https://www.theobserver.ca/press-releases/globe-newswire/sauna-bathing-has-positive-effects-on-lipid-metabolism/",
-   "domain": "theobserver.ca",
-   "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Trump vetoes new bill requiring release of Epstein files minutes before deadline",
-   "url": "https://www.cbc.ca/news/world/epstein-trump-files-veto-9.7465054",
+   "title": "Packed facilities , cash crunch complicates N . L . Health Services maintenance planning",
+   "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/nlhs-maintenance-planning-9.7473586",
    "domain": "cbc.ca",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "EngineGo Expands Diesel Engine Technical Resource Library with Five New Publications",
-   "url": "https://www.theobserver.ca/press-releases/newsfile/enginego-expands-diesel-engine-technical-resource-library-with-five-new-publications/",
-   "domain": "theobserver.ca",
+   "title": "Tilray ending Pelham cannabis operations within weeks",
+   "url": "https://www.stcatharinesstandard.ca/business/niagara-region/pelham-tilray-cannabis-facility-closing/article_38e19d00-dd56-57ec-b9b8-3cb97927838d.html",
+   "domain": "stcatharinesstandard.ca",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Global economy enters 2027 increasingly dependent on AI investment , Atradius says",
-   "url": "https://www.intelligencer.ca/press-releases/pr-newswire/global-economy-enters-2027-increasingly-dependent-on-ai-investment-atradius-says/",
+   "title": "NAED Opens Online University Program to Train the Engineers Who Will Power the Next Generation of Satellites on Its PV - 1 and PV - 2 Tandem Space Cell Lines",
+   "url": "https://www.standard-freeholder.com/press-releases/globe-newswire/naed-opens-online-university-program-to-train-the-engineers-who-will-power-the-next-generation-of-satellites-on-its-pv-1-and-pv-2-tandem-space-cell-lines/",
+   "domain": "standard-freeholder.com",
+   "lang": "English",
+   "seen": "2026-12-24T01:15:00Z"
+  },
+  {
+   "title": "Canadian Investment Regulatory Organization Trade Resumption - IBC . H",
+   "url": "https://www.standard-freeholder.com/press-releases/pr-newswire/canadian-investment-regulatory-organization-trade-resumption-ibc-h/",
+   "domain": "standard-freeholder.com",
+   "lang": "English",
+   "seen": "2026-12-24T01:15:00Z"
+  },
+  {
+   "title": "Prime Drink Group Agrees to Extension of Deadline to Acquire Prime Capital Investments Inc .",
+   "url": "https://www.standard-freeholder.com/press-releases/business-wire/prime-drink-group-agrees-to-extension-of-deadline-to-acquire-prime-capital-investments-inc/",
+   "domain": "standard-freeholder.com",
+   "lang": "English",
+   "seen": "2026-12-24T01:15:00Z"
+  },
+  {
+   "title": "Let kindness be contagious this Christmas",
+   "url": "https://www.standard-freeholder.com/opinion/community-editorial-board-kindness-contagious-christmas/",
+   "domain": "standard-freeholder.com",
+   "lang": "English",
+   "seen": "2026-12-24T01:15:00Z"
+  },
+  {
+   "title": "The Raiders extend Aidan OConnell contract for $20 million : he will remain Fernando Mendoza backup",
+   "url": "https://dose.ca/2026/12/23/the-raiders-extend-aidan-oconnells-contract-for-20-million-he-will-remain-fernando-mendozas-backup/",
+   "domain": "dose.ca",
+   "lang": "English",
+   "seen": "2026-12-24T01:15:00Z"
+  },
+  {
+   "title": "Sranan Gold Closes Oversubscribed Private Placement for Approximately C$2 . 96 Million",
+   "url": "https://www.intelligencer.ca/press-releases/newsfile/sranan-gold-closes-oversubscribed-private-placement-for-approximately-c2-96-million/",
    "domain": "intelligencer.ca",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Singapour ouvrira un haut - commissariat à Ottawa , a annoncé son premier ministre",
-   "url": "https://www.granbyexpress.com/nouvelles-nationales/singapour-ouvrira-un-haut-commissariat-a-ottawa-a-annonce-son-premier-ministre/",
-   "domain": "granbyexpress.com",
-   "lang": "French",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Abbotsford Canucks split first - ever series with Hamilton Hammers",
-   "url": "https://missioncityrecord.com/2026/12/16/abbotsford-canucks-split-first-ever-series-with-hamilton-hammers/",
-   "domain": "missioncityrecord.com",
+   "title": "Conifex Secures Additional Financing to Support Restart of Mackenzie Sawmill",
+   "url": "https://www.standard-freeholder.com/press-releases/globe-newswire/conifex-secures-additional-financing-to-support-restart-of-mackenzie-sawmill/",
+   "domain": "standard-freeholder.com",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "N . S . women desperate for solutions to painful and lengthy wait for gynecology care – Winnipeg Free Press",
-   "url": "https://www.winnipegfreepress.com/arts-and-life/life/2026/12/17/n-s-women-desperate-for-solutions-to-painful-and-lengthy-wait-for-gynecology-care",
-   "domain": "winnipegfreepress.com",
+   "title": "Canadian Investment Regulatory Organization Trading Halt - CPH",
+   "url": "https://www.standard-freeholder.com/press-releases/pr-newswire/canadian-investment-regulatory-organization-trading-halt-cph/",
+   "domain": "standard-freeholder.com",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Aucun changement prévu pour les médailles militaires attribuées aux anciens soldats",
-   "url": "https://www.granbyexpress.com/nouvelles-nationales/aucun-changement-prevu-pour-les-medailles-militaires-attribuees-aux-anciens-soldats/",
-   "domain": "granbyexpress.com",
-   "lang": "French",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Open Quantum Design and NYB . AI Partner to Accelerate Drug Discovery Using Canadian Quantum Technology and Singaporean AI",
-   "url": "https://www.theobserver.ca/press-releases/business-wire/open-quantum-design-and-nyb-ai-partner-to-accelerate-drug-discovery-using-canadian-quantum-technology-and-singaporean-ai/",
-   "domain": "theobserver.ca",
-   "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Israel December Dance Calendar : A Market in Tel Aviv , a Curated Independent Showcase in Jerusalem",
-   "url": "https://www.intelligencer.ca/press-releases/newsfile/israels-december-dance-calendar-a-market-in-tel-aviv-a-curated-independent-showcase-in-jerusalem/",
+   "title": "Dynacor Receives TSX Approval of Shareholder Rights Plan and Continues to Caution Shareholders Regarding Extension of Unsolicited Mini - Tender Offer",
+   "url": "https://www.intelligencer.ca/press-releases/globe-newswire/dynacor-receives-tsx-approval-of-shareholder-rights-plan-and-continues-to-caution-shareholders-regarding-extension-of-unsolicited-mini-tender-offer/",
    "domain": "intelligencer.ca",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Un groupe de sénateurs forme une nouvelle « coalition centriste » au Sénat",
-   "url": "https://www.granbyexpress.com/nouvelles-nationales/un-groupe-de-senateurs-forme-une-nouvelle-coalition-centriste-au-senat/",
-   "domain": "granbyexpress.com",
-   "lang": "French",
-   "seen": "2026-12-17T10:00:00Z"
-  },
-  {
-   "title": "Hisense to Unveil World First Multi - Primary RGB MiniLED TV at CES 2027",
-   "url": "https://www.theobserver.ca/press-releases/pr-newswire/hisense-to-unveil-worlds-first-multi-primary-rgb-miniled-tv-at-ces-2027/",
-   "domain": "theobserver.ca",
+   "title": "2006 : Bob Gainey fired Claude Julien … and then offered him an assistant coach position",
+   "url": "https://dose.ca/2026/12/23/2006-bob-gainey-fired-claude-julien-and-then-offered-him-an-assistant-coach-position/",
+   "domain": "dose.ca",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Zydus and Formycon : FYB206 Becomes First Publicly Announced Keytruda® Biosimilar Accepted for Review by Health Canada",
-   "url": "https://www.theobserver.ca/press-releases/pr-newswire/zydus-and-formycon-fyb206-becomes-first-publicly-announced-keytruda-biosimilar-accepted-for-review-by-health-canada/",
-   "domain": "theobserver.ca",
+   "title": "Hamilton stabbing near Emerald and Barton : arrest made",
+   "url": "https://www.thespec.com/news/crime/hamilton-stabbing-near-emerald-and-barton-arrest-made/article_800bafaf-d061-56f0-919b-944e481af443.html",
+   "domain": "thespec.com",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Police faced major allegations in 2026 . One expert says it the tip of the iceberg",
-   "url": "https://www.kelownadailycourier.ca/news/national_news/article_48a2c460-ff56-5321-b46b-6a995419630f.html",
-   "domain": "kelownadailycourier.ca",
+   "title": "Days after Kelowna RCMP shakeup , city opens bid for tiered policing review | The Interior News",
+   "url": "https://interior-news.com/2026/12/23/days-after-kelowna-rcmp-shakeup-city-opens-bid-for-tiered-policing-review/",
+   "domain": "interior-news.com",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Investigation into F - 35 information leak still ongoing a year later",
-   "url": "https://ottawacitizen.com/public-service/defence-watch/investigation-f-35-information-leak/",
-   "domain": "ottawacitizen.com",
+   "title": "Spanish Mountain Gold Completes 60 km of Drilling and Announces Receipt of US$12 . 5 Million Second Instalment from Wheaton Precious Metals",
+   "url": "https://www.intelligencer.ca/press-releases/business-wire/spanish-mountain-gold-completes-60-km-of-drilling-and-announces-receipt-of-us12-5-million-second-instalment-from-wheaton-precious-metals/",
+   "domain": "intelligencer.ca",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
   },
   {
-   "title": "Tame Impala and Jennie are shocked by how huge Dracula became . Now , it headed to the Grammys – Winnipeg Free Press",
-   "url": "https://www.winnipegfreepress.com/arts-and-life/entertainment/2026/12/17/tame-impala-and-jennie-are-shocked-by-how-huge-dracula-became-now-its-headed-to-the-grammys",
-   "domain": "winnipegfreepress.com",
+   "title": "Canopy Growth Announces Chief Financial Officer Transition Plan",
+   "url": "https://www.standard-freeholder.com/press-releases/business-wire/canopy-growth-announces-chief-financial-officer-transition-plan/",
+   "domain": "standard-freeholder.com",
    "lang": "English",
-   "seen": "2026-12-17T10:00:00Z"
+   "seen": "2026-12-24T01:15:00Z"
+  },
+  {
+   "title": "Ni - Co Energy Announces Closing of $1 . 42 Million Flow - Through Private Placement",
+   "url": "https://www.standard-freeholder.com/press-releases/newsfile/ni-co-energy-announces-closing-of-1-42-million-flow-through-private-placement/",
+   "domain": "standard-freeholder.com",
+   "lang": "English",
+   "seen": "2026-12-24T01:15:00Z"
   }
  ]
 }
