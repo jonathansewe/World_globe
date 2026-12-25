@@ -3,140 +3,119 @@
  "codes": [
   "FI"
  ],
- "fetched": "2026-12-17T00:05:13Z",
+ "fetched": "2026-12-25T13:46:39Z",
  "articles": [
   {
-   "title": "Åländska barn får inte hamna i glappet mellan två lagstiftare – Hufvudstadsbladet",
-   "url": "https://www.hbl.fi/opinion/alandska-barn-far-inte-hamna-i-glappet-mellan-tva-lagstiftare/",
-   "domain": "hbl.fi",
-   "lang": "Swedish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "Liiga - tähdellä posketon peliaika , JYPin valmentajalta rajua peluutusta",
-   "url": "https://www.aamuposti.fi/urheilu/10049776",
+   "title": "Stubb ja Orpo : Pyhäjärvellä alas ammuttu kohde on erittäin todennäköisesti venäläinen risteilyohjus",
+   "url": "https://www.aamuposti.fi/uutissuomalainen/10072886",
    "domain": "aamuposti.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
+   "seen": "2026-12-25T12:00:00Z"
   },
   {
-   "title": "Gaudy Artist valloitti Vermon toistamiseen – Mielenkiintoinen hevonen | Urheilu",
-   "url": "https://www.aamuposti.fi/urheilu/10049743",
+   "title": "NHL - maalivahdit muistelevat joululahjojaan – Kevin Lankinen nukkui ensimmäisten omien patjojensa kanssa pari viikkoa",
+   "url": "https://www.sss.fi/2026/12/nhl-maalivahdit-muistelevat-joululahjojaan-kevin-lankinen-nukkui-ensimmaisten-omien-patjojensa-kanssa-pari-viikkoa/",
+   "domain": "sss.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Autonlatauslaite savutti Lemplässä – pelastuslaitos paikalle",
+   "url": "https://www.tamperelainen.fi/paikalliset/10072850",
+   "domain": "tamperelainen.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Kiina vaatii Yhdysvaltoja lopettamaan Kuuban uhkailun",
+   "url": "https://www.aamuposti.fi/uutissuomalainen/10072817",
    "domain": "aamuposti.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
+   "seen": "2026-12-25T12:00:00Z"
   },
   {
-   "title": "Tutkijat selvittivät kulttikomediasta tutun ilmiön",
-   "url": "https://www.aamuposti.fi/uutissuomalainen/10049772",
-   "domain": "aamuposti.fi",
+   "title": "Pappeja on mitä erikoisimmissa paikoissa – lentoasemapappi Hanna Similä kävelee työssn niin paljon , että jalkoja pakottaa",
+   "url": "https://www.tamperelainen.fi/incoming/10070484",
+   "domain": "tamperelainen.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
+   "seen": "2026-12-25T12:00:00Z"
   },
   {
-   "title": "Opettaja teippasi lasten suut umpeen Ruotsissa – tuomio tuli",
-   "url": "https://www.aamuposti.fi/uutissuomalainen/10049694",
-   "domain": "aamuposti.fi",
+   "title": "Keskosvasikka Eeppisestä tuli 300 - kiloinen sonnipoika ja Joona Hämäläisen paras kaveri",
+   "url": "https://www.esaimaa.fi/paikalliset/10069965",
+   "domain": "esaimaa.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
+   "seen": "2026-12-25T12:00:00Z"
   },
   {
-   "title": "Valmentajaa vaihtanut Pelicans voitti , JYPin tuloskunto yskii",
-   "url": "https://www.aamuposti.fi/urheilu/10049726",
-   "domain": "aamuposti.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "Kvällskollen med HBL",
-   "url": "https://www.hbl.fi/finland/kvallskollen-med-hbl-R14V9/",
-   "domain": "hbl.fi",
-   "lang": "Swedish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "Afrikkalaisen sikaruton tartunta - alue laajenee entisestn",
-   "url": "https://www.aamuposti.fi/uutissuomalainen/10049650",
-   "domain": "aamuposti.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "Reuters : YK : n turvallisuusneuvoston koenestys ei tuonut sopua uudesta psihteerist",
-   "url": "https://yle.fi/uutiset/lyhyesti/74-20262806",
-   "domain": "yle.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "Suomen rallilupaus palaa erikoiskokeille",
-   "url": "https://www.aamuposti.fi/urheilu/10049794",
-   "domain": "aamuposti.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "Lukolta passitettiin kolme pelaajaa suihkuun Jokerit - ottelussa",
-   "url": "https://www.aamuposti.fi/urheilu/10049704",
-   "domain": "aamuposti.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "Tällainen on Nvidian kehittämä maailman tehokkain supersiru",
-   "url": "https://tekniikanmaailma.fi/lehti/19b-2024/maailman-tehokkain-supersiru/",
-   "domain": "tekniikanmaailma.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T21:15:00Z"
-  },
-  {
-   "title": "TIS - Mira : Surullinen uutinen",
-   "url": "https://www.seiska.fi/kotimaa/tis-mira-surullinen-uutinen/2353569",
-   "domain": "seiska.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T07:30:00Z"
-  },
-  {
-   "title": "Mehujn popsiminen hermössä ei auta , saksalaistutkijat kertovat",
-   "url": "https://www.ksml.fi/uutissuomalainen/10046673",
-   "domain": "ksml.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T07:30:00Z"
-  },
-  {
-   "title": "Mielipide | Gloriassa ennakkoluulot hälvenevät",
-   "url": "https://www.ksml.fi/paakirjoitus-mielipide/10043858",
-   "domain": "ksml.fi",
-   "lang": "Finnish",
-   "seen": "2026-12-16T07:30:00Z"
-  },
-  {
-   "title": "Nolasimme itsemme – Juuse Saros jätettiin yksin murskajaisissa",
-   "url": "https://www.kymensanomat.fi/urheilu/10046628",
+   "title": "EM - pronssi oli välitavoite – olympiaunelma siivitt lentopallomaajoukkuetta",
+   "url": "https://www.kymensanomat.fi/urheilu/10072906",
    "domain": "kymensanomat.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T07:30:00Z"
+   "seen": "2026-12-25T12:00:00Z"
   },
   {
-   "title": "Terapeutti - Ville pyrkii eduskuntaan Helsingistä",
-   "url": "https://www.ksml.fi/uutissuomalainen/10046613",
-   "domain": "ksml.fi",
+   "title": "Ydinkeskustan 1800 - luvun arvotalon uutuusravintolan avaaminen siirtyy – Sisäpihalle tulossa jättimäinen terassi",
+   "url": "https://www.tamperelainen.fi/paikalliset/10070493",
+   "domain": "tamperelainen.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T07:30:00Z"
+   "seen": "2026-12-25T12:00:00Z"
   },
   {
-   "title": "Kela : Toistuvat toimeentulovaikeudet yhteydessä ahdistus - ja masennusoireiluun",
-   "url": "https://www.kymensanomat.fi/uutissuomalainen/10046471",
+   "title": "Presidentti Stubb ja pministeri Petteri Orpo pitävt tiedotustilaisuuden puoli yhdelt",
+   "url": "https://www.aamuposti.fi/uutissuomalainen/10072819",
+   "domain": "aamuposti.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Suomen ilmatilassa pudotettu kohde oli todennäköisesti venäläinen risteilyohjus – Orpo : Riski tahattomasta eskalaatiosta on todellinen",
+   "url": "https://www.kymensanomat.fi/uutissuomalainen/10072858",
    "domain": "kymensanomat.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T07:30:00Z"
+   "seen": "2026-12-25T12:00:00Z"
   },
   {
-   "title": "Pahamaineinen venäläinen sotilasryhmä kertoo keskeyttäneensä toimintansa tappioiden vuoksi",
-   "url": "https://www.kymensanomat.fi/uutissuomalainen/10046566",
-   "domain": "kymensanomat.fi",
+   "title": "Susijengin Slovenia - kaadossa loistanut Amzil siirtyy Turkista Italian psarjaan",
+   "url": "https://www.aamuposti.fi/urheilu/10072848",
+   "domain": "aamuposti.fi",
    "lang": "Finnish",
-   "seen": "2026-12-16T07:30:00Z"
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Valioliigan kausi ei ole edes puolivälissä , mutta Arsenal on BBC : n jalkapallotoimittajien yksimielinen suosikki mestariksi",
+   "url": "https://www.aamuposti.fi/urheilu/10072808",
+   "domain": "aamuposti.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Lukijalta | Ruokahävikki on kallis jouluperinne – Onko aina pakko olla sitä rosollia , jos sitä ei kukaan syö ?",
+   "url": "https://www.tamperelainen.fi/paakirjoitus-mielipide/10069144",
+   "domain": "tamperelainen.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Imatran kaupungin laskutustietoja on voinut ptyä ulkopuolisille tietomurron seurauksena",
+   "url": "https://www.esaimaa.fi/paikalliset/10072878",
+   "domain": "esaimaa.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Suomessa on kristitty enemmistö vielä 2070 , tutkimus sanoo – asiantuntija suhtautuu ennusteeseen varauksella",
+   "url": "https://www.aamuposti.fi/uutissuomalainen/10072865",
+   "domain": "aamuposti.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
+  },
+  {
+   "title": "Pikkutoimittajalta | Toivon , että opin tiedettä – Tällaisia toiveita Lielahden oppilaat esittivät Korvatunturin kouluosastolle",
+   "url": "https://www.tamperelainen.fi/paikalliset/10070806",
+   "domain": "tamperelainen.fi",
+   "lang": "Finnish",
+   "seen": "2026-12-25T12:00:00Z"
   }
  ]
 }
