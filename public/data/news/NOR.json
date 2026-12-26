@@ -3,42 +3,35 @@
  "codes": [
   "NO"
  ],
- "fetched": "2026-12-19T21:18:15Z",
+ "fetched": "2026-12-26T21:49:42Z",
  "articles": [
   {
-   "title": "Luigi Mangione dømt til over 35 års fengsel",
-   "url": "https://www.nrk.no/artikkel/luigi-mangione-domt-til-over-35-ars-fengsel-1536538",
-   "domain": "nrk.no",
+   "title": "Assad - regimets viseforsvarsminister pågrepet",
+   "url": "https://www.dagsavisen.no/notice/10700405",
+   "domain": "dagsavisen.no",
    "lang": "Norwegian",
-   "seen": "2026-12-19T01:00:00Z"
+   "seen": "2026-12-26T06:30:00Z"
   },
   {
-   "title": "Alvorleg trafikkulykke i Ålesund - knuste bildelar ligg strødd i vegen",
-   "url": "https://www.nrk.no/artikkel/alvorleg-trafikkulykke-i-alesund-knuste-bildelar-ligg-strodd-i-vegen-1536537",
-   "domain": "nrk.no",
-   "lang": "NorwegianNynorsk",
-   "seen": "2026-12-19T01:00:00Z"
-  },
-  {
-   "title": "Lærdal , Trafikk | Bil har køyrt i fjellveggen i Borgund",
-   "url": "https://www.sognavis.no/bil-har-koyrt-i-fjellveggen-i-borgund/s/80-115-54373",
-   "domain": "sognavis.no",
-   "lang": "NorwegianNynorsk",
-   "seen": "2026-12-19T01:00:00Z"
-  },
-  {
-   "title": "Filmet da lastebil med 300 griser veltet : – Det kom noen stygge ord",
-   "url": "https://www.nrk.no/artikkel/filmet-da-lastebil-med-300-griser-veltet-det-kom-noen-stygge-ord-1536530",
-   "domain": "nrk.no",
+   "title": "Møre og Romsdal : Person omkom etter boligbrann",
+   "url": "https://www.dagsavisen.no/notice/10700404",
+   "domain": "dagsavisen.no",
    "lang": "Norwegian",
-   "seen": "2026-12-19T01:00:00Z"
+   "seen": "2026-12-26T06:30:00Z"
   },
   {
-   "title": "Nora Mørk med klar melding etter semifinaledramaet : – Vi er ikke maskiner",
-   "url": "https://www.nrk.no/artikkel/nora-mork-med-klar-melding-etter-semifinaledramaet-vi-er-ikke-maskiner-1536527",
-   "domain": "nrk.no",
+   "title": "Lokale nyheter , Forvaltning | Dallands neste store slag : – Vi har lang tradisjon i å gå foran",
+   "url": "https://www.pd.no/dallands-neste-store-slag-vi-har-lang-tradisjon-i-a-ga-foran/s/80-40-41253",
+   "domain": "pd.no",
    "lang": "Norwegian",
-   "seen": "2026-12-19T01:00:00Z"
+   "seen": "2026-12-26T06:30:00Z"
+  },
+  {
+   "title": "Politikere må vise større tillit til folk",
+   "url": "https://www.dagsavisen.no/kommentar/stol-pa-oss/10700273",
+   "domain": "dagsavisen.no",
+   "lang": "Norwegian",
+   "seen": "2026-12-26T06:30:00Z"
   }
  ]
 }
