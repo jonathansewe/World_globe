@@ -17,11 +17,11 @@
    ],
    "hog": [
     {
-     "qid": "Q23038705",
-     "name": "Evelyn Wever-Croes",
-     "start": "2017-11-17",
+     "qid": "Q1268462",
+     "name": "Mike Eman",
+     "start": "2025-03-28",
      "human": true,
-     "wiki": "https://en.wikipedia.org/wiki/Evelyn_Wever-Croes"
+     "wiki": "https://en.wikipedia.org/wiki/Mike_Eman"
     }
    ]
   },
@@ -77,11 +77,11 @@
    "hos": [],
    "hog": [
     {
-     "qid": "Q98079363",
-     "name": "Ellis Webster",
-     "start": "2020-06-30",
+     "qid": "Q56235950",
+     "name": "Cora Richardson-Hodge",
+     "start": "2025-02-27",
      "human": true,
-     "wiki": "https://en.wikipedia.org/wiki/Ellis_Webster"
+     "wiki": "https://en.wikipedia.org/wiki/Cora_Richardson-Hodge"
     }
    ]
   },
@@ -1567,11 +1567,11 @@
    ],
    "hog": [
     {
-     "qid": "Q556712",
-     "name": "Aksel V. Johannesen",
-     "start": "2015-09-15",
+     "qid": "Q69304565",
+     "name": "Beinir Johannesen",
+     "start": "2026-04-13",
      "human": true,
-     "wiki": "https://en.wikipedia.org/wiki/Aksel_V._Johannesen"
+     "wiki": "https://en.wikipedia.org/wiki/Beinir_Johannesen"
     }
    ]
   },
@@ -2068,10 +2068,11 @@
    ],
    "hog": [
     {
-     "qid": "Q25752002",
-     "name": "Alfred Cannan",
+     "qid": "Q112577965",
+     "name": "Chris Thomas",
+     "start": "2026-10-13",
      "human": true,
-     "wiki": "https://en.wikipedia.org/wiki/Alfred_Cannan"
+     "wiki": "https://en.wikipedia.org/wiki/Chris_Thomas_(Manx_politician)"
     }
    ]
   },
@@ -2123,7 +2124,7 @@
   },
   "IRN": {
    "qid": "Q794",
-   "hosOffice": "President of Iran",
+   "hosOffice": "Supreme Leader of Iran",
    "hogOffice": "President of Iran",
    "hos": [
     {
@@ -2273,10 +2274,11 @@
    ],
    "hog": [
     {
-     "qid": "Q16196549",
-     "name": "John Le Fondré",
+     "qid": "Q12057510",
+     "name": "Lyndon Farnham",
+     "start": "2024-01-30",
      "human": true,
-     "wiki": "https://en.wikipedia.org/wiki/John_Le_Fondr%C3%A9"
+     "wiki": "https://en.wikipedia.org/wiki/Lyndon_Farnham"
     }
    ]
   },
@@ -2770,6 +2772,19 @@
      "start": "2024-12-20",
      "human": true,
      "wiki": "https://en.wikipedia.org/wiki/Sam_Hou_Fai"
+    }
+   ]
+  },
+  "MAF": {
+   "qid": "Q126125",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q111397019",
+     "name": "Louis Mussington",
+     "start": "2022-04-03",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Louis_Mussington"
     }
    ]
   },
@@ -3946,6 +3961,19 @@
     }
    ]
   },
+  "SHN": {
+   "qid": "Q34497",
+   "hos": [],
+   "hog": [
+    {
+     "qid": "Q136222276",
+     "name": "Rebecca Cairns-Wicks",
+     "start": "2025-09-10",
+     "human": true,
+     "wiki": "https://en.wikipedia.org/wiki/Rebecca_Cairns-Wicks"
+    }
+   ]
+  },
   "SLB": {
    "qid": "Q685",
    "hosOffice": "monarch of the Solomon Islands",
@@ -4287,11 +4315,11 @@
    ],
    "hog": [
     {
-     "qid": "Q47262798",
-     "name": "Leona Marlin-Romeo",
-     "start": "2018-01-15",
+     "qid": "Q124343904",
+     "name": "Luc Mercelina",
+     "start": "2024-05-03",
      "human": true,
-     "wiki": "https://en.wikipedia.org/wiki/Leona_Marlin-Romeo"
+     "wiki": "https://en.wikipedia.org/wiki/Luc_Mercelina"
     }
    ]
   },
@@ -4347,6 +4375,7 @@
     {
      "qid": "Q7972058",
      "name": "Washington Misick",
+     "start": "2021-02-20",
      "human": true,
      "wiki": "https://en.wikipedia.org/wiki/Washington_Misick"
     }
@@ -4821,11 +4850,11 @@
    "hos": [],
    "hog": [
     {
-     "qid": "Q28709152",
-     "name": "Andrew Fahie",
-     "start": "2019-02-26",
+     "qid": "Q109887658",
+     "name": "Natalio D. Wheatley",
+     "start": "2022-05-05",
      "human": true,
-     "wiki": "https://en.wikipedia.org/wiki/Andrew_Fahie"
+     "wiki": "https://en.wikipedia.org/wiki/Natalio_Wheatley"
     }
    ]
   },
