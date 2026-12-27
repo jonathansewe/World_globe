@@ -3,14 +3,147 @@
  "codes": [
   "PM"
  ],
- "fetched": "2026-12-19T21:18:15Z",
+ "fetched": "2026-12-27T22:16:24Z",
  "articles": [
   {
-   "title": "Se escucha por ahí ...",
-   "url": "https://www.critica.com.pa/escucha/se-escucha-por-ahi-521972",
+   "title": "¡ Licenciados de las estafas joden más en diciembre ! Llamadas cabrean bastante",
+   "url": "https://www.critica.com.pa/vida/licenciados-de-las-estafas-joden-mas-en-diciembre-llamadas-cabrean-bastante-521948",
    "domain": "critica.com.pa",
    "lang": "Spanish",
-   "seen": "2026-12-19T08:30:00Z"
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Por fin tiene lo suyo ! Carlienis celebra que ya cumplió el sueño de su casa",
+   "url": "https://www.critica.com.pa/show/por-fin-tiene-lo-suyo-carlienis-celebra-que-ya-cumplio-el-sueno-de-su-casa-522422",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Paraguay bajo el agua ! Panamá expresa su apoyo tras inundaciones",
+   "url": "https://www.critica.com.pa/nacional/paraguay-bajo-el-agua-panama-expresa-su-apoyo-tras-inundaciones-522433",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Sin consuelo ! Identifican a los 14 muertos del incendio en asilo de Brasil",
+   "url": "https://www.critica.com.pa/mundo/sin-consuelo-identifican-los-14-muertos-del-incendio-en-asilo-de-brasil-522430",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "Ulloa : Panamá no cambiará si no fortalecemos primero a las familias",
+   "url": "https://www.critica.com.pa/nacional/ulloa-panama-no-cambiara-si-no-fortalecemos-primero-las-familias-522423",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ A la caza de promotoras ! En enero siguen inspecciones a PTAR en Arraiján",
+   "url": "https://www.critica.com.pa/nacional/la-caza-de-promotoras-en-enero-siguen-inspecciones-ptar-en-arraijan-522441",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "Tensión en Cuba : Temen más hambre si ocurre una intervención de EE . UU .",
+   "url": "https://www.critica.com.pa/mundo/tension-en-cuba-temen-mas-hambre-si-ocurre-una-intervencion-de-ee-uu-522444",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Cuba nos necesita ! Iglesia de Panamá convoca a gran colecta",
+   "url": "https://www.critica.com.pa/nacional/cuba-nos-necesita-iglesia-de-panama-convoca-gran-colecta-522449",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Mar bravo en Pedasí ! Olas golpean El Arenal y frenan pesca y turismo",
+   "url": "https://www.critica.com.pa/nacional/mar-bravo-en-pedasi-olas-golpean-el-arenal-y-frenan-pesca-y-turismo-522445",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ De película ! Captan por primera vez un tiburón limón libre en Coiba",
+   "url": "https://www.critica.com.pa/nacional/de-pelicula-captan-por-primera-vez-un-tiburon-limon-libre-en-coiba-522429",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "México llama al diálogo y rechaza cualquier intervención militar en Cuba",
+   "url": "https://www.critica.com.pa/mundo/mexico-llama-al-dialogo-y-rechaza-cualquier-intervencion-militar-en-cuba-522434",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "Desaparecida en Chepo : buscan a joven desde el 22 de diciembre",
+   "url": "https://www.critica.com.pa/sucesos/desaparecida-en-chepo-buscan-joven-desde-el-22-de-diciembre-522432",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Cambian las filas ! IMA dejará entrar a compradores antes de abrir Naviferia",
+   "url": "https://www.critica.com.pa/nacional/cambian-las-filas-ima-dejara-entrar-compradores-antes-de-abrir-naviferia-522435",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Pele el ojo ! La intoxicación alimentaria no avisa",
+   "url": "https://www.critica.com.pa/vida/pele-el-ojo-la-intoxicacion-alimentaria-no-avisa-522164",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Menos promesas y más acción ! Cámara pone 12 tareas para Panamá en 2027",
+   "url": "https://www.critica.com.pa/nacional/menos-promesas-y-mas-accion-camara-pone-12-tareas-para-panama-en-2027-522427",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¡ Caos mortal ! Gobierno de Camerún confirma más de 20 muertos en estampida",
+   "url": "https://www.critica.com.pa/mundo/caos-mortal-gobierno-de-camerun-confirma-mas-de-20-muertos-en-estampida-522425",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "Manipuladores de alimentos aprovecharon última feria de carnés de 2026",
+   "url": "https://www.critica.com.pa/nacional/manipuladores-de-alimentos-aprovecharon-ultima-feria-de-carnes-de-2026-522443",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "Decomisan armas y capturan sospechosos tras disparos en Altos de Los Lagos",
+   "url": "https://www.critica.com.pa/sucesos/decomisan-armas-y-capturan-sospechosos-tras-disparos-en-altos-de-los-lagos-522428",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "La muerte que se traga : una cápsula rota y el veneno se suelta",
+   "url": "https://www.critica.com.pa/sucesos/la-muerte-que-se-traga-una-capsula-rota-y-el-veneno-se-suelta-522156",
+   "domain": "critica.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
+  },
+  {
+   "title": "¿ Puede Trump ordenar un ataque a Cuba sin autorización del Congreso ?",
+   "url": "https://www.diaadia.com.pa/mundo/puede-trump-ordenar-un-ataque-cuba-sin-autorizacion-del-congreso-793029",
+   "domain": "diaadia.com.pa",
+   "lang": "Spanish",
+   "seen": "2026-12-27T21:15:00Z"
   }
  ]
 }
