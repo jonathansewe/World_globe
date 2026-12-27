@@ -3,14 +3,112 @@
  "codes": [
   "PA"
  ],
- "fetched": "2026-12-20T12:16:59Z",
+ "fetched": "2026-12-27T13:16:28Z",
  "articles": [
   {
-   "title": "Diario HOY | Domingo caluroso y húmedo : anuncian máximas de hasta 37°C y lluvias dispersas",
-   "url": "https://www.hoy.com.py/nacionales/2026/12/20/domingo-caluroso-y-humedo-anuncian-maximas-de-hasta-37c-y-lluvias-dispersas",
+   "title": "Ña Fausta se convirtió en la nueva ganadora de Seneté y cumplirá su sueño de una empresa propia a sus 82 años",
+   "url": "https://www.ultimahora.com/na-fausta-se-convirtio-en-la-nueva-ganadora-de-senete-y-cumplira-su-sueno-de-una-empresa-propia-a-sus-82-anos",
+   "domain": "ultimahora.com",
+   "lang": "Spanish",
+   "seen": "2026-12-27T12:00:00Z"
+  },
+  {
+   "title": "20 años conectados con la gente : La transformación digital de Última Hora",
+   "url": "https://www.ultimahora.com/20-anos-conectados-con-la-gente-la-transformacion-digital-de-ultima-hora",
+   "domain": "ultimahora.com",
+   "lang": "Spanish",
+   "seen": "2026-12-27T12:00:00Z"
+  },
+  {
+   "title": "Asunción , en era colorada , arriesgó recursos con depósitos en ueno , advierte la Contraloría",
+   "url": "https://www.ultimahora.com/asuncion-en-era-colorada-arriesgo-recursos-con-depositos-en-ueno-advierte-la-contraloria",
+   "domain": "ultimahora.com",
+   "lang": "Spanish",
+   "seen": "2026-12-27T12:00:00Z"
+  },
+  {
+   "title": "El secretismo de las binacionales pone a prueba el decreto de transparencia de Alliana",
+   "url": "https://www.ultimahora.com/el-secretismo-de-las-binacionales-pone-a-prueba-el-decreto-de-transparencia-de-alliana",
+   "domain": "ultimahora.com",
+   "lang": "Spanish",
+   "seen": "2026-12-27T12:00:00Z"
+  },
+  {
+   "title": "Presidente libanés denuncia una escalada peligrosa tras los últimos ataques israelíes - Mundo",
+   "url": "https://www.abc.com.py/internacionales/2026/12/27/presidente-libanes-denuncia-una-escalada-peligrosa-tras-los-ultimos-ataques-israelies/",
+   "domain": "abc.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T09:45:00Z"
+  },
+  {
+   "title": "El río Paraguay no da tregua y vuelve a romper su récord - Nacionales",
+   "url": "https://www.abc.com.py/nacionales/2026/12/27/el-rio-paraguay-no-da-tregua-y-vuelve-a-romper-su-record/",
+   "domain": "abc.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T07:00:00Z"
+  },
+  {
+   "title": "Reportan 38 fallecidos en fiestas navideñas - Nacionales",
+   "url": "https://www.abc.com.py/nacionales/2026/12/27/reportan-38-fallecidos-en-fiestas-navidenas/",
+   "domain": "abc.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T07:00:00Z"
+  },
+  {
+   "title": "CAF anuncia un paquete de 185 millones de dólares para mitigar daños de El Niño en Ecuador - Mundo",
+   "url": "https://www.abc.com.py/internacionales/2026/12/26/caf-anuncia-un-paquete-de-185-millones-de-dolares-para-mitigar-danos-de-el-nino-en-ecuador/",
+   "domain": "abc.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T04:00:00Z"
+  },
+  {
+   "title": "Diario HOY | Los Hyde inicia nueva etapa musical con Catwoman",
+   "url": "https://www.hoy.com.py/espectaculos/musica/2026/12/26/los-hyde-inicia-nueva-etapa-musical-con-catwoman",
    "domain": "hoy.com.py",
    "lang": "Spanish",
-   "seen": "2026-12-20T12:15:00Z"
+   "seen": "2026-12-27T02:45:00Z"
+  },
+  {
+   "title": "Diario HOY | Luego de 15 años , Paiko Sinfónico llega a las plataformas digitales",
+   "url": "https://www.hoy.com.py/espectaculos/2026/12/26/luego-de-15-anos-paiko-sinfonico-llega-a-las-plataformas-digitales",
+   "domain": "hoy.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T02:45:00Z"
+  },
+  {
+   "title": "Diario HOY | Paraguay supera los 50 . 000 evacuados ante una crecida histórica del río Paraguay",
+   "url": "https://www.hoy.com.py/nacionales/2026/12/26/paraguay-supera-los-50000-evacuados-ante-una-crecida-historica-del-rio-paraguay",
+   "domain": "hoy.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T02:45:00Z"
+  },
+  {
+   "title": "Diario HOY | El Cañonero Paraguay se dirige a Alberdi para apoyar evacuaciones por la crecida del río",
+   "url": "https://www.hoy.com.py/nacionales/2026/12/26/el-canonero-paraguay-se-dirige-a-alberdi-para-apoyar-evacuaciones-por-la-crecida-del-rio",
+   "domain": "hoy.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T02:45:00Z"
+  },
+  {
+   "title": "Diario HOY | Humorista mexicano Franco Escamilla prepara El Juicio en Paraguay",
+   "url": "https://www.hoy.com.py/espectaculos/2026/12/26/humorista-mexicano-franco-escamilla-prepara-el-juicio-en-paraguay",
+   "domain": "hoy.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T02:45:00Z"
+  },
+  {
+   "title": "La Nación / El ébola supera las 7 . 000 muertes en el Congo y enciende las alarmas de la OMS",
+   "url": "https://www.lanacion.com.py/mundo/2026/12/26/el-ebola-supera-las-7000-muertes-en-el-congo-y-enciende-las-alarmas-de-la-oms/",
+   "domain": "lanacion.com.py",
+   "lang": "Spanish",
+   "seen": "2026-12-27T02:30:00Z"
+  },
+  {
+   "title": "Ministerio Público",
+   "url": "https://ministeriopublico.gov.py/nota/fiscalia-ordeno-busqueda-y-localizacion-de-nina-reportada-como-desaparecida-19471",
+   "domain": "ministeriopublico.gov.py",
+   "lang": "Spanish",
+   "seen": "2026-12-26T23:00:00Z"
   }
  ]
 }
