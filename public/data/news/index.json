@@ -3,7 +3,7 @@
  "url": "https://www.gdeltproject.org/",
  "terms": "Free for any use; citation of the GDELT Project and a link to gdeltproject.org required.",
  "meaning": "Recent articles from news outlets based in each country (GDELT sourcecountry), last 24 hours.",
- "fetched": "2026-12-29T07:06:50Z",
+ "fetched": "2026-12-29T19:58:05Z",
  "counts": {
   "ABW": 0,
   "AFG": 0,
@@ -167,7 +167,7 @@
   "NPL": 3,
   "NRU": 0,
   "NZL": 20,
-  "OMN": 0,
+  "OMN": 20,
   "PAK": 2,
   "PAN": 20,
   "PCN": 0,
@@ -195,7 +195,7 @@
   "SLB": 3,
   "SLE": 7,
   "SLV": 13,
-  "SMR": 0,
+  "SMR": 6,
   "SOM": 0,
   "SPM": 0,
   "SRB": 20,
@@ -241,7 +241,7 @@
   "YEM": 5,
   "ZAF": 1,
   "ZMB": 0,
-  "ZWE": 0
+  "ZWE": 20
  },
  "noCode": {
   "ALA": "GDELT has no separate country code for Åland",
@@ -251,33 +251,36 @@
   "SOL": "GDELT has no separate country code for Somaliland"
  },
  "failed": {
-  "PAK": "rate limited",
+  "PAK": "fetch failed",
   "PYF": "fetch failed",
   "PER": "fetch failed",
   "PSE": "rate limited",
   "SDN": "rate limited",
-  "OMN": "fetch failed",
   "SOM": "fetch failed",
-  "SMR": "rate limited",
-  "SYC": "rate limited",
+  "SYC": "fetch failed",
   "TCD": "fetch failed",
   "TUR": "fetch failed",
-  "NPL": "rate limited",
+  "NPL": "fetch failed",
   "RUS": "rate limited",
-  "SXM": "fetch failed",
+  "SXM": "rate limited",
   "USA": "fetch failed",
   "VEN": "fetch failed",
   "WLF": "fetch failed",
-  "XKX": "fetch failed",
-  "ZWE": "fetch failed",
+  "XKX": "rate limited",
   "ABW": "fetch failed",
-  "AIA": "fetch failed",
-  "ALB": "fetch failed",
+  "AIA": "rate limited",
+  "ALB": "rate limited",
   "QAT": "fetch failed",
-  "UKR": "rate limited"
+  "VAT": "fetch failed",
+  "VGB": "rate limited",
+  "WSM": "fetch failed",
+  "AND": "fetch failed",
+  "ATG": "fetch failed",
+  "AZE": "fetch failed",
+  "BDI": "fetch failed"
  },
  "sourcecountryCheck": {
-  "GM": 20,
-  "germany": "error: rate limited"
+  "GM": "error: rate limited",
+  "germany": "error: fetch failed"
  }
 }
