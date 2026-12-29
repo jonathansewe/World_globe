@@ -3,56 +3,147 @@
  "codes": [
   "TS"
  ],
- "fetched": "2026-12-20T21:37:05Z",
+ "fetched": "2026-12-29T07:06:50Z",
  "articles": [
   {
-   "title": "Coopération numérique arabe : Ben Amor appelle à renforcer le soutien de la Tunisie à lOrganisation Arabe des TIC",
-   "url": "https://www.lapresse.tn/2026/12/20/cooperation-numerique-arabe-ben-amor-appelle-a-renforcer-le-soutien-de-la-tunisie-a-lorganisation-arabe-des-tic/",
-   "domain": "lapresse.tn",
-   "lang": "French",
-   "seen": "2026-12-20T12:15:00Z"
-  },
-  {
-   "title": "Université de Tunis : vers un renforcement de la coopération universitaire avec le Burkina Faso",
-   "url": "https://www.lapresse.tn/2026/12/20/universite-de-tunis-vers-un-renforcement-de-la-cooperation-universitaire-avec-le-burkina-faso/",
-   "domain": "lapresse.tn",
-   "lang": "French",
-   "seen": "2026-12-20T12:15:00Z"
-  },
-  {
-   "title": "Exode massif des infirmiers tunisiens : lassociation tire la sonnette dalarme",
-   "url": "https://www.lapresse.tn/2026/12/20/infirmiers-tunisiens-lassociation-alerte-sur-une-hemorragie-migratoire/",
-   "domain": "lapresse.tn",
-   "lang": "French",
-   "seen": "2026-12-20T12:15:00Z"
-  },
-  {
-   "title": "LIGUE DES CHAMPION - GROUPE B - 3E JOURNEE - HIER A RADES : CA - MCA ( 0 - 1 ) Freiné par soi - même !",
-   "url": "https://www.lapresse.tn/2026/12/20/ligue-des-champion-groupe-b-3e-journee-hier-a-rades-ca-mca-0-1-freine-par-soi-meme/",
-   "domain": "lapresse.tn",
-   "lang": "French",
-   "seen": "2026-12-20T12:15:00Z"
-  },
-  {
-   "title": "JCC 2026 : Le palmarès complet",
-   "url": "https://www.webdo.tn/fr/actualite/culture/jcc-2026-le-palmares-complet/409929/",
+   "title": "Tunisie - Algérie : Vers un mécanisme commun dalerte précoce sur les ressources en eau",
+   "url": "https://www.webdo.tn/fr/actualite/national/tunisie-algerie-vers-un-mecanisme-commun-dalerte-precoce-sur-les-ressources-en-eau/410352/",
    "domain": "webdo.tn",
    "lang": "French",
-   "seen": "2026-12-20T12:15:00Z"
+   "seen": "2026-12-29T06:45:00Z"
   },
   {
-   "title": "Pluies , orages et vents forts : La météo se dégrade dans plusieurs régions tunisiennes",
-   "url": "https://www.webdo.tn/fr/actualite/national/pluies-orages-et-vents-forts-la-meteo-se-degrade-dans-plusieurs-regions-tunisiennes/409924/",
+   "title": "Belvédère : La municipalité dément les accusations , mais la polémique sur le bien - être animal persiste",
+   "url": "https://www.webdo.tn/fr/actualite/national/belvedere-la-municipalite-dement-les-accusations-mais-la-polemique-sur-le-bien-etre-animal-persiste/410354/",
    "domain": "webdo.tn",
    "lang": "French",
-   "seen": "2026-12-20T12:15:00Z"
+   "seen": "2026-12-29T06:45:00Z"
   },
   {
-   "title": "Forum économique tuniso - japonais : 40 hommes daffaires japonais à Tunis les 21 et 22 décembre",
-   "url": "https://www.lapresse.tn/2026/12/20/plus-de-40-hommes-daffaires-et-responsables-dentreprises-japonaises-debarqueront-a-gammarth/",
+   "title": "500 دينار من AMEN BANK لحلمك في 2027 ... كيفاش تربح ؟",
+   "url": "https://www.tuniscope.com/ar/article/447755/arabe/iktisad/500-%D8%AF%D9%8A%D9%86%D8%A7%D8%B1-%D9%85%D9%86-amen-bank-123720",
+   "domain": "tuniscope.com",
+   "lang": "Arabic",
+   "seen": "2026-12-29T01:30:00Z"
+  },
+  {
+   "title": "Formation professionnelle : environ 12 000 candidats déjà inscrits pour les sessions de février et davril 2027",
+   "url": "https://www.lapresse.tn/2026/12/28/formation-professionnelle-environ-12-000-candidats-deja-inscrits-pour-les-sessions-de-fevrier-et-davril-2027/",
    "domain": "lapresse.tn",
    "lang": "French",
-   "seen": "2026-12-20T12:15:00Z"
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Tunisie : lambassade de Chine met en garde contre les arnaques",
+   "url": "https://www.lapresse.tn/2026/12/28/tunisie-lambassade-de-chine-alerte-sur-les-pratiques-trompeuses-de-certains-intermediaires/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Tunisie : Cet olivier au cœur de lhistoire",
+   "url": "https://www.lapresse.tn/2026/12/28/tunisie-cet-olivier-qui-serait-plus-ancien-que-le-colisee-de-rome-2/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "LAmbassade de Chine en Tunisie met en garde contre les faux intermédiaires consulaires",
+   "url": "https://realites.com.tn/fr/lambassade-de-chine-en-tunisie-met-en-garde-contre-les-faux-intermediaires-consulaires/",
+   "domain": "realites.com.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Allemagne : au moins deux morts et une dizaine de disparus après leffondrement dun immeuble à Leverkusen",
+   "url": "https://realites.com.tn/fr/allemagne-au-moins-deux-morts-et-une-dizaine-de-disparus-apres-leffondrement-dun-immeuble-a-leverkusen/",
+   "domain": "realites.com.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Budget de l État 2025 : seulement 24 % des crédits dinvestissement consommés",
+   "url": "https://www.lapresse.tn/2026/12/28/budget-de-letat-2025-seulement-24-des-credits-dinvestissement-consommes/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "À cheval sur deux années : Paysage contrasté et nouveaux défis",
+   "url": "https://realites.com.tn/fr/a-cheval-sur-deux-annees-paysage-contraste-et-nouveaux-defis/",
+   "domain": "realites.com.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Absence de la petite monnaie : Une réalité alarmante",
+   "url": "https://www.lapresse.tn/2026/12/28/absence-de-la-petite-monnaie-on-se-sert-dans-la-poche-des-clients/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Crise des bijoutiers : Droit et avenir de lor",
+   "url": "https://www.lapresse.tn/2026/12/28/crise-des-bijoutiers-les-maitres-de-lor-revendiquent-leurs-droits/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Yaoundé : 21 morts dans une bousculade avant le concert de Tiakola",
+   "url": "https://realites.com.tn/fr/yaounde-21-morts-dans-une-bousculade-avant-le-concert-de-tiakola/",
+   "domain": "realites.com.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Trois nouvelles appellations tunisiennes enregistrées à lOMPI",
+   "url": "https://realites.com.tn/fr/trois-nouvelles-appellations-tunisiennes-enregistrees-a-lompi/",
+   "domain": "realites.com.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Sécuriser son achat ou sa vente en Tunisie : lexpertise et lencadrement de Century 21 Les Berges du Lac au service du client",
+   "url": "https://realites.com.tn/fr/securiser-son-achat-ou-sa-vente-en-tunisie-lexpertise-et-lencadrement-de-century-21-les-berges-du-lac-au-service-du-client/",
+   "domain": "realites.com.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Marchés publics en Tunisie : plus de 8 milliards de dinars de contrats conclus en 2025",
+   "url": "https://www.lapresse.tn/2026/12/28/marches-publics-en-tunisie-plus-de-8-milliards-de-dinars-de-contrats-conclus-en-2025/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T23:30:00Z"
+  },
+  {
+   "title": "Visa pour la Chine : lambassade met en garde contre de faux intermédiaires en Tunisie",
+   "url": "https://www.webdo.tn/fr/actualite/national/visa-pour-la-chine-lambassade-met-en-garde-contre-de-faux-intermediaires-en-tunisie/410348/",
+   "domain": "webdo.tn",
+   "lang": "French",
+   "seen": "2026-12-28T21:00:00Z"
+  },
+  {
+   "title": "Question de la semaine - Améliorer la performance avec la formation continue",
+   "url": "https://www.lapresse.tn/2026/12/28/question-de-la-semaine-comment-la-formation-continue-peut-elle-renforcer-la-performance-de-lentreprise/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T20:00:00Z"
+  },
+  {
+   "title": "Famille Youssef Ghariani et son court métrage",
+   "url": "https://www.lapresse.tn/2026/12/28/livret-de-famille-court-metrage-de-youssef-ghariani-du-sarcasme-a-en-pleurer/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T20:00:00Z"
+  },
+  {
+   "title": "Pourquoi - Gare aux gâteaux empoisonnés et dangereux",
+   "url": "https://www.lapresse.tn/2026/12/28/pourquoi-gare-aux-gateaux-empoisonnes/",
+   "domain": "lapresse.tn",
+   "lang": "French",
+   "seen": "2026-12-28T20:00:00Z"
   }
  ]
 }
