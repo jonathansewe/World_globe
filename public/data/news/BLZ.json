@@ -3,6 +3,21 @@
  "codes": [
   "BH"
  ],
- "fetched": "2026-12-22T14:00:19Z",
- "articles": []
+ "fetched": "2026-12-30T06:26:31Z",
+ "articles": [
+  {
+   "title": "7 News Belize",
+   "url": "https://www.7newsbelize.com/sstory.php?nid=81124",
+   "domain": "7newsbelize.com",
+   "lang": "English",
+   "seen": "2026-12-29T08:45:00Z"
+  },
+  {
+   "title": "Print this news article",
+   "url": "https://www.7newsbelize.com/printstory.php?func=print&nid=81119",
+   "domain": "7newsbelize.com",
+   "lang": "English",
+   "seen": "2026-12-29T08:30:00Z"
+  }
+ ]
 }

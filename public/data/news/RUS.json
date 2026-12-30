@@ -3,147 +3,147 @@
  "codes": [
   "RS"
  ],
- "fetched": "2026-12-21T05:40:33Z",
+ "fetched": "2026-12-30T06:26:31Z",
  "articles": [
   {
-   "title": "Сын Михаила Круга заявил о готовности сыграть своего отца в байопике",
-   "url": "https://www.tatar-inform.ru/news/syn-mixaila-kruga-zayavil-o-gotovnosti-sygrat-svoego-otca-v-baiopike-6053421",
-   "domain": "tatar-inform.ru",
+   "title": "Жители Манилы впервые получили доступ к мобильному интернету",
+   "url": "https://corp.cnews.ru/news/line/2026-12-30_zhiteli_manily_vpervye_poluchili",
+   "domain": "corp.cnews.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Премьер Великобритании допустил отказ от планов упразднить палату лордов",
-   "url": "https://news.mail.ru/politics/73548448/",
+   "title": "Россияне рассказали , каких продуктов покупают к Новому году больше , чем съедают",
+   "url": "https://rg.ru/2026/12/30/rossiiane-rasskazali-kakih-produktov-pokupaiut-k-novomu-godu-bolshe-chem-sedaiut.html",
+   "domain": "rg.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "После двух пожаров в Тюменской области СК возбудил дела о гибели шести человек",
+   "url": "https://rg.ru/2026/12/30/reg-urfo/posle-dvuh-pozharov-v-tiumenskoj-oblasti-sk-vozbudil-dela-o-gibeli-shesti-chelovek.html",
+   "domain": "rg.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "МВД предупредило о схемах мошенников против владельцев пропавших животных",
+   "url": "https://news.mail.ru/society/73664217/",
    "domain": "news.mail.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Россиянам дали четыре совета по планированию бюджета перед праздниками",
-   "url": "https://tvzvezda.ru/news/202612201951-ojR7g.html",
-   "domain": "tvzvezda.ru",
+   "title": "Промышленные стоки ЦБК станут водой Байкала",
+   "url": "https://rg.ru/2026/12/30/reg-sibfo/mozhno-pit.html",
+   "domain": "rg.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Опрос : почти 70 % американцев опасаются кризиса в США из - за нейросетей в 2027 году",
-   "url": "http://govoritmoskva.ru/news/515906/",
-   "domain": "govoritmoskva.ru",
+   "title": "Защитившая племянницу от собаки в Краснодаре рассказала о своём поступке",
+   "url": "https://russiatoday.ru/russia/news/1730664-zaschita-plemyannica-sobaka",
+   "domain": "russiatoday.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Экс - президента Армении Кочаряна доставили из СИЗО в больницу",
-   "url": "https://news.mail.ru/politics/73548331/",
+   "title": "У Тимура Иванова изымают обувные рожки и кольцо с бриллиантом за 17 млн",
+   "url": "https://runews24.ru/society/30/12/2026/u-timura-ivanova-izyimayut-obuvnyie-rozhki-i-kolczo-s-brilliantom-za-17-mln",
+   "domain": "runews24.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "Экскаватор в Анталье пробил нефтепровод НАТО : трое пострадавших , включая ребенка",
+   "url": "https://runews24.ru/world/30/12/2026/ekskavator-v-antale-probil-nefteprovod-nato-troe-postradavshix-vklyuchaya-rebenka",
+   "domain": "runews24.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "Сорск замерзает : резервный подогреватель не выдержал , ремонт начнут только 30 декабря",
+   "url": "https://runews24.ru/abakan/30/12/2026/sorsk-zamerzaet-rezervnyij-podogrevatel-ne-vyiderzhal-remont-nachnut-tolko-30-dekabrya",
+   "domain": "runews24.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "Россиянам назвали срок оформления социального налогового вычета за 2023 год . Новости . Первый канал",
+   "url": "https://www.1tv.ru/news/2026-12-30/562991",
+   "domain": "1tv.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "ДТП в Костроме : авария с автобусом , 11 пострадавших",
+   "url": "https://rg.ru/2026/12/30/reg-cfo/v-kostrome-odinnadcat-chelovek-postradali-v-avarii-s-rejsovym-avtobusom.html",
+   "domain": "rg.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "Лавров призвал США прекратить высокомерное поведение на международной арене",
+   "url": "https://russiatoday.ru/world/news/1730661-lavrov-ssha-prekraschenie-vysokomerie",
+   "domain": "russiatoday.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "Всё по списку : В Крыму уточняют перечень национализированных активов Умерова",
+   "url": "https://news.mail.ru/politics/73664160/",
    "domain": "news.mail.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Силуанов призвал россиян не соглашаться на навязываемую оплату наличными в ресторанах",
-   "url": "http://govoritmoskva.ru/news/515907/",
-   "domain": "govoritmoskva.ru",
+   "title": "Онищенко рекомендовал вернуться к графику отдыха советского времени",
+   "url": "https://runews24.ru/society/30/12/2026/onishhenko-rekomendoval-vernutsya-k-grafiku-otdyixa-sovetskogo-vremeni",
+   "domain": "runews24.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "МО РФ : Бойцы « Рубикона » воздушными таранами уничтожили дроны - камикадзе ВСУ",
-   "url": "https://life.ru/p/taran-na-vysote-rubikon-unichtozhil-desyatki-letevshih-vglub-rossii-dronov-vsu",
-   "domain": "life.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "В Красноярске задержали гида , бросившего туристов в Аргентине",
-   "url": "https://life.ru/p/tur-za-svoy-schet-i-dolg-v-dva-milliona-gida-brosivshego-rossiyan-v-argentine",
-   "domain": "life.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "Daily Express : Британцы вызвали полицию из - за мнимого вторжения войск РФ",
-   "url": "https://life.ru/p/nachalos-britantsy-nalozhili-v-shtany-uvidev-russkuyu-armiyu-u-sebya-pod-bokom",
-   "domain": "life.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "МВД Австралии сообщило о хакерской атаке на свои онлайн - сервисы РБК",
-   "url": "https://www.rbc.ru/rbcfreenews/6b27f609818059310b6fab3a",
-   "domain": "rbc.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "Что произошло за день : воскресенье , 20 декабря",
-   "url": "https://www.interfax.ru/russia/1137810",
-   "domain": "interfax.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "Ремчукова о « Воронеже »: могучий и красивый ресторан",
-   "url": "https://www.kommersant.ru/doc/9204004",
-   "domain": "kommersant.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "Мирзиёев примет участие в неформальном саммите СНГ и заседании Высшего Евразийского экономического совета в Петербурге",
-   "url": "https://www.interfax.ru/world/1137811",
-   "domain": "interfax.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "Россиянам посоветовали не соглашаться на оплату наличными в заведениях",
-   "url": "https://www.tatar-inform.ru/news/rossiyanam-posovetovali-ne-soglasatsya-na-oplatu-nalicnymi-v-zavedeniyax-6053425",
-   "domain": "tatar-inform.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "Участие пациентов в лечении связали со снижением веса",
-   "url": "https://medicalinsider.ru/dietologiya/uchastie-patsientov-v-lechenii-svyazali-so-snizheniem-vesa/",
-   "domain": "medicalinsider.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "Прокуратура не нашла халатности в гибели сержанта Селина",
-   "url": "https://www.kommersant.ru/doc/9203982",
-   "domain": "kommersant.ru",
-   "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
-  },
-  {
-   "title": "WSJ : спецслужбы Европы стали скрывать от США планы Украины бить вглубь России",
-   "url": "https://news.mail.ru/politics/73548397/",
+   "title": "Расплата спустя 27 лет : участнику банды Басаева вынесли приговор за нападение на силовиков в Дагестане",
+   "url": "https://news.mail.ru/society/73664183/",
    "domain": "news.mail.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Минобороны сообщило об ударе по сухогрузу с военными грузами для ВСУ , следовавшему в Одессу РБК",
-   "url": "https://www.rbc.ru/rbcfreenews/6b28021bf4862faa7f9a9c01",
-   "domain": "rbc.ru",
+   "title": "Лавров : решение суда ФРГ по делу о « Северных потоках » покажет красные линии ЕС",
+   "url": "https://russiatoday.ru/world/news/1730668-lavrov-sud-germaniya-severnye-potoki",
+   "domain": "russiatoday.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Семь из десяти американцев опасаются , что ИИ может спровоцировать серьезный кризис в США в 2027 году The Washington Post РБК",
-   "url": "https://www.rbc.ru/technology_and_media/20/12/2026/6b27f626f4862faa7f9a9be6",
-   "domain": "rbc.ru",
+   "title": "Россияне готовы потратить на подарки на Новый год - 2027 от 5 до 15 тысяч рублей",
+   "url": "https://rg.ru/2026/12/30/rossiiane-gotovy-potratit-na-podarki-na-novyj-god-2027-ot-5-do-15-tysiach-rublej.html",
+   "domain": "rg.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "Опрос : 70 % американцев ожидают кризиса из - за ИИ в следующем году",
-   "url": "https://www.tatar-inform.ru/news/opros-70-amerikancev-ozidayut-krizisa-iz-za-ii-v-sleduyushhem-godu-6053423",
-   "domain": "tatar-inform.ru",
+   "title": "Александр Аузан о том , как ИИ стал поводом посмотреть в зеркало",
+   "url": "https://news.mail.ru/society/73664278/",
+   "domain": "news.mail.ru",
    "lang": "Russian",
-   "seen": "2026-12-20T17:45:00Z"
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "Инфекционист Малинникова перечислила ключевые признаки нового штамма « Цикада »",
+   "url": "https://runews24.ru/health/30/12/2026/infekczionist-malinnikova-perechislila-klyuchevyie-priznaki-novogo-shtamma-czikada",
+   "domain": "runews24.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "ТОС - 1А « Солнцепёк » выжег укреплённый опорник ВСУ на Краснолиманском направлении",
+   "url": "https://russiatoday.ru/ussr/news/1730601-solncepyok-vyzheg-vsu",
+   "domain": "russiatoday.ru",
+   "lang": "Russian",
+   "seen": "2026-12-30T06:15:00Z"
   }
  ]
 }

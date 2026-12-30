@@ -3,28 +3,147 @@
  "codes": [
   "NP"
  ],
- "fetched": "2026-12-21T05:40:33Z",
+ "fetched": "2026-12-30T06:26:31Z",
  "articles": [
   {
-   "title": "गणपूरक संख्या नपुगेपछि काँग्रेस जुम्लाको निर्वाचन स्थगित",
-   "url": "https://ekantipur.com/news/2026/12/20/congress-postpones-jumla-election-after-quorum-not-reached-16-22.html",
-   "domain": "ekantipur.com",
+   "title": "पति र प्रेमी दुवैलाई नछोड्ने महिलाको जिद्दी , प्रहरी अन्योलमा",
+   "url": "https://ehimalayatimes.com/2026/12/506504/",
+   "domain": "ehimalayatimes.com",
    "lang": "Nepali",
-   "seen": "2026-12-20T12:15:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "मनको बहदेखि समाजको आवाज समेट्दै देउडा",
-   "url": "https://ekantipur.com/entertainment/2026/12/20/deuda-embracing-the-voice-of-society-from-the-flow-of-his-mind-15-30.html",
-   "domain": "ekantipur.com",
+   "title": "गुगलका दुई एआई मोडलको कोड चोरी",
+   "url": "https://ehimalayatimes.com/2026/12/506502/",
+   "domain": "ehimalayatimes.com",
    "lang": "Nepali",
-   "seen": "2026-12-20T12:15:00Z"
+   "seen": "2026-12-30T06:15:00Z"
   },
   {
-   "title": "गाउँकै शिविरमा शल्यक्रिया , पाँच वर्षपछि फुलमायाको आँखामा फर्कियो ज्योति",
-   "url": "https://ekantipur.com/bagmati-pradesh/2026/12/20/surgery-at-village-camp-light-returns-to-phulmayas-eyes-after-five-years-55-16.html",
+   "title": "१५ पुस २०८३ : सुनको भाउ घट्यो , तोलामा रु २४४ , ९००",
+   "url": "https://ekantipur.com/business/2026/12/30/december-30-2026-gold-falls-rs-244900-per-tola.html",
    "domain": "ekantipur.com",
    "lang": "Nepali",
-   "seen": "2026-12-20T12:15:00Z"
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "क्युबासँग रुबियोको अत्यन्तै राम्रो वार्ता भइरहेको छ : ट्रम्प",
+   "url": "https://ehimalayatimes.com/2026/12/506514/",
+   "domain": "ehimalayatimes.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T06:15:00Z"
+  },
+  {
+   "title": "क्रिसमसका बेला गुगलका दुई अत्याधुनिक एआई मोडलको कोड चोरी",
+   "url": "https://www.onlinekhabar.com/2026/12/2087208/code-for-two-of-googles-cutting-edge-ai-models-stolen-during-christmas",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "यस्तो छ आज सागसब्जी र फलफूलको थोक मूल्य",
+   "url": "https://www.onlinekhabar.com/2026/12/2087250/this-is-the-wholesale-price-of-vegetables-and-fruits-today-50",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "मानसिक स्वास्थ्य : निको भएर काममा फर्किन्छन् , तर कानुनले पत्याउँदैन",
+   "url": "https://www.onlinekhabar.com/2026/12/2087193/mental-health-they-recover-and-return-to-work-but-the-law-doesnt-believe-them",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "बर्दियामा माघ १ गतेदेखि बहुसूक्ष्म पोषकतत्त्व चक्की सेवन अभियान",
+   "url": "https://ekantipur.com/lumbini-pradesh/2026/12/30/179860385638886986.html",
+   "domain": "ekantipur.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "बाढीले बगाएको सडक र भत्केको मालढुंगा पुल कहिले बन्छ ?",
+   "url": "https://ekantipur.com/gandaki-pradesh/2026/12/30/when-will-the-flooded-road-and-collapsed-maldhunga-bridge-be-repaired-38-02.html",
+   "domain": "ekantipur.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "चाक्चाकुर पर्व मनाउँदै कुलुङ समुदाय , सिलिचोङमा २ दिन सार्वजनिक बिदा",
+   "url": "https://www.onlinekhabar.com/2026/12/2087265/kulung-community-celebrates-chakchakur-festival-2-day-public-holiday-in-silichong",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "भूकम्प गएको ११ वर्षपछि पनि बारपाकका दलित परिवार चिसोमा टहरामै बस्न बाध्य",
+   "url": "https://ekantipur.com/pradesh-4/2026/12/30/even-11-years-after-the-earthquake-a-dalit-family-in-barpak-is-forced-to-live-in-tents-in-the-cold-01-40.html",
+   "domain": "ekantipur.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "डिजिटल टोकनले फेरिँदै धनकुटा प्रशासनको सेवा शैली",
+   "url": "https://ekantipur.com/koshi-pradesh/2026/12/30/dhankuta-administrations-service-style-is-changing-with-digital-tokens-20-00.html",
+   "domain": "ekantipur.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "इटहरीका दर्जन बढी ठेक्का तोड्ने तयारी , सात दिनभित्र स्पष्टीकरण माग",
+   "url": "https://www.onlinekhabar.com/2026/12/2087260/process-to-terminate-more-than-a-dozen-contracts-from-itahari-sub-metropolitan-city-moves-forward-demands-clarification-within-seven-days",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "सुर्खेतमा भाइको कुटपिटबाट दाइको मृत्यु",
+   "url": "https://www.onlinekhabar.com/2026/12/2087279/brother-dies-after-being-beaten-by-brother-in-surkhet",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "दुग्ध किसानको पसिनाको मूल्य ७३ , उपभोक्ता मूल्य ११४ : ४१ रुपैयाँको तर कसको ? – Online Khabar",
+   "url": "https://www.onlinekhabar.com/2026/12/2087177/dairy-farmers-sweat-value-73-consumer-price-114-whose-but-of-41-rupees",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "शिक्षकको जागिर छाडेर किवी खेतीमा रमाएका डडेल्धुराका लक्ष्मण",
+   "url": "https://ekantipur.com/sudurpaschim-pradesh/2026/12/30/laxman-from-dadeldhura-quits-teaching-job-to-enjoy-kiwi-farming-05-38.html",
+   "domain": "ekantipur.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "रोनाल्डोले भने – विश्वलाई युद्ध होइन , शान्ति चाहिएको छ – Online Khabar",
+   "url": "https://www.onlinekhabar.com/2026/12/2087281/ronaldo-said-the-world-needs-peace-not-war",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "भाइको चक्कु प्रहारबाट दाइको मृत्यु",
+   "url": "https://ekantipur.com/karnali-pradesh/2026/12/30/brother-dies-after-being-stabbed-by-brother-57-36.html",
+   "domain": "ekantipur.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "कालोसूचीमा परे १८ निर्माण व्यवसायी र सप्लायर्स",
+   "url": "https://www.onlinekhabar.com/2026/12/2087199/18-construction-entrepreneurs-and-suppliers-blacklisted",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
+  },
+  {
+   "title": "क्युबामाथि आक्रमणको उत्तर कोरियाबाट निन्दा , नेता किमले भने - अमेरिका अराजक राष्ट्र – Online Khabar",
+   "url": "https://www.onlinekhabar.com/2026/12/2087210/north-korea-condemns-attack-on-cuba-leader-kim-says-us-is-chaotic-nation",
+   "domain": "onlinekhabar.com",
+   "lang": "Nepali",
+   "seen": "2026-12-30T04:45:00Z"
   }
  ]
 }
