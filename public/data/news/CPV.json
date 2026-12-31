@@ -3,6 +3,21 @@
  "codes": [
   "CV"
  ],
- "fetched": "2026-12-22T23:06:32Z",
- "articles": []
+ "fetched": "2026-12-31T06:21:25Z",
+ "articles": [
+  {
+   "title": "- Brava News",
+   "url": "https://www.brava.news/en/11060",
+   "domain": "brava.news",
+   "lang": "English",
+   "seen": "2026-12-30T23:15:00Z"
+  },
+  {
+   "title": "Beatriz Lapalud shares her experience in the world of winemaking from a vineyard in Switzerland",
+   "url": "https://www.brava.news/en/Beatriz%20Lapalud%20Shares%20Her%20Experience%20in%20the%20World%20of%20Viticulture%20Through%20a%20Winery%20in%20Switzerland",
+   "domain": "brava.news",
+   "lang": "English",
+   "seen": "2026-12-30T23:15:00Z"
+  }
+ ]
 }
