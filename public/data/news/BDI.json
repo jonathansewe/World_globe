@@ -3,6 +3,28 @@
  "codes": [
   "BY"
  ],
- "fetched": "2026-12-22T14:00:19Z",
- "articles": []
+ "fetched": "2027-01-01T19:52:13Z",
+ "articles": [
+  {
+   "title": "Burundi - ARIB . INFO Website - Burundi - RDC : Gitega réplique fermement aux mises en garde de Joseph Kabila",
+   "url": "https://www.arib.info/index.php?option=com_content&task=view&id=24317&Itemid=138",
+   "domain": "arib.info",
+   "lang": "French",
+   "seen": "2027-01-01T15:45:00Z"
+  },
+  {
+   "title": "Burundi - ARIB . INFO Website - Burundi : Ndayishimiye appelle à des élections apaisées en 2027 malgré les tensions",
+   "url": "https://www.arib.info/index.php?option=com_content&task=view&id=24316&Itemid=138",
+   "domain": "arib.info",
+   "lang": "French",
+   "seen": "2027-01-01T15:45:00Z"
+  },
+  {
+   "title": "Burundi - ARIB . INFO Website - Burundi : la BAD alerte sur linflation et lextrême pauvreté",
+   "url": "https://www.arib.info/index.php?option=com_content&task=view&id=24315&Itemid=138",
+   "domain": "arib.info",
+   "lang": "French",
+   "seen": "2026-12-31T20:15:00Z"
+  }
+ ]
 }
