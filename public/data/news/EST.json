@@ -3,6 +3,147 @@
  "codes": [
   "EN"
  ],
- "fetched": "2026-12-23T06:00:14Z",
- "articles": []
+ "fetched": "2027-01-01T06:54:59Z",
+ "articles": [
+  {
+   "title": "PRESIDENDI KÕNE PEEGELDUS | Tiit Made : tähelepanul ja võitlusvõimel ei tasu lasta hajuda",
+   "url": "https://www.ohtuleht.ee/1174945/presidendi-kone-peegeldus-tiit-made-tahelepanul-ja-voitlusvoimel-ei-tasu-lasta-hajuda",
+   "domain": "ohtuleht.ee",
+   "lang": "Estonian",
+   "seen": "2027-01-01T05:30:00Z"
+  },
+  {
+   "title": "TELEARVUSTUS ⟩ Kas eestlane peab aastavahetusel ikka ise nalja tegema ?",
+   "url": "https://kultuur.postimees.ee/8610285/telearvustus-kas-eestlane-peab-aastavahetusel-ikka-ise-nalja-tegema",
+   "domain": "kultuur.postimees.ee",
+   "lang": "Estonian",
+   "seen": "2027-01-01T03:00:00Z"
+  },
+  {
+   "title": "USA börsid lõpetasid 2026 . aasta langusega , Trump kaalub uusi rünnakuid Iraanile",
+   "url": "https://www.aripaev.ee/borsiuudised/2026/12/31/usa-borsid-lopetasid-2026-aasta-langusega-trump-kaalub-uusi-runnakuid-iraanile",
+   "domain": "aripaev.ee",
+   "lang": "Estonian",
+   "seen": "2027-01-01T00:45:00Z"
+  },
+  {
+   "title": "BLOGI | Ukraina peastaap : Venemaa on uusaastavaherahu rikkunud ligi 4000 korral",
+   "url": "https://www.ohtuleht.ee/1174876/blogi-ukraina-peastaap-venemaa-on-uusaastavaherahu-rikkunud-ligi-4000-korral",
+   "domain": "ohtuleht.ee",
+   "lang": "Estonian",
+   "seen": "2027-01-01T00:15:00Z"
+  },
+  {
+   "title": "Katrin Pauts : kellele ja milleks TV3 tehisaruga vuhitud saade ? Pakun , et lastele ja penskaritele",
+   "url": "https://www.ohtuleht.ee/melu/1174940/katrin-pauts-kellele-ja-milleks-tv3-tehisaruga-vuhitud-saade-pakun-et-lastele-ja-penskaritele",
+   "domain": "ohtuleht.ee",
+   "lang": "Estonian",
+   "seen": "2027-01-01T00:15:00Z"
+  },
+  {
+   "title": "VIIVI LUIK ⟩ Ajaloos ei maksa loogika pennigi . Seda on seesama ajalugu ise õpetanud",
+   "url": "https://arvamus.postimees.ee/8609337/viivi-luik-ajaloos-ei-maksa-loogika-pennigi-seda-on-seesama-ajalugu-ise-opetanud",
+   "domain": "arvamus.postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T22:45:00Z"
+  },
+  {
+   "title": "Kes on see dirigent , kelle pärast ERR Viini Filharmoonikute uusaastakontserti üle ei kanna ?",
+   "url": "https://kultuur.postimees.ee/8610276/kes-on-see-dirigent-kelle-parast-err-viini-filharmoonikute-uusaastakontserti-ule-ei-kanna",
+   "domain": "kultuur.postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T22:30:00Z"
+  },
+  {
+   "title": "Soome ja Skandinaavia riigid ei loobu Viini Filharmoonikute uusaastakontserdi näitamisest",
+   "url": "https://www.ohtuleht.ee/melu/1174929/soome-ja-skandinaavia-riigid-ei-loobu-viini-filharmoonikute-uusaastakontserdi-naitamisest",
+   "domain": "ohtuleht.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T19:45:00Z"
+  },
+  {
+   "title": "Кто и при каких условиях возместит ущерб от фейерверков ?",
+   "url": "https://rus.postimees.ee/8610415/kto-i-pri-kakih-usloviyah-vozmestit-ushcherb-ot-feyerverkov",
+   "domain": "rus.postimees.ee",
+   "lang": "Russian",
+   "seen": "2026-12-31T18:45:00Z"
+  },
+  {
+   "title": "PPA sulges numbrituvastuskaamerate fotode vaatamise võimaluse",
+   "url": "https://www.postimees.ee/8610432/ppa-sulges-numbrituvastuskaamerate-fotode-vaatamise-voimaluse",
+   "domain": "postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T18:45:00Z"
+  },
+  {
+   "title": "Elektri hind kerkis aastaga , kuid on Euroopaga võrreldes endiselt soodne",
+   "url": "https://www.postimees.ee/majandus/8610315/elektri-hind-kerkis-aastaga-kuid-on-euroopaga-vorreldes-endiselt-soodne",
+   "domain": "postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T18:45:00Z"
+  },
+  {
+   "title": "МАГИЯ НОВОГОДНИХ ОБЕЩАНИЙ ⟩ Ученые : эти обещания действительно волшебны и имеют свойство сбываться",
+   "url": "https://rus.postimees.ee/8610440/magiya-novogodnih-obeshchaniy-uchenye-eti-obeshchaniya-deystvitelno-volshebny-i-imeyut-svoystvo-sbyvatsya",
+   "domain": "rus.postimees.ee",
+   "lang": "Russian",
+   "seen": "2026-12-31T18:45:00Z"
+  },
+  {
+   "title": "Цена на электричество выросла в Эстонии за год , но на общем европейском фоне по - прежнему смотрится выгодно",
+   "url": "https://rus.postimees.ee/8610447/cena-na-elektrichestvo-vyrosla-v-estonii-za-god-no-na-obshchem-evropeyskom-fone-po-prezhnemu-smotritsya-vygodno",
+   "domain": "rus.postimees.ee",
+   "lang": "Russian",
+   "seen": "2026-12-31T18:45:00Z"
+  },
+  {
+   "title": "Kas läheb uuesti sõjaks ? Euroopas täheldatakse united states sõjalennukite aktiivsust Lähis - Ida suunal",
+   "url": "https://lounaeestlane.ee/kas-laheb-uuesti-sojaks-euroopas-taheldatakse-usa-sojalennukite-aktiivsust-lahis-ida-suunal/",
+   "domain": "lounaeestlane.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T18:30:00Z"
+  },
+  {
+   "title": "Tele2 avaldab aasta mduimad telefonid : üllatajana jõudis esikümnesse nuputelefon",
+   "url": "https://lounaeestlane.ee/tele2-avaldab-aasta-muuduimad-telefonid-ullatajana-joudis-esikumnesse-nuputelefon/",
+   "domain": "lounaeestlane.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T18:30:00Z"
+  },
+  {
+   "title": "Rataste ost venib : Tartu rattaringluse hange läheb kolmandale ringile",
+   "url": "https://www.ohtuleht.ee/1174918/rataste-ost-venib-tartu-rattaringluse-hange-laheb-kolmandale-ringile",
+   "domain": "ohtuleht.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T18:15:00Z"
+  },
+  {
+   "title": "PEETER RAUDSEPP ⟩ 2027 . aastal läheb vana kooli poliitikutel kitsaks",
+   "url": "https://arvamus.postimees.ee/8609898/peeter-raudsepp-2027-aastal-laheb-vana-kooli-poliitikutel-kitsaks",
+   "domain": "arvamus.postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T17:45:00Z"
+  },
+  {
+   "title": "CARRI GINTER ⟩ Põhjus , miks ma ei pahandanud , kui ametnikud avasid mu paki . Head vabaduse tagasivõtmise aastat !",
+   "url": "https://arvamus.postimees.ee/8609334/carri-ginter-pohjus-miks-ma-ei-pahandanud-kui-ametnikud-avasid-mu-paki-head-vabaduse-tagasivotmise-aastat",
+   "domain": "arvamus.postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T17:45:00Z"
+  },
+  {
+   "title": "POSTIMEHE KOLUMNISTIDE EDETABEL ⟩ Kõige olulisemad sündmused Eestis 2026 . aastal",
+   "url": "https://arvamus.postimees.ee/8610298/postimehe-kolumnistide-edetabel-koige-olulisemad-sundmused-eestis-2026-aastal",
+   "domain": "arvamus.postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T17:45:00Z"
+  },
+  {
+   "title": "POSTIMEHE SUUR TEADUSHOROSKOOP ⟩ Millest tähed teie elus vaikivad , aga mida statistika reedab ?",
+   "url": "https://arvamus.postimees.ee/8607743/postimehe-suur-teadushoroskoop-millest-tahed-teie-elus-vaikivad-aga-mida-statistika-reedab",
+   "domain": "arvamus.postimees.ee",
+   "lang": "Estonian",
+   "seen": "2026-12-31T17:45:00Z"
+  }
+ ]
 }
