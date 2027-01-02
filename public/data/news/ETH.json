@@ -3,14 +3,28 @@
  "codes": [
   "ET"
  ],
- "fetched": "2026-12-23T13:49:06Z",
+ "fetched": "2027-01-02T06:14:15Z",
  "articles": [
   {
-   "title": "Economic Commission for Africa",
-   "url": "https://www.uneca.org/stories/eca-supports-ethiopian-securities-exchange-developing-all-share-index",
-   "domain": "uneca.org",
+   "title": "Statement of the African Union Commission on Recent Developments in Africa – United States Cooperation",
+   "url": "https://au.int/en/pressreleases/20261231/auc-statement-recent-developments-africa-united-states-cooperation",
+   "domain": "au.int",
    "lang": "English",
-   "seen": "2026-12-22T18:15:00Z"
+   "seen": "2027-01-01T16:45:00Z"
+  },
+  {
+   "title": "AU Commission Chairperson Strongly Condemns Terrorist Attacks in Northern Mozambique",
+   "url": "https://au.int/en/pressreleases/20261231/auc-chairperson-strongly-condemns-terrorist-attacks-northern-mozambique",
+   "domain": "au.int",
+   "lang": "English",
+   "seen": "2027-01-01T16:45:00Z"
+  },
+  {
+   "title": "The Chairperson of the African Union Commission Welcomes the Announcement of a Humanitarian Pause in the Democratic Republic of the Congo",
+   "url": "https://au.int/en/pressreleases/20270101/auc-chairperson-welcomes-announcement-humanitarian-pause-drc",
+   "domain": "au.int",
+   "lang": "English",
+   "seen": "2027-01-01T12:00:00Z"
   }
  ]
 }

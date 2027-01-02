@@ -3,105 +3,49 @@
  "codes": [
   "HR"
  ],
- "fetched": "2026-12-23T22:56:46Z",
+ "fetched": "2027-01-02T06:14:15Z",
  "articles": [
   {
-   "title": "Gripa uzima maha : Splitska bolnica uoči Božića uvela stroža pravila",
-   "url": "https://www.tportal.hr/vijesti/clanak/gripa-uzima-maha-splitska-bolnica-uoci-bozica-uvela-stroza-pravila-20261223",
-   "domain": "tportal.hr",
+   "title": "Dom i dizajn - Vani minus , a u kući i do 30 stupnjeva bez grijanja ? Dušan otkriva kako se kuća može grijati sama",
+   "url": "https://www.jutarnji.hr/domidizajn/nekretnine/dusan-pasivna-solarna-kuca-30-stupnjeva-bez-grijanja-15779727",
+   "domain": "jutarnji.hr",
    "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
+   "seen": "2027-01-02T06:15:00Z"
   },
   {
-   "title": "Što se događa s Vintedom ? Hrvati primjećuju velike promjene na platformi",
-   "url": "https://www.index.hr/shopping/clanak/hrvati-se-zale-zbog-promjena-na-vintedu-vise-nitko-ne-vidi-moje-oglase/2872208.aspx?index_ref=homepage_comment_box_d&commentId=12790207",
+   "title": "Amerika silovito napala Iran . CNN : Prvi put u ratu bačena majka svih bombi",
+   "url": "https://www.index.hr/vijesti/clanak/amerika-silovito-napala-iran/2875117.aspx?index_ref=homepage_comment_box_d&commentId=12849219",
+   "domain": "index.hr",
+   "lang": "Bosnian",
+   "seen": "2027-01-02T06:00:00Z"
+  },
+  {
+   "title": "SAD i Izrael napali Iran , bačena majka svih bombi",
+   "url": "https://vijesti.hrt.hr/svijet/sad-i-izrael-pokrenuli-nove-napade-na-iran-13090940",
+   "domain": "vijesti.hrt.hr",
+   "lang": "English",
+   "seen": "2027-01-02T06:00:00Z"
+  },
+  {
+   "title": "Škole mogu produljiti zimske praznike : nastava bi mogla početi 11 . siječnja",
+   "url": "https://sbonline.net/clanak/skole-mogu-produljiti-zimske-praznike-nastava-bi-mogla-poceti-11-sijecnja",
+   "domain": "sbonline.net",
+   "lang": "Croatian",
+   "seen": "2027-01-02T06:00:00Z"
+  },
+  {
+   "title": "Prodaja - Poljoprivredno zemljište 4119m2 sa postojećom kućicom - Šipan",
+   "url": "https://www.index.hr/oglasi/nekretnine/prodaja-zemljista/oglas/prodaja-poljoprivredno-zemljiste-4119m2-sa-postojecom-kucicom-sipan/7735249",
    "domain": "index.hr",
    "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
+   "seen": "2027-01-02T06:00:00Z"
   },
   {
-   "title": "Beskućnik im pokucao na vrata uoči Božića : Ostao 45 godina , a nakon smrti ih šokirao",
-   "url": "https://www.dnevno.hr/magazin/beskucnik-im-pokucao-na-vrata-uoci-bozica-ostao-45-godina-a-nakon-smrti-ih-sokirao-3505487/",
-   "domain": "dnevno.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "Hrvatske ceste za pukotine na Pelješkom mostu okrivile Kineze . Stigao odgovor",
-   "url": "https://www.index.hr/vijesti/clanak/kinezi-se-oglasili-o-pukotinama-na-peljeskom-mostu/2872194.aspx?index_ref=homepage_comment_box_d&commentId=12790375",
-   "domain": "index.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "Kinezi prvi put progovorili o pukotinama na Pelješkom mostu",
-   "url": "https://www.dnevno.hr/vijesti/kinezi-prvi-put-progovorili-o-pukotinama-na-peljeskom-mostu-3505493/",
-   "domain": "dnevno.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "Počeli su zimski praznici . Evo kada se učenici vraćaju u školske klupe",
-   "url": "https://www.index.hr/mame/clanak/poceli-su-zimski-praznici-evo-kada-se-ucenici-vracaju-u-skolske-klupe/2872216.aspx?index_tid=1268166&index_ref=naslovnica_magazin_ostalo_d_0",
-   "domain": "index.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "Kako je Clint Eastwood doživio 96 godina i ostao aktivan sve do samog kraja",
-   "url": "https://www.index.hr/fit/clanak/kako-je-clint-eastwood-dozivio-96-godina-i-ostao-aktivan-sve-do-samog-kraja/2872167.aspx",
-   "domain": "index.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "Tomašević najavio ogroman projekt : Najveći u Hrvatskoj",
-   "url": "https://www.dnevno.hr/vijesti/tomasevic-najavio-ogroman-projekt-najveci-u-hrvatskoj-3505473/",
-   "domain": "dnevno.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "Francuski profesor izmislio sveučilište , doktorat i nagradu . Nasamario i Chomskog",
-   "url": "https://www.index.hr/vijesti/clanak/francuski-izmislio-sveuciliste-doktorat-i-prestiznu-nagradu-sudit-ce-mu/2872207.aspx",
-   "domain": "index.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "Prodajem građevinsko zemljište u Suhopolju 4800m²",
-   "url": "https://www.index.hr/oglasi/nekretnine/prodaja-zemljista/oglas/prodajem-gradjevinsko-zemljiste-u-suhopolju-4800m/7763165",
-   "domain": "index.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T21:15:00Z"
-  },
-  {
-   "title": "NYT piše kako su ruski dronovi pogodili srpsku tvornicu u Bariču",
-   "url": "https://www.dnevno.hr/geopolitika-news/nyt-pise-kako-su-ruski-dronovi-pogodili-srpsku-tvornicu-u-baricu-0/",
-   "domain": "dnevno.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T14:30:00Z"
-  },
-  {
-   "title": "Siniša Hajdaš Dončić najavio smjenu Ivana Turudića , on uzvratio - Ovako kritizirati nadilazi granice dobrog ukusa",
-   "url": "https://net.hr/danas/vijesti/sinisa-hajdas-doncic-najavio-smjenu-ivana-turudica-on-uzvratio-ovako-kritizirati-nadilazi-granice-dobrog-ukusa-52f20312-fed5-11f1-96ed-9600040c8f8e",
-   "domain": "net.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T14:30:00Z"
-  },
-  {
-   "title": "Europski dužnosnici odbacuju Kushnerove uvjete za sigurnosna jamstva Ukrajini",
-   "url": "https://www.dnevno.hr/geopolitika-news/europski-duznosnici-odbacuju-kushnerove-uvjete-za-sigurnosna-jamstva-ukrajini-0/",
-   "domain": "dnevno.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T14:30:00Z"
-  },
-  {
-   "title": "Pucnjava u Kaštelima ! Išao do paketomata pa dobio metak u stopalo - Oglasila se policija",
-   "url": "https://net.hr/danas/crna-kronika/pucnjava-u-kastelima-isao-do-paketomata-pa-dobio-metak-u-stopalo-oglasila-se-policija-90d64b67-fecb-11f1-96ed-9600040c8f8e",
-   "domain": "net.hr",
-   "lang": "Croatian",
-   "seen": "2026-12-23T14:30:00Z"
+   "title": "SAD i Izrael pokrenuli nove napade na Iran",
+   "url": "https://www.glas-slavonije.hr/novosti/svijet/2027/01/02/sad-i-izrael-pokrenuli-nove-napade-na-iran-806741/",
+   "domain": "glas-slavonije.hr",
+   "lang": "Bosnian",
+   "seen": "2027-01-02T03:00:00Z"
   }
  ]
 }
